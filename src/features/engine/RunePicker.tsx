@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import { RUNES, type Rune } from '../../../packages/engine/src/runes.ts';
 import { InfoTip } from '../../components/ui/info-tip';

@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import { InfoTip } from '../../components/ui/info-tip';
 import { cn } from '../../lib/utils';

@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React, { useMemo } from 'react';
 import type { EngineBase } from '../../lib/engine';
 import notices from '../../../data/notice.json';

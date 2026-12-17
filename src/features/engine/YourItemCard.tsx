@@ -1,4 +1,6 @@
+/** @jsxImportSource @/i18n */
 import { poolKeys } from './TierTable';
+import { tierText } from '../../i18n/locale';
 import React from 'react';
 import { Card } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
@@ -75,7 +77,7 @@ const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
                   className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-sm ${isFractured ? 'border-amber-500/60 bg-amber-500/10' : 'border-border/60'}`}
                 >
                   <Badge variant={m.type === 'prefix' ? 'default' : 'secondary'} className="text-[10px]">{m.type === 'prefix' ? 'P' : 'S'}</Badge>
-                  {modTextAtTier(m, heldTier.get(m.id) ?? 1)}
+                  {tierText(m, heldTier.get(m.id) ?? 1, modTextAtTier(m, heldTier.get(m.id) ?? 1))}
                   {/* The tier this mod is ROLLED AT, not a tier you are asking for. It decides
                       whether the planner keeps the mod or has to strip it, so it is the difference
                       between a craft that is nearly done and one that is not started. */}

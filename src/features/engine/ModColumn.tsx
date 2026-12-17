@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { TierTable, type PoolData } from './TierTable';
 import React from 'react';
 import type { EngineMod } from '../../lib/engine';

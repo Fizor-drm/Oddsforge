@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React, { useEffect } from 'react';
 import nodes from 'virtual:user-guide';
 import type { GuideNode, GuideList, Inline } from '../../lib/guide/guideTypes.ts';

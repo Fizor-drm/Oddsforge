@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import type { PatchData } from '../../../packages/engine/src/types';
 import { gearSearch, loadGearTrade, type GearTrade, type WantedMod } from '../../lib/gearTrade';

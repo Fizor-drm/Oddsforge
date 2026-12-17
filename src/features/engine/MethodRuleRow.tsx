@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import type { Condition, MethodRule, MoveSpec } from '../../lib/engineTypes';
 import {

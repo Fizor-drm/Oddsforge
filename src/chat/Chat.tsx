@@ -1,3 +1,5 @@
+/** @jsxImportSource @/i18n */
+import { language, translate } from '../i18n/locale';
 import { useRef, useState } from 'react';
 import { useWorkspace } from '../lib/workspace';
 import { toExcludedKeys, useExclusions } from '../lib/currencyPrefs';
@@ -32,7 +34,7 @@ export default function Chat({ open }: { open: boolean }) {
         .map(h => ({ question: h.question.slice(0,3000), answer: h.answer.slice(0,3000) }));
       const response = await fetch('/api/chat', { method: 'POST', signal: job.signal,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question, context: exchange.context, history: previous }) });
+        body: JSON.stringify({ question: (language() === "ja" ? translate("languagePrompt") : "Reply in English.") + "\n" + question, context: exchange.context, history: previous }) });
       if (!response.ok || !response.body) {
         exchange.notices.push(response.status === 429 ? 'Server busy. Try again shortly.' :
           'Request rejected. Shorten the question or clear the chat and retry.');
@@ -88,10 +90,10 @@ export default function Chat({ open }: { open: boolean }) {
     {history.length > 0 && <div className="of-columns" key={history.length}>
       <section aria-label="AI explanation"><h2>AI explanation</h2>
         {history.map((h,i) => <div className="of-message" key={i}>
-          <strong>{history.length-i} · {h.question}</strong>
+          <strong translate="no">{history.length-i} · {h.question}</strong>
           {h.context && <details><summary>Screen shared</summary><pre>{JSON.stringify(h.context,null,2)}</pre></details>}
           {h.notices.map((n,j) => <p className="of-warning" key={j}>{n}</p>)}
-          <p>{h.answer}</p>
+          <p translate="no">{h.answer}</p>
         </div>)}
       </section>
       <section aria-label="Engine results"><h2>Engine results · authoritative values</h2>

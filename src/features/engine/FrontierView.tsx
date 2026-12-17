@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import PriceBasisNote from './PriceBasisNote';
 import EstimatedOddsNote, { NoteChip, oddsEstimated, type OddsSubject } from './EstimatedOddsNote';

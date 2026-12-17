@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React, { useState } from 'react';
 import { DISCORD_URL } from './ReportProblem.tsx';
 import { openGuide } from '../../lib/guideRoute.ts';

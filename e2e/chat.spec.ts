@@ -35,7 +35,7 @@ test('local-only chat protects the key, streams results, cancels and leaves the 
     expect((await request.post(url + '/api/chat', { data: { question: 'x' }, headers: { Origin: 'https://example.org' } })).status()).toBe(403);
     const logs: string[] = [];
     page.on('console', msg => logs.push(msg.text()));
-    await page.goto(url);
+    await page.goto(url + '/?lang=en');
     await page.getByRole('button', { name: 'AI chat' }).click();
     async function askQuestion() {
       await page.getByLabel('Crafting question').fill('price?');

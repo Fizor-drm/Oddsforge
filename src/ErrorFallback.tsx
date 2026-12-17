@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import { DISCORD_URL } from './features/engine/ReportProblem';
 

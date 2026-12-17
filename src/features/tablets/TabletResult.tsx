@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import { Card } from '../../components/ui/card';
 import { cn } from '../../lib/utils';

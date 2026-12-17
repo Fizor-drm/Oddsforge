@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React, { useState } from 'react';
 import notices from '../../../data/notice.json';
 

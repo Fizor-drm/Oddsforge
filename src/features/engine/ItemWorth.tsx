@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import type { EngineMarkovResult } from '../../lib/engine';
 import { exactExalts, formatIn, pickUnit, type Rates } from '../../lib/currency';

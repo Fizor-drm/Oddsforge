@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import { parsePrice } from '../../lib/startingItem';
 import { daysOld, type PriceEntry, type TypedPrice } from '../../lib/typedPrices';

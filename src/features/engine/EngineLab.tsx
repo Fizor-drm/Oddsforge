@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React, { Suspense, lazy, useEffect } from 'react';
 import { Card } from '../../components/ui/card';
 import { Spinner } from '../../components/ui/spinner';

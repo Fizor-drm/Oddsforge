@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { shareWithin } from '../../lib/profit';
 

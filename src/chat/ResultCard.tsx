@@ -1,3 +1,5 @@
+/** @jsxImportSource @/i18n */
+import { language, localTime, translate } from '../i18n/locale';
 import type { Response } from '../../packages/craft-service/src/service';
 
 type Row = Record<string, unknown>;
@@ -14,8 +16,8 @@ const labels: Record<string, string> = {
 function display(v: unknown): string {
   if (v === null) return 'Unknown';
   if (Array.isArray(v)) return v.map(display).join(' / ') || 'None';
-  if (object(v)) return Object.entries(v).map(([k,x]) => k + ' ' + display(x)).join(' · ');
-  return typeof v === 'string' ? v : JSON.stringify(v);
+  if (object(v)) return Object.entries(v).map(([k,x]) => translate(k) + ' ' + display(x)).join(' · ');
+  return typeof v === 'string' ? translate(v) : JSON.stringify(v);
 }
 
 function Metrics({ row, title }: { row: Row; title: string }) {
@@ -34,7 +36,8 @@ function Metrics({ row, title }: { row: Row; title: string }) {
     {(fields.length > 0 || warnings.size > 0) && <section>
       <strong>{title}</strong>
       {row.bound === 'exact' && <span> · exact bound</span>}
-      {warnings.size > 0 && <p className="of-warning">{[...warnings].join(' · ')}</p>}
+      {warnings.size > 0 && <p className="of-warning">{[...warnings].map(w => language() === 'ja' && /^[A-Z_]+$/.test(w) && translate(w) !== w
+        ? translate(w) + ' (' + w + ')' : translate(w)).join(' · ')}</p>}
       <dl>{fields.map(([k,v]) => <div key={k}><dt>{labels[k] ?? k.replace(/_/g,' ')}</dt>
         <dd>{k === 'next_action' && v === null && row.decision === 'completed' ? 'None' : display(v)}</dd></div>)}</dl>
       {Array.isArray(row.steps) && <details><summary>Crafting steps</summary>
@@ -49,11 +52,11 @@ function Metrics({ row, title }: { row: Row; title: string }) {
 
 export function ResultCard({ name, value: v }: { name: string; value: Response }) {
   return <article className="of-card">
-    <strong>{name}</strong> <time>{v.executed_at}</time>
+    <strong>{name}</strong> <time dateTime={v.executed_at}>{localTime(v.executed_at)}</time>
     <p>Patch {v.patch} · {v.league ?? 'Unknown league'} · Prices {v.prices_as_of ?? 'unknown'} {v.prices_estimated && '(estimated)'}</p>
     <p>Estimated weights · {v.weights_source}{v.assumed_weights && ' · Assumed weights'}</p>
     <Metrics title="Engine" row={{ warnings: v.warnings, search_complete: v.search_complete, converged: v.converged }} />
-    {v.ok ? <Metrics title="Result" row={v.result} /> : <p className="of-warning">{v.error.code} · {v.error.message}</p>}
+    {v.ok ? <Metrics title="Result" row={v.result} /> : <p className="of-warning"><span translate="no">{v.error.code}</span> · {v.error.message}</p>}
     <details open={v.ok && !('strategy_model' in v.result || 'frontier' in v.result || 'white_mdp' in v.result)}>
       <summary>Full engine response</summary><pre>{JSON.stringify(v,null,2)}</pre>
     </details>

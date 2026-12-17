@@ -1,3 +1,5 @@
+/** @jsxImportSource @/i18n */
+import { language, setLanguage } from './i18n/locale';
 import React, { Suspense, lazy, useState } from 'react';
 import { Toaster } from './components/ui/toaster';
 import EngineLab from './features/engine/EngineLab';
@@ -31,6 +33,7 @@ const openExternalLink = (url: string) => {
 };
 
 export default function App() {
+  const [locale, setLocale] = useState(language);
   const [chat, setChat] = useState(false);
   const local = !!document.querySelector('meta[name=odds-chat]');
   const [reporting, setReporting] = useState(false);
@@ -47,6 +50,12 @@ export default function App() {
           </svg>Oddsforge
         </h1>
         <div id="forge-meta" />
+        <select aria-label="Language" translate="no" value={locale} onChange={e => {
+          setLanguage(e.target.value);
+          setLocale(language());
+        }}>
+          <option value="ja">日本語</option><option value="en">English</option>
+        </select>
         {local && <button className="forge-ai" aria-expanded={chat} onClick={() => setChat(!chat)}>AI chat</button>}
       </header>
       {local && <Suspense fallback={null}><Chat open={chat} /></Suspense>}

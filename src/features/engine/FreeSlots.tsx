@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import type { Spare } from '../../../packages/optimizer/src/slots.ts';
 import { InfoTip } from '../../components/ui/info-tip';

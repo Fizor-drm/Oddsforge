@@ -1,3 +1,5 @@
+/** @jsxImportSource @/i18n */
+import { initLanguage } from "./i18n/locale"
 import React from "react"
 import ReactDOM from "react-dom/client"
 import App from "./App"
@@ -30,6 +32,7 @@ if (currentVersion !== CACHE_VERSION) {
   localStorage.setItem('app_version', CACHE_VERSION);
 }
 
+initLanguage();
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ErrorBoundary fallback={<ErrorFallback />}>

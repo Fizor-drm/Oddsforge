@@ -1,5 +1,10 @@
 import { test, expect, type ConsoleMessage, type Locator, type Page } from '@playwright/test';
 
+// The existing assertions exercise the English interface. Japanese has its own flows.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('poe2htc.language', 'en'));
+});
+
 /**
  * Five smoke tests. See playwright.config.ts for why they exist and what they deliberately do NOT
  * assert: never a cost VALUE. Those move with the price sheet — which now refreshes hourly — and with
@@ -190,16 +195,18 @@ test('2d — a build-type chip swaps the example crafts, and one of its crafts s
   expect(errors.filter(cspish), 'CSP refusals').toEqual([]);
 });
 
-test('2f — the ready crafts come first, and Hide folds them away for the next visit too', async ({ page }) => {
+test('2f — the ready crafts appear beside the pool, and Hide folds them away for the next visit too', async ({ page }) => {
   const errors = watchForErrors(page);
   await page.goto('/');
   await waitForReady(page);
 
-  // A first visit meets the card before the base picker and the modifiers — on screen, not just in order.
+  // On a first visit both the pool and examples are visible, side by side.
   const title = page.getByRole('heading', { name: 'New here? Start with a ready craft' });
   const search = page.getByPlaceholder(/Search modifiers to add as targets/i);
   const [t, s] = [await title.boundingBox(), await search.boundingBox()];
-  expect(t && s && t.y < s.y, 'card above the modifiers').toBe(true);
+  expect(t && s && t.x > s.x, 'examples to the right of the modifiers').toBe(true);
+  await expect(title).toBeInViewport();
+  await expect(search).toBeInViewport();
 
   await page.getByRole('button', { name: 'Hide crafts to try' }).click();
   await expect(title).toHaveCount(0);

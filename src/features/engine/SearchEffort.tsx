@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import { EFFORT_PRESETS, isTopEffort, setEffort, useEffort } from '../../lib/searchEffort';
 import { InfoTip } from '../../components/ui/info-tip';

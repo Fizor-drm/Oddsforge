@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import { buyAdvice, type BuyRow } from '../../lib/startingItem';
 import { formatIn, pickUnit, exactExalts, type CostUnit, type Rates } from '../../lib/currency';

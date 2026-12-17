@@ -1,3 +1,4 @@
+import { matchesMod } from '../../i18n/locale';
 import { useAutoSolve } from './useAutoSolve';
 import { useMode } from '../../lib/workspace';
 import React, { useMemo, useState } from 'react';
@@ -277,7 +278,7 @@ export function useLabCraft(engine: Engine | null) {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const pick = (list: readonly EngineMod[]) =>
-      (q ? list.filter((m) => m.text.toLowerCase().includes(q)) : list).filter((m) => !selectedIds.has(m.id));
+      (q ? list.filter((m) => matchesMod(m, q)) : list).filter((m) => !selectedIds.has(m.id));
     return { prefixes: pick(mods.prefixes), suffixes: pick(mods.suffixes) };
   }, [mods, search, selectedIds]);
 

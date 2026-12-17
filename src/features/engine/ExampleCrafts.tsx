@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React, { useId, useState } from 'react';
 import { Card } from '../../components/ui/card';
 import { InfoTip } from '../../components/ui/info-tip';

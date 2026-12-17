@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import { Card } from '../../components/ui/card';
 import type { Engine, EngineMarkovResult, EnginePriceBasis } from '../../lib/engine';

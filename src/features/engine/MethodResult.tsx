@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import type { EngineMethodResult } from '../../lib/engineTypes';
 import { exactExalts, formatBoundedCost, formatCount, formatIn, pickUnit, type Rates } from '../../lib/currency';

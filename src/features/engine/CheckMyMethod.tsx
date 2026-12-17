@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../components/ui/button';
 import type { Engine, EngineMarkovResult } from '../../lib/engine';

@@ -1,3 +1,5 @@
+/** @jsxImportSource @/i18n */
+import { tierText } from '../../i18n/locale';
 import React from 'react';
 import { Card } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
@@ -84,7 +86,7 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
                 {/* Resolved against the tier chosen on THIS row, the same as the Item tab. The
                     picker list above deliberately keeps its `#`: no tier has been chosen there,
                     so a number would be a claim about a roll the reader has not asked for. */}
-                {modTextAtTier(mod, t.tierDisplay)}
+                {tierText(mod, t.tierDisplay, modTextAtTier(mod, t.tierDisplay))}
                 {mod.source === 'essence' && (
                   <span className="ml-1.5 rounded bg-purple-500/15 px-1 text-[10px] text-purple-600 dark:text-purple-300">essence-only</span>
                 )}

@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useState } from 'react';
 import type { Engine, EngineMod } from '../../lib/engine';
 

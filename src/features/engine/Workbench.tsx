@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { useEffect, useState, type ReactNode } from 'react';
 import { priceBasis, type Engine } from '../../lib/engine';
 

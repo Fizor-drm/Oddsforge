@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import { poolKeys } from './TierTable';
 import React from 'react';
 import { Card } from '../../components/ui/card';

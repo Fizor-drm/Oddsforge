@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React, { useEffect, useState } from 'react';
 import { Button } from '../../components/ui/button';
 import type { SolveProgress as Progress } from '../../lib/solve';

@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import { priceBasis, type Engine, type EngineMarkovResult, type TargetInput } from '../../lib/engine';
 import { formatIn, pickUnit, priceUnits, type Rates } from '../../lib/currency';

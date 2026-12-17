@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React from 'react';
 import type { EnginePriceBasis } from '../../lib/engine';
 import { NoteChip } from './EstimatedOddsNote';

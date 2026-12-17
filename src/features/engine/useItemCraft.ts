@@ -1,3 +1,4 @@
+import { matchesMod } from '../../i18n/locale';
 import { useAutoSolve } from './useAutoSolve';
 import { useEffect, useMemo, useState } from 'react';
 import {
@@ -261,7 +262,7 @@ export function useItemCraft() {
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const pick = (list: readonly EngineMod[]) =>
-      (q ? list.filter((m) => m.text.toLowerCase().includes(q)) : list).filter((m) => !onItem.has(m.id));
+      (q ? list.filter((m) => matchesMod(m, q)) : list).filter((m) => !onItem.has(m.id));
     return { prefixes: pick(pool.prefixes), suffixes: pick(pool.suffixes) };
   }, [pool, search, onItem]);
 

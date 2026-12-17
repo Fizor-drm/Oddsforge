@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React, { useMemo, useState } from 'react';
 import type { PatchData } from '../../../packages/engine/src/types.ts';
 import { Button } from '../../components/ui/button';

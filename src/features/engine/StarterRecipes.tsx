@@ -1,3 +1,4 @@
+/** @jsxImportSource @/i18n */
 import React, { useId, useState } from 'react';
 import { cn } from '../../lib/utils';
 import { STARTER_RECIPES, modWords, targetsAt, type StarterRecipe } from '../../lib/starterRecipes';
