@@ -14,6 +14,7 @@
     "chat": "node --env-file-if-exists=.env.chat packages/chat/src/index.ts",
     "mcp": "node packages/mcp/src/index.ts",
     "dev": "vite",
+    "prebuild": "node src/art/prepare.mjs",
     "build": "vite build",
     "preview": "vite preview",
     "type-check": "tsc --noEmit",

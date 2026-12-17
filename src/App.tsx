@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import { textures } from './art/textures';
 import { language, setLanguage } from './i18n/locale';
 import React, { Suspense, lazy, useState } from 'react';
 import { Toaster } from './components/ui/toaster';
@@ -56,7 +57,7 @@ export default function App() {
   const [nextOpen, setNextOpen] = useState(false);
   const showGuide = useIsGuide();
   return (
-    <div className="forge-app text-foreground bg-background">
+    <div style={textures} className="forge-app text-foreground bg-background">
       <header className="forge-header">
         <h1>
           <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" fill="currentColor">
@@ -105,6 +106,7 @@ export default function App() {
 
       <footer className="forge-footer">
         <span>POE2_HTC by Dboire · AGPL-3.0 · Not affiliated with Grinding Gear Games</span>
+        <span>Game art © Grinding Gear Games · Non-commercial fan project</span>
           <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 text-xs text-muted-foreground">
             <button
               onClick={() => openExternalLink('https://github.com/Dboire9')}
