@@ -37,13 +37,19 @@ export function asFault(error: unknown): Fault {
   return new Fault('UNSUPPORTED_ACTION', 'Could not process this request.', 'request');
 }
 
+export const syncSchema = z.strictObject({
+  upstream_commit: z.string().regex(/^[0-9a-f]{40}$/), synced_at: z.iso.datetime(),
+});
+export type Sync = z.infer<typeof syncSchema>;
+
 // A read has no solver, so null is distinct from a failed or exact solve.
 export const readResultSchema = z.object({
   patch: z.string(), league: z.string().nullable(), prices_as_of: z.iso.date().nullable(),
   prices_precision: z.enum(['date', 'unknown']), prices_source: z.string().nullable(),
   prices_estimated: z.boolean(), snapshot_id: z.string(), executed_at: z.iso.datetime(),
   prices_fetched_at: z.iso.datetime().nullable(), weights_source: z.string(), assumed_weights: z.boolean(),
-  bound: z.null(), feasible: z.null(), converged: z.null(), search_complete: z.boolean(),
+  upstream_sync: syncSchema.nullable().optional(), engine_version: z.string().optional(),
+  bound: z.enum(['exact', 'lower', 'upper']).nullable(), feasible: z.boolean().nullable(), converged: z.boolean().nullable(), search_complete: z.boolean(),
   warnings: z.array(z.string()), overrides: z.array(z.string()),
 }).and(z.discriminatedUnion('ok', [
   z.object({ ok: z.literal(true), input: z.json(), result: z.record(z.string(), z.json()) }),

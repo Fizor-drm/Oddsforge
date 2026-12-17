@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { listMods, optimize } from './engine.ts';
+import { listMods, optimize, optimizeItemMarkov } from './engine.ts';
 import { createService } from '../../packages/craft-service/src/service.ts';
 import { loadShippedPatch } from '../../packages/engine/src/loadPatch.ts';
 import { loadFrozenPrices } from '../../packages/optimizer/src/frozenPrices.ts';
@@ -34,6 +34,13 @@ describe('from-white preparation on the frozen patch and price sheet', () => {
     ]);
     const result = optimizePareto(data, prices, base, tiers, { level: 82 });
     const frontier = result.frontier.map(({ probability, cost }) => ({ probability, ...cost }));
+    const call = createService({ data, essences: [] }, { prices: prices.currency, omens: prices.omens,
+      ...(prices.bones && { bones: prices.bones }), unit: 'exalt-equivalent' });
+    const reply = call('craft_plan', { base: 'Rings', ilvl: 82,
+      targets: webRing.map(t => ({ mod_id: t.modId, tier_display: t.tierDisplay })) }, new Date());
+    expect(reply).toMatchObject({ ok: true, result: { frontier: frontier.map(p => ({
+      expected_cost_ex: p.expected, success_probability_per_attempt: p.probability, expected_attempts: p.expectedAttempts,
+    })) } });
     expect(result.plansEvaluated).toBe(21);
     expect(frontier).toEqual([
       { probability: 0.077417356971433, expected: 3.6078360999999997, perAttempt: 2.0193, expectedAttempts: 12.917 },
@@ -66,4 +73,26 @@ describe('from-white preparation on the frozen patch and price sheet', () => {
     expect(result.frontier.length).toBeGreaterThan(0);
     expect(web.frontier.map((p) => p.probability)).toEqual(result.frontier.map((p) => p.probability));
   });
+});
+
+it.each([1, 2, 6])('AC01/08 matches Web at Movement Speed T%s', tierDisplay => {
+  const base = 'Boots_str', modId = base + '/MovementVelocity';
+  const eng = { data, prices };
+  const targets = [{ modId, tierDisplay }, { modId: base + '/FireResistance', tierDisplay: 3 },
+    { modId: base + '/IncreasedLife', tierDisplay: 3 }];
+  const web = optimize(eng, base, 82, targets);
+  const call = createService({ data, essences: [] }, { prices: prices.currency, omens: prices.omens,
+    ...(prices.bones && { bones: prices.bones }), unit: 'exalt-equivalent' });
+  const response = call('craft_plan', { base, ilvl: 82, include_mdp: tierDisplay === 2, effort: 'deep',
+    targets: targets.map(t => ({ mod_id: t.modId, tier_display: t.tierDisplay })) }, new Date());
+  expect(web.frontier.length).toBeGreaterThan(0);
+  expect(response).toMatchObject({ ok: true, result: { frontier: web.frontier.map(p => ({
+    expected_cost_ex: p.expected, success_probability_per_attempt: p.probability,
+  })) } });
+  if (tierDisplay === 2) {
+    const adaptive = optimizeItemMarkov(eng, { baseId: base, level: 82, rarity: 'normal', prefixes: [], suffixes: [] },
+      targets, { restartCost: 0 });
+    expect(adaptive.feasible).toBe(true);
+    expect(response).toMatchObject({ result: { mdp: { bound: adaptive.bound, expected_cost_ex: adaptive.expectedCost } } });
+  }
 });
