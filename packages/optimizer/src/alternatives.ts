@@ -80,6 +80,12 @@ export interface AlternativesResult {
 }
 
 export interface AlternativesOptions {
+  /** Absolute Unix time in milliseconds, shared across all nodes and slot expansions. */
+  deadline?: number;
+  /** Add equivalent ways of meeting each relaxed goal without relaxing the equivalents themselves. */
+  prepareTargets?: (targets: readonly TierTarget[]) => readonly TierTarget[];
+  /** Stream scored nodes, starting with the original goal, for interruptible searches. */
+  onCandidate?: (row: Alternative) => void;
   level?: number;
   /** Cap on relaxed targets evaluated. Each costs a full Pareto run, so this bounds the wall clock. */
   maxNodes?: number;
@@ -282,7 +288,10 @@ function searchAlternatives(
     if (targets.length === 0) return undefined; // dropped everything — not an item
     let res: ParetoResult;
     try {
-      res = planFor(targets);
+      const prepared = opts.prepareTargets?.(targets) ?? targets;
+      if (!prepared.length) return undefined;
+      res = planFor(prepared);
+      if (opts.onCandidate && res.truncated) truncated = true;
     } catch {
       // The relaxation made the target illegal (essence rules, slot shape). Not a candidate — but its
       // children still are, so the caller keeps expanding.
@@ -370,27 +379,30 @@ function searchAlternatives(
     opts.onProgress?.(nodes, maxNodes);
     if (alt) {
       evaluated.push(alt);
+      opts.onCandidate?.(alt);
       return { spent: true, alt };
     }
     return { spent: true };
   };
 
+  const exhausted = () => nodes >= maxNodes || (opts.deadline !== undefined && Date.now() >= opts.deadline);
   /** Explore ONE edit class's tier lattice on its own node budget: the loosest node first (a class's
    *  best odds, and the row a squeezed budget most needs), then best-first outward from the seed. */
   const explore = (seed: readonly SlotChange[], budget: number): void => {
     // The global cap outranks the per-class budget: the anchor visit below is unconditional, so without
     // this every remaining class would still spend a node and blow past maxNodes.
-    if (nodes >= maxNodes) {
+    if (exhausted()) {
       truncated = true;
       return;
     }
     let used = 0;
-    if (visit(anchorOf(seed)).spent) used++;
+    const rootFirst = opts.onCandidate && seed === root;
+    if (!rootFirst && visit(anchorOf(seed)).spent) used++;
     const queue: { slots: SlotChange[]; closeness: Closeness }[] = [
       { slots: [...seed], closeness: closenessOf(data, desired, seed) },
     ];
     while (queue.length > 0) {
-      if (used >= budget || nodes >= maxNodes) {
+      if (used >= budget || exhausted()) {
         truncated = true; // conservative: the queue may hold only stale (already-seen) entries
         break;
       }
@@ -407,6 +419,7 @@ function searchAlternatives(
       // Popping in closeness order WITHIN the class means a certainty here dominates every farther node
       // of this class — so the class is finished, not truncated.
       if (r.alt && r.alt.inBudget >= 1 - FRONTIER_EPS) break;
+      if (rootFirst && used === 1 && used < budget && !exhausted() && visit(anchorOf(seed)).spent) used++;
       for (const child of tierChildren(node.slots)) {
         if (!seen.has(keyOf(child))) queue.push({ slots: child, closeness: closenessOf(data, desired, child) });
       }
@@ -442,7 +455,7 @@ function searchAlternatives(
  * of it — two sweeps that drifted apart would give one answer for a craft with alternatives and a
  * different one for the same craft without.
  */
-function frontierOf(evaluated: readonly Alternative[]): Alternative[] {
+export function frontierOf(evaluated: readonly Alternative[]): Alternative[] {
   const sorted = [...evaluated].sort((a, b) =>
     compareCloseness(a.closeness, b.closeness)
     || b.inBudget - a.inBudget
@@ -503,7 +516,8 @@ export function alternativesFromWhite(
   const run = (d: readonly AlternativeTarget[], maxNodes: number): AlternativesResult => searchAlternatives(
     data, base, prices,
     (targets) => optimizePareto(data, prices, base, targets,
-      { level, ...(policy ? { policy } : {}), ...(opts.spare ? { spare: opts.spare } : {}) }),
+      { level, ...(opts.deadline !== undefined && { deadline: opts.deadline }),
+        ...(policy ? { policy } : {}), ...(opts.spare ? { spare: opts.spare } : {}) }),
     d, budget, { ...opts, maxNodes },
   );
   if (combos.length > 1) return mergeAlternativeRuns(combos, run, opts.maxNodes ?? DEFAULT_MAX_NODES);
@@ -529,7 +543,8 @@ export function alternativesFromItem(
   const run = (d: readonly AlternativeTarget[], maxNodes: number): AlternativesResult => searchAlternatives(
     data, start.base, prices,
     (targets) => optimizeFromItem(data, prices, start, targets,
-      { ...(policy ? { policy } : {}), ...(opts.spare ? { spare: opts.spare } : {}) }),
+      { ...(opts.deadline !== undefined && { maxMillis: Math.max(0, opts.deadline - Date.now()) }),
+        ...(policy ? { policy } : {}), ...(opts.spare ? { spare: opts.spare } : {}) }),
     d, budget, { ...opts, maxNodes },
   );
   if (combos.length > 1) return mergeAlternativeRuns(combos, run, opts.maxNodes ?? DEFAULT_MAX_NODES);

@@ -50,6 +50,19 @@ const swappedTo = (slots: readonly SlotChange[], modId: string): boolean =>
 describe('alternativesFromWhite — the frontier shape', () => {
   const desired: AlternativeTarget[] = [{ modId: 'PAsymRare', minTierIndex: 2 }, { modId: 'SFill' }];
 
+  it('streams the original target first, prepares each goal and honors the shared deadline', () => {
+    const prepared: string[][] = [], scored: (readonly SlotChange[])[] = [];
+    const result = alternativesFromWhite(data, prices, base, desired, 20, {
+      prepareTargets: targets => { prepared.push(targets.map(t => t.modId)); return targets; },
+      onCandidate: row => { scored.push(row.slots); },
+    });
+    expect(prepared[0]).toEqual(desired.map(t => t.modId));
+    expect(scored[0]).toEqual(result.frontier[0]?.slots);
+    expect(prepared.length).toBeGreaterThan(1);
+    expect(alternativesFromWhite(data, prices, base, desired, 20, { deadline: 0 }))
+      .toMatchObject({ frontier: [], nodesEvaluated: 0, truncated: true });
+  });
+
   it('row 0 is the exact item you asked for, however hopeless', () => {
     const r = alternativesFromWhite(data, prices, base, desired, 20);
     const row0 = r.frontier[0]!;
