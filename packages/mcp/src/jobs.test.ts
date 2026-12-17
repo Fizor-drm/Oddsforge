@@ -48,3 +48,31 @@ it('AC22 terminates a running thread on last cancellation, deduplicates, queues 
   expect(await queued()).toEqual(await next);
   expect(jobs.stats()).toEqual({ started: 2, cached: 1, active: 0, pending: 0 });
 });
+
+it('AC05/16 returns the original alternative and a warning inside the quick deadline', async () => {
+  const jobs = createJobs(service, file, sync);
+  const began = Date.now();
+  const reply = await jobs.run('craft_alternatives', {
+    base, ilvl: 82, effort: 'quick', budget_ex: 50,
+    targets: targets.slice(0, 4).map(t => ({ ...t, tier_display: 1 })),
+  }, now, new AbortController().signal);
+  expect(Date.now() - began).toBeLessThanOrEqual(2000);
+  expect(reply).toMatchObject({ ok: true, search_complete: false,
+    warnings: expect.arrayContaining(['SEARCH_TRUNCATED']), result: {
+      frontier: expect.arrayContaining([expect.objectContaining({ original: true, search_complete: false })]),
+    } });
+  expect(jobs.stats().cached).toBe(0);
+});
+
+it('AC05/21 keeps completion and parse errors even when the white MDP exceeds the deadline', async () => {
+  const jobs = createJobs(service, file, sync);
+  const mods = targets.map(t => ({ ...t, tier_display: 1 }));
+  const reply = await jobs.run('craft_buy_vs_craft', { base, ilvl: 82, targets: mods, effort: 'quick', candidates: [
+    { id: 'done', item: { base, ilvl: 82, rarity: 'rare', mods }, price_ex: 4 },
+    { id: 'bad', item_text: 'レアリティ: レア', price_ex: 1 },
+  ] }, now, new AbortController().signal);
+  expect(reply).toMatchObject({ ok: true, search_complete: false, result: { candidates: [
+    { expected_finish_cost_ex: 0, expected_total_ex: 4, decision: 'indeterminate' },
+    { error: { code: 'UNSUPPORTED_LOCALE' }, decision: 'indeterminate' },
+  ] } });
+});

@@ -3,7 +3,7 @@
 Free, local Path of Exile 2 crafting tools. This is a modified fork of
 [POE2_HTC](https://github.com/Dboire9/POE2_HTC) by Dboire (Dboire9), under
 [AGPL-3.0](LICENSE). Modified 2026-12-17: shared craft contracts, validation,
-read-only MCP server, isolated craft calculations and branding. [Corresponding source](https://github.com/Fizor-drm/Oddsforge).
+read-only MCP server, isolated calculations, budget alternatives, listing comparisons and branding. [Corresponding source](https://github.com/Fizor-drm/Oddsforge).
 
 ## Local MCP server (Node 24 LTS)
 
@@ -21,6 +21,10 @@ no API key, game access or price refresh is required. Tools:
 - `craft_from_item` accepts English `item_text` or a structured item such as
   `{"item":{"base":"Boots_dex_int","ilvl":82,"rarity":"rare","mods":[{"mod_id":"Boots_dex_int/MovementVelocity","tier_display":1}]},"targets":[{"mod_id":"Boots_dex_int/MovementVelocity"}]}`.
   Include every explicit mod with its actual tier and any fractured or desecrated flags.
+- `craft_alternatives` requires `budget_ex`, including zero. Supply a held `item` or
+  `item_text` to search from its current state.
+- `craft_buy_vs_craft` requires a unique ID, a purchase price in ex and a complete item
+  state for each listing. All items must match the requested base and item level.
 
 Equal target `slot` numbers mean OR. Use exact price keys and omen IDs in
 `exclude_currencies`, including separate strengths such as `transmute_greater`.
@@ -32,6 +36,68 @@ crafting from white, deducting sale proceeds from both alternatives. The white r
 pays `white_base_cost_ex` (defaults to `base_cost_ex`) up front and on restarts.
 The budget tests the lowest net expected spend. Missing comparison prices limit the
 budget test to continuation and otherwise leave the choice indeterminate.
+
+### Budget alternatives
+
+```json
+{
+  "base": "Boots_dex_int", "ilvl": 82, "budget_ex": 50,
+  "targets": [
+    { "mod_id": "Boots_dex_int/MovementVelocity", "tier_display": 2, "pinned": true },
+    { "mod_id": "Boots_dex_int/IncreasedLife", "tier_display": 1 },
+    { "mod_id": "Boots_dex_int/FireResistance", "tier_display": 1 }
+  ]
+}
+```
+
+The first row of `result.frontier` describes the requested target. It selects the
+plan with the highest lower bound for success within budget, so it can differ from
+the cheapest plan. Subsequent rows trade closeness for better odds. Each entry
+in `changes` identifies the original slot, the chosen mod and any tier relaxation,
+same-family swap or drop. Pinning any member locks its entire OR slot.
+
+Fixed retries restore the starting state. The budget covers currencies only.
+The held-item planner cannot replace a below-tier roll of the same mod.
+`HELD_TIER_TOO_LOW` identifies this case and the search still evaluates reachable
+relaxations. On Magic items, `HELD_ESSENCE_ALTERNATIVES_UNSUPPORTED` warns when
+the fixed planner omitted an equivalent regular essence. A Normal item starts
+the same search as a white base.
+
+### Purchase comparison
+
+```json
+{
+  "base": "Boots_dex_int", "ilvl": 82, "base_cost_ex": 0,
+  "targets": [
+    { "mod_id": "Boots_dex_int/MovementVelocity" },
+    { "mod_id": "Boots_dex_int/IncreasedLife" },
+    { "mod_id": "Boots_dex_int/FireResistance" }
+  ],
+  "candidates": [{
+    "id": "listing_001", "price_ex": 4,
+    "item": {
+      "base": "Boots_dex_int", "ilvl": 82, "rarity": "rare",
+      "mods": [
+        { "mod_id": "Boots_dex_int/MovementVelocity", "tier_display": 2 },
+        { "mod_id": "Boots_dex_int/IncreasedLife", "tier_display": 1 }
+      ]
+    }
+  }]
+}
+```
+
+The white total includes the initial base. A listing pays its purchase price
+once plus the expected cost of finishing its actual mods. Every adaptive restart
+assumes the same starting state can be reacquired for `base_cost_ex`. The maximum
+purchase price is the white total minus the finishing cost. A negative ceiling
+gives `craft_cheaper_even_if_free`. The optional budget tests expected spend.
+
+Results retain input order. Inspect `white_mdp` and each listing's `finish` for
+bounds. An unsettled comparison returns `indeterminate` with no exact ceiling.
+A listing with unresolved mods carries its own error. A pending listing in a
+partial response has yet to be quoted.
+
+### Search limits and data
 
 Standard effort allows 10 seconds, quick 2 and deep 60. Only deep includes MDP
 by default in craft_plan. Set `include_mdp` explicitly to override or `max_millis`

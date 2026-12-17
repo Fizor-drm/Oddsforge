@@ -47,6 +47,12 @@ describe('from-white preparation on the frozen patch and price sheet', () => {
       { probability: 0.12307692307692308, expected: 39.577875000000006, perAttempt: 6.525, expectedAttempts: 8.125 },
     ]);
     const web = optimize({ data, prices }, 'Rings', 82, webRing);
+    const alternatives = call('craft_alternatives', { base: 'Rings', ilvl: 82, budget_ex: 10,
+      targets: webRing.map(t => ({ mod_id: t.modId, tier_display: t.tierDisplay, pinned: true })) }, new Date());
+    expect(alternatives).toMatchObject({ ok: true, result: { frontier: [{
+      original: true, expected_cost_ex: web.frontier[0]!.expected,
+      success_probability_per_attempt: web.frontier[0]!.probability,
+    }] } });
     expect(web.frontier.map(({ probability, expected, perAttempt, expectedAttempts }) =>
       ({ probability, expected, perAttempt, expectedAttempts }))).toEqual(frontier);
   });

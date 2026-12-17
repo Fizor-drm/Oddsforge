@@ -7,9 +7,12 @@ import { search, searchSchema, pool, poolSchema } from './catalog.ts';
 import { parse, parseSchema } from './parse.ts';
 import { duration, plan, planSchema, evaluate, evaluateSchema, type Answer, type Progress } from './calculations.ts';
 import { fromItem, fromItemSchema } from './fromItem.ts';
+import { alternatives, alternativesSchema } from './alternatives.ts';
+import { buySchema, buyVsCraft } from './buyVsCraft.ts';
 
 export type Response = z.infer<typeof readResultSchema>;
-export const computations = { craft_plan: planSchema, craft_evaluate: evaluateSchema, craft_from_item: fromItemSchema };
+export const computations = { craft_plan: planSchema, craft_evaluate: evaluateSchema, craft_from_item: fromItemSchema,
+  craft_alternatives: alternativesSchema, craft_buy_vs_craft: buySchema };
 export const schemas = { craft_search: searchSchema, craft_mod_pool: poolSchema,
   craft_prices: pricesSchema, craft_parse_item: parseSchema, ...computations };
 
@@ -56,6 +59,8 @@ export function createService(source: Omit<Context, 'prices'>, file: PricesFile,
     try {
       if (options.failure) throw options.failure;
       switch (name) {
+        case 'craft_alternatives': return calculate(alternativesSchema, alternatives);
+        case 'craft_buy_vs_craft': return calculate(buySchema, buyVsCraft);
         case 'craft_plan': return calculate(planSchema, plan);
         case 'craft_evaluate': return calculate(evaluateSchema, evaluate);
         case 'craft_from_item': return calculate(fromItemSchema, fromItem);

@@ -17,6 +17,8 @@ const call = createService({ data: loadShippedPatch(SHIPPED_PATCH_DIR), essences
   prices, sync);
 const jobs = createJobs(call, prices, sync);
 const descriptions = {
+  craft_alternatives: 'Compare the requested goal with nearby goals by chance within budget. Pin any member to lock its OR slot. Fixed costs exclude bases.',
+  craft_buy_vs_craft: 'Compare priced listings against crafting from white. Each needs an item or English item_text matching base and ilvl. Check bounds and per-listing errors.',
   craft_plan: 'Pareto plans from white. Equal slot numbers are alternatives. Fixed costs exclude bases. Deep includes adaptive MDP by default. Exclude exact price keys.',
   craft_evaluate: 'Evaluate fixed steps from white. Pass plan steps unchanged with the same base, level, runes and budget. Display tier 1 is best.',
   craft_from_item: 'Supply item or English item_text. base_cost_ex rebuys the same state. Supply buy_price_ex and sell_price_ex for comparisons. Budget tests expected spend.',

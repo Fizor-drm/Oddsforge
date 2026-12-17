@@ -6,7 +6,7 @@ import { runesFor, usesAssumedPool, withRunes } from '../../engine/src/runes.ts'
 import type { ItemBase, ItemState } from '../../engine/src/types.ts';
 import { currencyKey, pricesForBase, stepCost, stepIsPriced, stepOmenIds } from '../../optimizer/src/cost.ts';
 import { pricedStepOf } from '../../optimizer/src/markovActions.ts';
-import { boneRole, markovFromItem } from '../../optimizer/src/markovFromItem.ts';
+import { boneRole, markovFromItem, type MarkovResult } from '../../optimizer/src/markovFromItem.ts';
 import { resolveProblem } from '../../optimizer/src/markovProblem.ts';
 import { optimizePareto, type TierTarget } from '../../optimizer/src/optimize.ts';
 import { slotIndexGroups } from '../../optimizer/src/slots.ts';
@@ -89,14 +89,27 @@ export function solve(ctx: Context, state: ItemState, tiers: TierTarget[], polic
   restartCost: number, deadline: number, unknown = false) {
   if (Date.now() >= deadline) timeout();
   const options = { restartCost, policy, maxMillis: Math.max(1, deadline - Date.now()) };
-  // The optimizer can recognize a finished item before building any weighted transitions.
-  function completedOnly() {
-    const refuse = (): never => { throw new Fault('UNKNOWN_WEIGHT', 'Pool contains unknown weights.', 'base'); };
-    const bones = boneRole(ctx.data, ctx.prices, state, tiers, policy);
-    const problem = resolveProblem(ctx.data, ctx.prices, state, tiers, options, bones, refuse);
-    return 'answer' in problem ? problem.answer : refuse();
+  if (unknown) {
+    const done = completedQuote(ctx, state, tiers, policy, restartCost);
+    if (done) return done;
+    throw new Fault('UNKNOWN_WEIGHT', 'Pool contains unknown weights.', 'base');
   }
-  const raw = unknown ? completedOnly() : markovFromItem(ctx.data, ctx.prices, state, tiers, options);
+  return reportPolicy(ctx, markovFromItem(ctx.data, ctx.prices, state, tiers, options), restartCost);
+}
+
+// resolveProblem checks the real goal predicate before constructing the transition lattice.
+// Leave refusals to the full solve so they keep the optimizer's reason and feasibility.
+export function completedQuote(ctx: Context, state: ItemState, tiers: TierTarget[],
+  policy: { excluded: Set<string> }, restartCost: number) {
+  if (state.rarity !== 'rare') return null;
+  const bones = boneRole(ctx.data, ctx.prices, state, tiers, policy);
+  const problem = resolveProblem(ctx.data, ctx.prices, state, tiers, { policy, restartCost }, bones,
+    reason => ({ answer: { expectedCost: Infinity, feasible: false, converged: true, bound: 'exact',
+      reason, nodes: [], edges: [], policy: new Map() } }));
+  return 'answer' in problem && problem.answer.feasible ? reportPolicy(ctx, problem.answer, restartCost) : null;
+}
+
+function reportPolicy(ctx: Context, raw: MarkovResult, restartCost: number) {
   const metrics = adaptiveMetrics(raw);
   const action = raw.nodes[0]?.action;
   const next_action = !action || !metrics.search_complete ? null : action.currency === 'essence'
