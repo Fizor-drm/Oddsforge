@@ -5,22 +5,22 @@ import type { ItemState, PlacedMod } from '../../engine/src/types.ts';
 import { goal, identity, money, prepare, solve, timeout, type Answer, type Progress } from './calculations.ts';
 import { Fault, type Context } from './contracts.ts';
 import { parse, parseSchema } from './parse.ts';
-import { targetSchema, validateTargets } from './targets.ts';
+import { resolveBase, targetSchema, validateTargets } from './targets.ts';
 
 const held = targetSchema.omit({ slot: true }).required().extend({
   fractured: z.boolean().optional(), desecrated: z.boolean().optional(),
 });
-const itemSchema = z.strictObject({ ...identity, rarity: z.enum(['normal', 'magic', 'rare']),
+export const itemSchema = z.strictObject({ ...identity, rarity: z.enum(['normal', 'magic', 'rare']),
   mods: z.array(held).max(12), corrupted: z.boolean().default(false) });
-export const fromItemSchema = z.strictObject({ ...goal,
-  item_text: parseSchema.shape.item_text.optional(), item: itemSchema.optional(),
+export const itemFields = { item_text: parseSchema.shape.item_text.optional(), item: itemSchema.optional() };
+export const fromItemSchema = z.strictObject({ ...goal, ...itemFields,
   buy_price_ex: money.optional(), sell_price_ex: money.optional(), white_base_cost_ex: money.optional(),
 });
 type Input = z.infer<typeof fromItemSchema>;
 type Decision = 'completed' | 'continue' | 'restart_cheaper' | 'buy_cheaper' |
   'over_budget' | 'infeasible' | 'indeterminate';
 
-function resolveItem(ctx: Context, input: Input): z.infer<typeof itemSchema> {
+function resolveItem(ctx: Context, input: Pick<Input, 'item' | 'item_text'>): z.infer<typeof itemSchema> {
   if (!!input.item === !!input.item_text)
     throw new Fault('UNRESOLVED_ITEM', 'Supply exactly one item or item_text.', 'item');
   if (input.item) return input.item;
@@ -50,12 +50,25 @@ function stateFor(ctx: Context, base: ItemState['base'], item: z.infer<typeof it
   return { base, level: item.ilvl, rarity: item.rarity, prefixes, suffixes, desecrated: !!carved.length };
 }
 
+export function heldState(ctx: Context, input: Pick<Input, 'item' | 'item_text'>, base: ItemState['base'], level: number) {
+  const item = resolveItem(ctx, input);
+  if (resolveBase(ctx.data, item.base).id !== base.id || item.ilvl !== level)
+    throw new Fault('UNRESOLVED_ITEM', 'Item base and ilvl must match the comparison.', 'item',
+      [{ action: 'match_goal', base: base.id, ilvl: level }]);
+  return stateFor(ctx, base, item);
+}
+
+export function heldTargets(ctx: Context, state: ItemState, prepared: ReturnType<typeof prepare>) {
+  const crafted = [...state.prefixes, ...state.suffixes].some(m => isEssenceMod(ctx.data.mods.get(m.modId)!));
+  return state.rarity === 'rare' || crafted ? prepared.named : prepared.tiers;
+}
+
 export function fromItem(ctx: Context, input: Input, deadline: number, progress?: Progress): Answer {
   const item = resolveItem(ctx, input);
-  const { base, assumed_weights, unknown, tiers, named, policy } = prepare(ctx, { ...input, ...item });
+  const prepared = prepare(ctx, { ...input, ...item });
+  const { base, assumed_weights, unknown, tiers, policy } = prepared;
   const state = stateFor(ctx, base, item);
-  const crafted = item.mods.some(m => isEssenceMod(ctx.data.mods.get(m.mod_id)!));
-  const current = solve(ctx, state, item.rarity === 'rare' || crafted ? named : tiers,
+  const current = solve(ctx, state, heldTargets(ctx, state, prepared),
     policy, input.base_cost_ex, deadline, unknown);
   if (current.stoppedEarly) timeout();
   const whiteCost = input.white_base_cost_ex ?? input.base_cost_ex;

@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { assumedWeightsFor } from '../../engine/src/assumedWeights.ts';
 import { whiteItem } from '../../engine/src/item.ts';
-import { evaluatePlan, type PlanStep } from '../../engine/src/plan.ts';
+import { evaluatePlan, type PlanResult, type PlanStep } from '../../engine/src/plan.ts';
 import { runesFor, usesAssumedPool, withRunes } from '../../engine/src/runes.ts';
 import type { ItemBase, ItemState } from '../../engine/src/types.ts';
 import { currencyKey, pricesForBase, stepCost, stepIsPriced, stepOmenIds } from '../../optimizer/src/cost.ts';
@@ -62,8 +62,11 @@ export function prepare(ctx: Context, input: Goal) {
 }
 
 function fixed(ctx: Context, base: ItemBase, ilvl: number, steps: readonly PlanStep[], budget?: number) {
+  return fixedResult(ctx, base, evaluatePlan(ctx.data, base, steps, ilvl), steps, budget);
+}
+
+export function fixedResult(ctx: Context, base: ItemBase, plan: PlanResult, steps: readonly PlanStep[], budget?: number) {
   const prices = pricesForBase(ctx.prices, base);
-  const plan = evaluatePlan(ctx.data, base, steps, ilvl);
   const metrics = fixedRestartMetrics(prices, plan, steps, budget);
   return { ...metrics, base_cost_included: false,
     steps: steps.map(s => encodeStep(ctx.data, s)),

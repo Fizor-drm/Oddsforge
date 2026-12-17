@@ -1,21 +1,9 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { expect, it } from 'vitest';
-import { loadShippedPatch, SHIPPED_PATCH_DIR } from '../../engine/src/loadPatch.ts';
-import type { PricesFile } from '../../optimizer/src/cost.ts';
+import { base, call, file, input, mods, now, source, targets } from './__fixtures__/comparison.ts';
 import { createService, type Response } from './service.ts';
 import { duration } from './calculations.ts';
 import { stepSchema } from './steps.ts';
 
-const data = loadShippedPatch(SHIPPED_PATCH_DIR);
-const file = JSON.parse(readFileSync(join(import.meta.dirname, '__fixtures__', 'boots-2026-12-17.json'), 'utf8')) as PricesFile;
-const source = { data, essences: [] };
-const call = createService(source, file);
-const now = new Date('2026-12-17');
-const base = 'Boots_dex_int';
-const targets = ['MovementVelocity', 'IncreasedLife', 'FireResistance'].map(m => ({ mod_id: base + '/' + m }));
-const input = { base, ilvl: 82, targets };
-const mods = targets.map(m => ({ ...m, tier_display: 1 }));
 const item = { base, ilvl: 82, rarity: 'rare', mods: mods.slice(0, 2) };
 function result(r: Response) {
   if (!r.ok) throw new Error(JSON.stringify(r.error));
