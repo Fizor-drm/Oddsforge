@@ -1,4 +1,6 @@
 {
+  "Some weights use the median of nearby tiers on the same base and affix side. The sample can include estimates.": "一部の重みには、同じベースの接頭・接尾別に、必要レベルが近いティアの中央値を使っています。標本にも推定値が含まれる場合があります。",
+  "Additional desecrated modifiers use an assumed weight of 2,500.": "追加した冒涜モッドの重みは2,500と仮定しています。",
   "Path of Exile 2 How to Craft": "Path of Exile 2 のクラフト方法",
   "AI chat": "AIチャット",
   "Created by": "作成者",

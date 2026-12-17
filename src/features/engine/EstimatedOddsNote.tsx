@@ -103,6 +103,8 @@ const EstimatedOddsNote: React.FC<{ odds: OddsSubject; className?: string; what?
     >
       {meaningless && <p><strong>{unknownLine}</strong></p>}
       {w.poolAssumed && <p>{poolLine}</p>}
+      {w.sources.includes('inferred:oddsforge-side-ilvl-median') && <p>Some weights use the median of nearby tiers on the same base and affix side. The sample can include estimates.</p>}
+      {w.sources.includes('inferred:oddsforge-desecrated') && <p>Additional desecrated modifiers use an assumed weight of 2,500.</p>}
     </NoteChip>
   );
 };

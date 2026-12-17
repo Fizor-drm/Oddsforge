@@ -7,6 +7,12 @@ const root = process.argv[2];
 const read = path => JSON.parse(readFileSync(path, 'utf8'));
 const { patch } = read('data/shipped-patch.json');
 const { mods } = read('data/patches/' + patch + '/mods.json');
+const abyss = read('data/oddsforge/abyss.json');
+if (abyss.source.patch === patch) {
+  for (const [code, row] of Object.entries(abyss.additions)) {
+    for (const base of row.bases) mods.push({id: base + '/Desecrated_' + code, text: row.text, tiers: [row]});
+  }
+}
 const { items } = read('data/patches/' + patch + '/base_items.json');
 const names = {};
 const missing = {};

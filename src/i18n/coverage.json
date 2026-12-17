@@ -14,8 +14,8 @@
       "total": 207
     },
     "mods": {
-      "matched": 3061,
-      "total": 3140
+      "matched": 3125,
+      "total": 3207
     }
   },
   "missing": {
@@ -101,7 +101,10 @@
       "Wands_fire/PerfectEssence_EssenceAbyss",
       "Wands_lightning/PerfectEssence_EssenceAbyss",
       "Wands_physical/PerfectEssence_EssenceAbyss",
-      "Wands/PerfectEssence_EssenceAbyss"
+      "Wands/PerfectEssence_EssenceAbyss",
+      "Crest_Shields/Desecrated_AbyssModShieldUlamanSuffixLightningTakenAsPhysAndGlancingWhileActiveBlocking",
+      "Targes/Desecrated_AbyssModShieldUlamanSuffixLightningTakenAsPhysAndGlancingWhileActiveBlocking",
+      "Tower_Shields/Desecrated_AbyssModShieldUlamanSuffixLightningTakenAsPhysAndGlancingWhileActiveBlocking"
     ]
   }
 }
