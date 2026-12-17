@@ -3,7 +3,7 @@
 Free, local Path of Exile 2 crafting tools. This is a modified fork of
 [POE2_HTC](https://github.com/Dboire9/POE2_HTC) by Dboire (Dboire9), under
 [AGPL-3.0](LICENSE). Modified 2026-12-17: shared craft contracts, validation,
-read-only MCP server and branding. [Corresponding source](https://github.com/Fizor-drm/Oddsforge).
+read-only MCP server, isolated craft calculations and branding. [Corresponding source](https://github.com/Fizor-drm/Oddsforge).
 
 ## Local MCP server (Node 24 LTS)
 
@@ -15,8 +15,34 @@ no API key, game access or price refresh is required. Tools:
 - `craft_mod_pool`: `{"base":"Rings","ilvl":82,"affix":"suffix","offset":0,"limit":10}`
 - `craft_prices`: `{"keys":["exalt","chaos"],"overrides":{"currency":{"chaos":12}}}`
 - `craft_parse_item`: `{"item_text":"Rarity: Magic\nEnveloped Masked Greathelm\n--------\nItem Level: 81\n--------\n+219 to Armour"}`
+- `craft_plan` accepts `{"base":"Boots_dex_int","ilvl":82,"targets":[{"mod_id":"Boots_dex_int/MovementVelocity"},{"mod_id":"Boots_dex_int/IncreasedLife"},{"mod_id":"Boots_dex_int/FireResistance"}],"budget_ex":50,"include_mdp":true}`.
+- `craft_evaluate` accepts a frontier entry’s unchanged `steps` with the same base, ilvl, runes and optional budget.
+  Orb strength uses `tier`. For a regular essence, `tier_display` selects the purchased level.
+- `craft_from_item` accepts English `item_text` or a structured item such as
+  `{"item":{"base":"Boots_dex_int","ilvl":82,"rarity":"rare","mods":[{"mod_id":"Boots_dex_int/MovementVelocity","tier_display":1}]},"targets":[{"mod_id":"Boots_dex_int/MovementVelocity"}]}`.
+  Include every explicit mod with its actual tier and any fractured or desecrated flags.
 
-Weights are community estimates. Display tiers start at T1 (best). Missing prices are
+Equal target `slot` numbers mean OR. Use exact price keys and omen IDs in
+`exclude_currencies`, including separate strengths such as `transmute_greater`.
+Fixed metrics exclude base costs. Adaptive restarts buy another copy of the starting
+state for `base_cost_ex` (default 0). For a held item this assumes it can be reacquired
+at that price. The next action and expected cost describe continuing to the specified Rare.
+With both `buy_price_ex` and `sell_price_ex`, compare continuation with buying or
+crafting from white, deducting sale proceeds from both alternatives. The white route
+pays `white_base_cost_ex` (defaults to `base_cost_ex`) up front and on restarts.
+The budget tests the lowest net expected spend. Missing comparison prices limit the
+budget test to continuation and otherwise leave the choice indeterminate.
+
+Standard effort allows 10 seconds, quick 2 and deep 60. Only deep includes MDP
+by default in craft_plan. Set `include_mdp` explicitly to override or `max_millis`
+to shorten the deadline. Two calculations can run at once. Duplicates share a job,
+and up to 64 complete responses are cached. MCP cancellation stops the worker once
+all callers leave. An incomplete frontier may improve with more time. Check
+`search_complete`, warnings and the bound before comparing results. A lower or
+upper bound qualifies the reported adaptive cost and cannot settle a comparison.
+
+Weights are community estimates. An eligible placeholder weight blocks a solve with
+`UNKNOWN_WEIGHT`. Already-completed items need no weighted draw. Display tiers start at T1 (best). Missing prices are
 unavailable, not free. The sheet identifies estimates in aggregate, not by listing.
 `prices_as_of` is the last price change date; acquisition time is unknown. `STALE_PRICES`
 starts the next UTC day. An override affects only that call. Read-only results use null
@@ -25,7 +51,9 @@ cannot certify its crossing; adaptive solver bounds are not restart distribution
 
 To sync, add `upstream` pointing to the original repository, `git fetch upstream`, review
 and merge the selected upstream revision on `beta`, then run `npm test -- --run`.
-Record the revision and actual sync time separately from the price date. Leave the fork's
+Record the full upstream commit and UTC sync time in [upstream-sync.json](upstream-sync.json)
+as `upstream_commit` and `synced_at`. The initial record identifies the verified data
+revision and fetch time. Restart the server after a sync to load the new snapshot. Leave the fork's
 price refresh workflow disabled. The following project documentation and badges refer to upstream.
 
 ## POE2 How To Craft (upstream)

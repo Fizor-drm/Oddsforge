@@ -6,12 +6,20 @@ import { CallToolRequestSchema, ListToolsRequestSchema, type Tool } from '@model
 import { z } from 'zod';
 import { loadShippedPatch, SHIPPED_PATCH_DIR } from '../../engine/src/loadPatch.ts';
 import type { PricesFile } from '../../optimizer/src/cost.ts';
-import { createService, schemas } from '../../craft-service/src/service.ts';
+import { createJobs } from './jobs.ts';
+import { syncSchema } from '../../craft-service/src/contracts.ts';
+import { computations, createService, schemas } from '../../craft-service/src/service.ts';
 
 const read = (file: string): unknown => JSON.parse(readFileSync(join(SHIPPED_PATCH_DIR, file), 'utf8'));
+const sync = syncSchema.parse(JSON.parse(readFileSync(new URL('../../../upstream-sync.json', import.meta.url), 'utf8')));
+const prices = read('prices.json') as PricesFile;
 const call = createService({ data: loadShippedPatch(SHIPPED_PATCH_DIR), essences: read('essences.json') },
-  read('prices.json') as PricesFile);
+  prices, sync);
+const jobs = createJobs(call, prices, sync);
 const descriptions = {
+  craft_plan: 'Pareto plans from white. Equal slot numbers are alternatives. Fixed costs exclude bases. Deep includes adaptive MDP by default. Exclude exact price keys.',
+  craft_evaluate: 'Evaluate fixed steps from white. Pass plan steps unchanged with the same base, level, runes and budget. Display tier 1 is best.',
+  craft_from_item: 'Supply item or English item_text. base_cost_ex rebuys the same state. Supply buy_price_ex and sell_price_ex for comparisons. Budget tests expected spend.',
   craft_search: 'Find English base, mod, currency, essence and omen names. Use IDs for subsequent calls.',
   craft_mod_pool: 'List prefixes and suffixes by base and item level. T1 is best. Weights are estimates.',
   craft_prices: 'Read exalt-equivalent prices. Optional keys select listings; overrides apply only to this call.',
@@ -25,8 +33,12 @@ const tools = Object.entries(schemas).map(([name, schema]): Tool => ({
 // eslint-disable-next-line @typescript-eslint/no-deprecated -- McpServer rejects arguments before our handler.
 const server = new Server({ name: 'Oddsforge', version: '1.2.0' }, { capabilities: { tools: {} } });
 server.setRequestHandler(ListToolsRequestSchema, () => ({ tools }));
-server.setRequestHandler(CallToolRequestSchema, ({ params }) => {
-  const result = call(params.name, params.arguments ?? {}, new Date());
+server.setRequestHandler(CallToolRequestSchema, async ({ params }, { signal }) => {
+  const args = params.arguments ?? {};
+  const now = new Date();
+  const result = Object.hasOwn(computations, params.name)
+    ? await jobs.run(params.name as keyof typeof computations, args, now, signal)
+    : call(params.name, args, now);
   return { isError: !result.ok, structuredContent: result, content: [{ type: 'text', text: JSON.stringify(result) }] };
 });
 await server.connect(new StdioServerTransport());

@@ -10,7 +10,7 @@ it('AC02/04/11/17/24/27: real stdio discovery, calls, structured failures and is
   try {
     await client.connect(transport);
     const { tools } = await client.listTools();
-    expect(tools.map(t => t.name).sort()).toEqual(['craft_mod_pool', 'craft_parse_item', 'craft_prices', 'craft_search']);
+    expect(tools.map(t => t.name).sort()).toEqual(['craft_evaluate', 'craft_from_item', 'craft_mod_pool', 'craft_parse_item', 'craft_plan', 'craft_prices', 'craft_search']);
     expect(tools.every(t => t.annotations?.readOnlyHint && t.inputSchema.additionalProperties === false)).toBe(true);
     async function call(name: string, args: Record<string, unknown>) {
       const response = await client.callTool({ name, arguments: args });
@@ -21,6 +21,17 @@ it('AC02/04/11/17/24/27: real stdio discovery, calls, structured failures and is
       expect(response.content).toEqual([{ type: 'text', text: JSON.stringify(response.structuredContent) }]);
       return body;
     }
+    const base = 'Boots_dex_int';
+    const targets = ['MovementVelocity', 'IncreasedLife', 'FireResistance'].map(m => ({ mod_id: base + '/' + m }));
+    const plan = await call('craft_plan', { base, ilvl: 82, targets });
+    expect(plan).toMatchObject({ ok: true, upstream_sync: { synced_at: expect.any(String) }, result: { mdp: null } });
+    if (!plan.ok || !Array.isArray(plan.result.frontier)) throw new Error('Expected a frontier');
+    const first = plan.result.frontier[0];
+    if (!first || typeof first !== 'object' || !('steps' in first)) throw new Error('Expected plan steps');
+    expect(await call('craft_evaluate', { base, ilvl: 82, steps: first.steps }))
+      .toMatchObject({ ok: true, snapshot_id: plan.snapshot_id, result: first });
+    expect(await call('craft_from_item', { targets, item: { base, ilvl: 82, rarity: 'rare',
+      mods: targets.map(t => ({ ...t, tier_display: 1 })) } })).toMatchObject({ result: { decision: 'completed' } });
     const search = await call('craft_search', { query: ' movement speed ', kind: 'mod', base: 'Boots', ilvl: 82 });
     expect(search).toMatchObject({ ok: true, input: { query: 'movement speed' }, result: { results: expect.any(Array) } });
     expect(await call('craft_mod_pool', { base: 'Rings', ilvl: 82, limit: 1 })).toMatchObject({ ok: true, result: { next_offset: 1 } });
