@@ -50,10 +50,12 @@ test('local-only chat protects the key, streams results, cancels and leaves the 
     await waiting;
     await page.getByRole('button', { name: 'Stop', exact: true }).click();
     await cancelled.promise;
-    const failed = page.waitForResponse(url + '/api/chat');
+    const failed = page.waitForResponse(url + '/api/chat').then(response=>response.text());
     await askQuestion();
     await expect(page.getByText(/HTTP 401/)).toBeVisible();
-    expect([await (await failed).text(), await page.content(), ...logs].join('')).not.toContain(key);
+    expect([await failed, await page.content(), ...logs].join('')).not.toContain(key);
+    await page.keyboard.press('Escape');
+    await expect(page.getByTestId('chat-toggle')).toHaveAttribute('aria-expanded','false');
     await page.getByRole('button', { name: /^Add / }).first().click();
     await page.getByRole('button', { name: 'Find plans' }).click();
     await expect(page.getByText(/True expected cost|checked [\d,]+ plans?/).first()).toBeVisible();

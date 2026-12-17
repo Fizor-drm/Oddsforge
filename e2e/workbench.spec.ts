@@ -39,12 +39,46 @@ test('Japanese workbench · engine values, stable identity, JSON, mobile and lan
   await expect(meta).toHaveAttribute('data-result-id',id!);
   await expect(page.locator('footer')).toBeInViewport();
   await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
-  if (process.env.ODDS_SHOTS) await page.screenshot({path:'../desktop.png'});
+  const project = page.getByTestId('project-item');
+  await expect(project.locator('.tier-badge')).toHaveText(['T6','T9','T8']);
+  await expect(project).toContainText('目標 T1–T6');
+  await expect(project.locator('.tally')).toHaveText('P2 S1 C0');
+  const fonts = await page.evaluate(async ()=>{
+    await document.fonts.ready;
+    const ctx=document.createElement('canvas').getContext('2d')!;
+    ctx.font='16px Fontin';
+    return {loaded:Array.from(document.fonts).filter(f=>f.family.includes('Fontin')).map(f=>f.status),
+      digits:Array.from('0123456789',n=>ctx.measureText(n).width)};
+  });
+  const cells = await page.getByTestId('spending').locator('.digit-cell').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().width));
+  expect(cells.length).toBeGreaterThan(4);
+  expect(new Set(cells).size).toBe(1);
+  if(fonts.loaded.length) expect(fonts.loaded).toEqual(['loaded','loaded']);
+  if(process.env.ODDS_SHOTS) {
+    console.log(fonts);
+    await page.screenshot({path:'../desktop.png'});
+
+  }
+  const key = 'Boots_dex_int/MovementVelocity';
+  await page.getByTestId('tab-suffixes').click();
+  await expect(page.getByTestId('tiers-'+key)).toBeHidden();
+  await page.getByTestId('tab-prefixes').click();
+  await page.getByTestId('tiers-'+key).click();
+  const chosen = page.getByTestId('tier-'+key+'-6');
+  await expect(chosen).toHaveAttribute('aria-pressed','true');
+  if (process.env.ODDS_SHOTS) await page.screenshot({path:'../tiers.png'});
+  await chosen.click();
+  await expect(page.getByTestId('pin-'+key)).toHaveCount(0);
+  await page.getByTestId('undo').click();
+  await expect(page.getByTestId('pin-'+key)).toBeVisible();
+  await page.getByTestId('tab-implicits').click();
+  await expect(page.getByText(/暗黙モッドはこの計算/)).toBeVisible();
+  await page.getByTestId('tab-all').click();
   await page.setViewportSize({width:390,height:844});
   for (const label of ['アイテムと目標','モッドプール','計算結果']) {
     await page.getByRole('button',{name:label,exact:true}).click();
-    if(process.env.ODDS_SHOTS) console.log(await page.evaluate(()=>[...document.querySelectorAll('body *')].filter(el=>el.getBoundingClientRect().right>392).map(e=>[e.tagName,e.getAttribute('class'),e.textContent?.slice(0,18)]).slice(0,12)));
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    if(label==='アイテムと目標' && process.env.ODDS_SHOTS) await page.screenshot({path:'../mobile-item.png'});
     if (label==='計算結果' && process.env.ODDS_SHOTS) await page.screenshot({path:'../mobile.png'});
   }
   await page.getByTestId('language').selectOption('en');
@@ -52,6 +86,26 @@ test('Japanese workbench · engine values, stable identity, JSON, mobile and lan
   await page.reload();
   await expect(page.getByTestId('language')).toHaveValue('en');
   await expect(page.getByTestId('budget')).toHaveValue('50');
+});
+
+test.describe('Item tiers',()=>{
+  test.use({deviceScaleFactor:2});
+  test('Held tiers show matching and missed goals independently of colour',async ({page})=>{
+    const wire=JSON.parse(Buffer.from(s,'base64url').toString());
+    wire.m='i';
+    wire.i={b:'Boots_dex_int',lv:82,r:'r',px:[['MovementVelocity',2],['IncreasedLife',4]],sx:[['FireResistance',8]],sm:'p',
+      t:[['MovementVelocity',3],['IncreasedLife',3],['FireResistance',8]]};
+    await page.goto('/?s='+Buffer.from(JSON.stringify(wire)).toString('base64url'));
+    const item=page.getByTestId('project-item');
+    const badges=item.locator('.tier-badge');
+    await expect(badges).toHaveText(['T2','T4','T8']);
+    expect(await badges.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-grade-tier')))).toEqual(['gold','blue','silver']);
+    await expect(item.locator('.tier-reading small')).toHaveText([/目標 T1–T3.*範囲内/,/目標 T1–T3.*範囲外/,/目標 T1–T8.*範囲内/]);
+    if(process.env.ODDS_SHOTS) {
+      await page.evaluate(()=>document.fonts.ready);
+      await item.screenshot({path:'../item.png',scale:'device'});
+    }
+  });
 });
 
 test('Both languages find the same modifier, keyboard adds it and URL restores pins and exclusions', async ({page})=>{

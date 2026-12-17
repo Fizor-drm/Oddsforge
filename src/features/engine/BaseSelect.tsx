@@ -22,7 +22,7 @@ const NEW_CATEGORIES: ReadonlySet<string> = new Set(
 );
 
 // "Body_Armours" -> "Body Armours"; "OneHand_Maces" -> "One Hand Maces".
-function categoryLabel(category: string): string {
+export function categoryLabel(category: string): string {
   return category.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
 }
 

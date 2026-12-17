@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import TierBadge from "./TierBadge";
 import React, { useState } from 'react';
 import { Card } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
@@ -46,14 +47,16 @@ const Slot: React.FC<{ slot: EngineSlot }> = ({ slot }) => {
       >
         <span className="text-amber-600 dark:text-amber-400">⇄</span>
         <span>{slot.text}</span>
-        <span className="font-mono text-[10px] text-muted-foreground">{slot.tierLabel}</span>
+        {slot.tierDisplay && <TierBadge tier={slot.tierDisplay} />}
+        <span className="text-xs text-muted-foreground">{slot.tierLabel?.replace(/^T\d+(?: · |$)/,'')}</span>
       </span>
     );
   }
   return (
     <span className="inline-flex items-center gap-1 rounded border border-border/60 px-1.5 py-0.5 text-xs">
       <span>{slot.text}</span>
-      <span className="font-mono text-[10px] text-muted-foreground">{slot.tierLabel}</span>
+      {slot.tierDisplay && <TierBadge tier={slot.tierDisplay} />}
+        <span className="text-xs text-muted-foreground">{slot.tierLabel?.replace(/^T\d+(?: · |$)/,'')}</span>
     </span>
   );
 };

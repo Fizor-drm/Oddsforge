@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import TierBadge from "./TierBadge";
 import { tierText } from '../../i18n/locale';
 import React from 'react';
 import { Card } from '../../components/ui/card';
@@ -190,7 +191,8 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
                     "+# to Level of all Fire Spell Skills" — or worse, before the data fix,
                     "+1 …" from the WORST tier — beside a dropdown saying "T1 · of Inferno ·
                     ilvl 81 · 5–5", leaving the reader to join the two up. */}
-                <span className="flex-1 min-w-40 text-sm">{tierText(mod, t.tierDisplay, modTextAtTier(mod, t.tierDisplay))}</span>
+                <TierBadge tier={t.tierDisplay} />
+              <span className="flex-1 min-w-40 text-sm">{tierText(mod, t.tierDisplay, modTextAtTier(mod, t.tierDisplay))}</span>
                 {mod.source === 'desecrated' && <span className="text-[10px] rounded bg-rose-500/15 px-1 text-rose-600 dark:text-rose-300">desecrated</span>}
                 {mod.source === 'perfect' && <span className="text-[10px] rounded bg-purple-500/15 px-1 text-purple-600 dark:text-purple-300">perfect essence</span>}
                 {mod.source === 'alloy' && <span className="text-[10px] rounded bg-amber-500/15 px-1 text-amber-600 dark:text-amber-300">alloy</span>}

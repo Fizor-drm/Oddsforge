@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import { translate, official } from '../../i18n/locale';
 import React, { useState } from 'react';
 import { InfoTip } from '../../components/ui/info-tip';
 import {
@@ -18,6 +19,7 @@ import {
  * rules and it survives a reload.
  */
 const CurrencyExclusions: React.FC = () => {
+  const [query,setQuery] = useState("");
   const exclusions = useExclusions();
   const [open, setOpen] = useState(false);
   const excludedCount = toExcludedKeys(exclusions).length;
@@ -60,7 +62,10 @@ const CurrencyExclusions: React.FC = () => {
               If that makes a craft impossible, you’ll be told rather than shown a plan you can’t run.
             </InfoTip>
           </p>
-          {ALL_GROUPS.map((g) => {
+          <input type="search" data-testid="currency-search" aria-label="Search currency" placeholder="Search currency"
+            className="w-full px-2" value={query} onChange={e=>setQuery(e.target.value)}/>
+          {ALL_GROUPS.filter(g=>[g.id,g.label,translate(g.label),official(g.label)??'',...g.members.flatMap(m=>[m.label,translate(m.label)])]
+            .some(v=>v.toLowerCase().includes(query.trim().toLowerCase()))).map((g) => {
             const entry = exclusions[g.id];
             const on = entry !== undefined;
             return (

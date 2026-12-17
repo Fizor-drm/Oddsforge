@@ -1,5 +1,8 @@
 /** @jsxImportSource @/i18n */
-import { TierTable, type PoolData } from './TierTable';
+import TierBadge from "./TierBadge";
+import type { LabCraft } from './useLabCraft';
+import { matchesMod,translate } from '../../i18n/locale';
+import { Tags, TierTable, type PoolData } from './TierTable';
 import React from 'react';
 import type { EngineMod } from '../../lib/engine';
 import { AnyModRow } from './FreeSlots';
@@ -22,6 +25,7 @@ function tierOption(mod: EngineMod, ti: EngineMod['tiers'][number]): string {
 }
 
 interface ModColumnProps {
+  lab: LabCraft;
   readonly data: PoolData;
   readonly source: string;
   readonly togglePinned: (id: string) => void;
@@ -53,7 +57,7 @@ interface ModColumnProps {
 // each render, so React would remount this whole subtree on every keystroke — dropping the search box's
 // focus and detaching the "+" buttons mid-interaction. Hoisting it fixes both.
 const ModColumn: React.FC<ModColumnProps> = ({
-  data, source, togglePinned, title, side, list: all, count, cap, spare, blockFor, pickTier, onPickTier, onAdd,
+  lab, data, source, togglePinned, title, side, list: all, count, cap, spare, blockFor, pickTier, onPickTier, onAdd,
 }) => {
   const list = source ? all.filter(m => m.source === source) : all;
   return <details open className="forge-group flex-1 min-w-0">
@@ -63,6 +67,16 @@ const ModColumn: React.FC<ModColumnProps> = ({
     </summary>
     <div>
       {spare && <AnyModRow side={side} block={spare.block} onAdd={spare.onAdd} />}
+      {lab.targets.map(t=>{
+        const m = lab.modById.get(t.modId);
+        if(!m || m.type!==side || (source && m.source!==source) || !matchesMod(m,lab.search.trim().toLowerCase())) return null;
+        return <div className="forge-row chosen" key={m.id} data-mod-id={m.id}>
+          <TierTable mod={m} data={data} disabled={false} selected={t.tierDisplay} onAdd={v=>lab.patchTarget(m.id,{tierDisplay:v})} remove={()=>lab.removeTarget(m.id)} />
+          <div><button className="affix-effect" onClick={e=>e.currentTarget.closest('.forge-row')?.querySelector('summary')?.click()}>
+            <span>✓ {translate(m.text)}</span> <TierBadge tier={t.tierDisplay} /> {lab.pinned.has(m.id)&&'Pinned'}
+          </button><Tags mod={m} data={data}/></div>
+        </div>;
+      })}
       {list.length === 0 && <p className="px-2 py-3 text-xs text-muted-foreground">No matches</p>}
       {list.map((m) => {
         const isEssence = m.source === 'essence';
@@ -79,12 +93,12 @@ const ModColumn: React.FC<ModColumnProps> = ({
             <TierTable mod={m} data={data} disabled={disabled} onAdd={value => onAdd(m, value)} />
           <div
             onClick={e => {
-              if (!disabled && !(e.target as HTMLElement).closest('button,select')) onAdd(m, tier);
+              if (!(e.target as HTMLElement).closest('button,select')) e.currentTarget.closest('.forge-row')?.querySelector('summary')?.click();
             }}
             className={`flex items-center gap-1.5 px-2 py-1 ${disabled ? 'opacity-40' : ''}`}
             title={disabled ? reason : m.id}
           >
-            <span className="flex-1 min-w-0 truncate text-sm">{m.text}</span>
+            <span className="affix-effect flex-1 min-w-0 truncate text-sm"><span>{m.text}</span> <Tags mod={m} data={data}/></span>
             {isEssence && <span className="shrink-0 rounded bg-purple-500/15 px-1 text-[10px] text-purple-600 dark:text-purple-300">ess</span>}
             {isPerfect && <span className="shrink-0 rounded bg-fuchsia-500/15 px-1 text-[10px] text-fuchsia-600 dark:text-fuchsia-300">perf</span>}
             {isAlloy && <span className="shrink-0 rounded bg-amber-500/15 px-1 text-[10px] text-amber-600 dark:text-amber-300">alloy</span>}

@@ -1,5 +1,5 @@
 /** @jsxImportSource @/i18n */
-import { poolKeys } from './TierTable';
+import { AffixTabs, poolKeys } from './TierTable';
 import React from 'react';
 import { Card } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
@@ -7,6 +7,7 @@ import { SearchEffort } from './SearchEffort';
 import { InfoTip } from '../../components/ui/info-tip';
 import RunePicker from './RunePicker';
 import CurrencyExclusions from './CurrencyExclusions';
+import { BaseLookup } from "./BaseLookup";
 import BaseSelect, { BaseOddsHint } from './BaseSelect';
 import ModColumn from './ModColumn';
 import { selectCls } from './ui';
@@ -84,6 +85,7 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
         </Button>
       </div>
 
+      <BaseLookup craft={lab} />
       <CurrencyExclusions />
 
 
@@ -103,7 +105,7 @@ export function LabPool({ lab }: { lab: LabCraft }) {
   const { search, setSearch, filtered, counts, spare, limits, offerSpare, spareBlock, addSpare,
     blockFor, pickTier, onPickTier, addTarget, togglePinned, data } = lab;
   const [source, setSource] = React.useState('');
-  const pool = { data, source, togglePinned };
+  const pool = { data, source, togglePinned, lab };
   return (
       <div className="forge-pool" onKeyDown={poolKeys}>
         <div className="forge-filter">
@@ -123,7 +125,7 @@ export function LabPool({ lab }: { lab: LabCraft }) {
         </div>
         {/* Stacks on a phone. A bare `flex` kept both columns side by side at every width, so
             on a narrow screen each got half of it and the mod text was crushed to nothing. */}
-        <div className="flex flex-col sm:flex-row gap-4">
+        <AffixTabs>
           <ModColumn {...pool}
             title="Prefixes" side="prefix" list={filtered.prefixes}
             count={counts.prefix + spare.prefixes} cap={limits.prefixes}
@@ -136,7 +138,7 @@ export function LabPool({ lab }: { lab: LabCraft }) {
             {...(offerSpare && !source ? { spare: { block: spareBlock('suffix'), onAdd: () => addSpare('suffix') } } : {})}
             blockFor={blockFor} pickTier={pickTier} onPickTier={onPickTier} onAdd={addTarget}
           />
-        </div>
+        </AffixTabs>
       </div>
   );
 }

@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import TierBadge from "./TierBadge";
 import { tierText } from '../../i18n/locale';
 import React from 'react';
 import { Card } from '../../components/ui/card';
@@ -82,6 +83,7 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
               <Badge variant={mod.type === 'prefix' ? 'default' : 'secondary'} className="text-[10px]">
                 {mod.type === 'prefix' ? 'P' : 'S'}
               </Badge>
+              <TierBadge tier={t.tierDisplay} />
               <span className="flex-1 min-w-40 text-sm">
                 {/* Resolved against the tier chosen on THIS row, the same as the Item tab. The
                     picker list above deliberately keeps its `#`: no tier has been chosen there,

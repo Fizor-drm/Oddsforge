@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import TierBadge from "./TierBadge";
 import React from 'react';
 import type { EngineMarkovResult, EnginePolicyNode, PolicyMod } from '../../lib/engine';
 import { formatIn, pickUnit, type CostUnit, type Rates } from '../../lib/currency';
@@ -313,11 +314,7 @@ const PositionList: React.FC<{ readonly items: readonly PolicyMod[]; readonly to
           {m.type === 'prefix' ? 'P' : 'S'}
         </span>
         {m.tier !== undefined && (
-          <span className="mt-px shrink-0 tabular-nums text-[10px] font-semibold leading-4 text-muted-foreground"
-            title={`asked at tier ${m.tier} or better`}
-          >
-            T{m.tier}+
-          </span>
+          <span title={`asked at tier ${m.tier} or better`}><TierBadge tier={m.tier} orBetter /></span>
         )}
         <span className={tone}>{m.text}</span>
       </li>

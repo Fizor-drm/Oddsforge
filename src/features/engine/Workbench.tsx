@@ -1,4 +1,6 @@
 /** @jsxImportSource @/i18n */
+import ProjectHistory from './ProjectHistory';
+import { ProjectItem } from './ProjectItem';
 import { Handoff } from './Handoff';
 import { useEffect, useState, type ReactNode } from 'react';
 import { priceBasis, type Engine } from '../../lib/engine';
@@ -43,14 +45,15 @@ export default function Workbench({ item, pool, results, engine, found, progress
     {progress && <div className="forge-progress"><span>Updating · previous results remain visible</span>{progress}</div>}
     <div className="workbench">
       {[item, pool, results].map((content,i) => <section className="forge-pane" key={i} id={'craft-pane-' + i} aria-label={titles[i]}>
-        <div className="forge-title">
+        {i===1 && <div className="forge-title">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d={marks[i]} /></svg>
           <h2>{titles[i]}</h2>
           {i === 1 && <small>Weights are estimates</small>}
-        </div>
+        </div>}
+        {i===2 && <><ProjectHistory craft={craft}/><h2 className="ledger-bar">Spending</h2></>}
         {i === 2 && <Source engine={engine} found={found} />}
         {i === 2 && <Handoff engine={engine} craft={craft} found={found} />}
-        <div className="forge-scroll">{content}</div>
+        <div className="forge-scroll">{i===0 && <ProjectItem craft={craft}/>}{content}</div>
       </section>)}
     </div>
   </>;

@@ -1,5 +1,6 @@
 /** @jsxImportSource @/i18n */
-import { poolKeys } from './TierTable';
+import TierBadge from "./TierBadge";
+import { AffixTabs, poolKeys } from './TierTable';
 import { tierText } from '../../i18n/locale';
 import React from 'react';
 import { Card } from '../../components/ui/card';
@@ -8,6 +9,7 @@ import { Button } from '../../components/ui/button';
 import { InfoTip } from '../../components/ui/info-tip';
 import { modTextAtTier } from '../../lib/engineMap';
 import { importToItem } from '../../lib/importItem';
+import { BaseLookup } from "./BaseLookup";
 import BaseSelect, { BaseOddsHint } from './BaseSelect';
 import RunePicker from './RunePicker';
 import PasteItem from './PasteItem';
@@ -27,6 +29,7 @@ const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
       {/* Above the pickers, because it REPLACES them: someone holding the item should not have to
           find its row in the base list before they can start. `importToItem` writes the whole item
           in ONE update — see there for why five setters was a bug rather than a style. */}
+      <BaseLookup craft={it} />
       {engine && <PasteItem data={engine.data} onApply={importToItem} />}
       <div className="flex flex-wrap items-end gap-4">
         <BaseSelect bases={bases} value={baseId} onChange={changeBase} />
@@ -73,9 +76,10 @@ const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
               const isDesecrated = alwaysDesecrated || desecratedIds.has(m.id);
               return (
                 <span
-                  key={m.id} data-grade={isFractured ? 'fractured' : isDesecrated ? 'desecrated' : m.source}
+                  key={m.id} data-mod-id={m.id} data-grade={isFractured ? 'fractured' : isDesecrated ? 'desecrated' : m.source}
                   className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-sm ${isFractured ? 'border-amber-500/60 bg-amber-500/10' : 'border-border/60'}`}
                 >
+                  {heldTier.has(m.id) && <TierBadge tier={heldTier.get(m.id)!} />}
                   <Badge variant={m.type === 'prefix' ? 'default' : 'secondary'} className="text-[10px]">{m.type === 'prefix' ? 'P' : 'S'}</Badge>
                   {tierText(m, heldTier.get(m.id) ?? 1, modTextAtTier(m, heldTier.get(m.id) ?? 1))}
                   {/* The tier this mod is ROLLED AT, not a tier you are asking for. It decides
@@ -182,7 +186,7 @@ export function ItemPool({ it }: { it: ItemCraft }) {
         <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Mods already on your item</p>
         <label htmlFor="item-mod-search" className="sr-only">Search modifiers to add to your item</label>
         <input
-          id="item-mod-search"
+          data-testid="mod-search" id="item-mod-search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search modifiers to add to your item…"
@@ -190,11 +194,10 @@ export function ItemPool({ it }: { it: ItemCraft }) {
         />
         {/* Stacks on a phone. A bare `flex` kept both columns side by side at every width, so
             on a narrow screen each got half of it and the mod text was crushed to nothing. */}
-        <div className="flex flex-col sm:flex-row gap-4">
+        <AffixTabs>
           <BuilderColumn data={engine?.data} patch={patchItemMod} title="Prefixes" list={filtered.prefixes} count={prefixes.length} cap={capOf('prefix')} occupiedFamilies={occupiedFamilies} onAdd={addItemMod} />
           <BuilderColumn data={engine?.data} patch={patchItemMod} title="Suffixes" list={filtered.suffixes} count={suffixes.length} cap={capOf('suffix')} occupiedFamilies={occupiedFamilies} onAdd={addItemMod} />
-        </div>
+        </AffixTabs>
       </div>
-
   );
 }

@@ -35,7 +35,9 @@ describe('AlternativesView', () => {
     render(<AlternativesView alts={alts} budget={30} />);
     // Row 0 is the exact target: all three mods at T1, each labelled with its range.
     expect(screen.getAllByText('+# to maximum Mana').length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/^T1 · 150–164$/).length).toBeGreaterThan(0);
+    const chip = screen.getAllByText('+# to maximum Mana')[0]!.parentElement!;
+    expect(within(chip).getByText('T1')).toHaveAttribute('data-grade-tier','gold');
+    expect(within(chip).getByText('150–164')).toBeVisible();
   });
 
   it('renders a dropped mod struck through, naming what you give up', () => {
