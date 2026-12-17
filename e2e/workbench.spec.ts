@@ -99,6 +99,16 @@ test.describe('Item tiers',()=>{
     const item=page.getByTestId('project-item');
     const badges=item.locator('.tier-badge');
     await expect(badges).toHaveText(['T2','T4','T8']);
+    const sizes = await badges.evaluateAll(nodes=>nodes.map(n=>{
+      const effect = n.closest('.item-effect')!.lastElementChild!;
+      return {font:parseFloat(getComputedStyle(n).fontSize), text:parseFloat(getComputedStyle(effect).fontSize),
+        height:n.getBoundingClientRect().height,line:parseFloat(getComputedStyle(effect).lineHeight)};
+    }));
+    for (const size of sizes) {
+      expect(size.font).toBeLessThanOrEqual(size.text);
+      expect(size.font).toBeGreaterThanOrEqual(12);
+      expect(size.height).toBeLessThanOrEqual(size.line);
+    }
     expect(await badges.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-grade-tier')))).toEqual(['gold','blue','silver']);
     await expect(item.locator('.tier-reading small')).toHaveText([/目標 T1–T3.*範囲内/,/目標 T1–T3.*範囲外/,/目標 T1–T8.*範囲内/]);
     if(process.env.ODDS_SHOTS) {

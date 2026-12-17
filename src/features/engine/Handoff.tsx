@@ -68,7 +68,7 @@ export function Handoff({craft,engine,found}:{craft:LabCraft|ItemCraft;engine:En
     {result && !found && <div className="spending" data-testid="spending">
       {cheapest!==null && <span>Fixed restart<b title={String(cheapest)} data-exact={cheapest}>≈ <Digits value={cheapest.toFixed(3)}/> ex</b></span>}
       {markov?.applicable && markov.feasible && Number.isFinite(markov.expectedCost) && <span>Adaptive policy<b title={String(markov.expectedCost)} data-exact={markov.expectedCost}>
-        {result.bound==='upper'?'≤':result.bound==='lower'?'≥':'≈'}<Digits value={result.bound==='exact'?markov.expectedCost.toFixed(3):markov.expectedCost}/> ex</b></span>}
+        <span className="estimate-sign">{result.bound==='upper'?'≤':result.bound==='lower'?'≥':'≈'}</span><Digits value={result.bound==='exact'?markov.expectedCost.toFixed(3):markov.expectedCost}/> ex</b></span>}
       {budget && <span>Budget chance · original goal<b title={serialize([budget.inBudget,budget.inBudgetMax])}>
         {budget.exact?'≈'+(budget.inBudget*100).toFixed(2):(Math.floor(budget.inBudget*10000)/100)+'–'+(Math.ceil(budget.inBudgetMax*10000)/100)}%</b></span>}
     </div>}
