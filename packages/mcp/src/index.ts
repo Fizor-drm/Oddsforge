@@ -1,7 +1,8 @@
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { CallToolRequestSchema, ListToolsRequestSchema, type Tool } from '@modelcontextprotocol/sdk/types.js';
-import { execute, tools as definitions } from './runtime.ts';
+import { execute } from './shipped.ts';
+import { tools as definitions } from './runtime.ts';
 
 const tools = definitions as Tool[];
 // Low-level dispatch lets validation failures carry the same provenance as successful calls.

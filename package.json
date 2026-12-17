@@ -11,6 +11,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "chat": "node --env-file-if-exists=.env.chat packages/chat/src/index.ts",
     "mcp": "node packages/mcp/src/index.ts",
     "dev": "vite",
     "build": "vite build",

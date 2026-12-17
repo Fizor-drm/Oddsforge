@@ -1,18 +1,9 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { z } from 'zod';
-import { loadShippedPatch, SHIPPED_PATCH_DIR } from '../../engine/src/loadPatch.ts';
 import type { PricesFile } from '../../optimizer/src/cost.ts';
 import { createJobs } from './jobs.ts';
-import { syncSchema } from '../../craft-service/src/contracts.ts';
-import { computations, createService, schemas } from '../../craft-service/src/service.ts';
+import type { Sync } from '../../craft-service/src/contracts.ts';
+import { computations, type createService, schemas } from '../../craft-service/src/service.ts';
 
-const read = (file: string): unknown => JSON.parse(readFileSync(join(SHIPPED_PATCH_DIR, file), 'utf8'));
-const sync = syncSchema.parse(JSON.parse(readFileSync(new URL('../../../upstream-sync.json', import.meta.url), 'utf8')));
-const prices = read('prices.json') as PricesFile;
-const call = createService({ data: loadShippedPatch(SHIPPED_PATCH_DIR), essences: read('essences.json') },
-  prices, sync);
-const jobs = createJobs(call, prices, sync);
 const descriptions = {
   craft_alternatives: 'Compare the requested goal with nearby goals by chance within budget. Pin any member to lock its OR slot. Fixed costs exclude bases.',
   craft_buy_vs_craft: 'Compare priced listings against crafting from white. Each needs an item or English item_text matching base and ilvl. Check bounds and per-listing errors.',
@@ -29,10 +20,13 @@ export const tools = Object.entries(schemas).map(([name, schema]) => ({
   inputSchema: z.toJSONSchema(schema, { io: 'input', target: 'draft-7' }),
 }));
 
-export async function execute(name: string, args: unknown, signal: AbortSignal) {
-  signal.throwIfAborted();
-  const now = new Date();
-  return Object.hasOwn(computations, name)
-    ? jobs.run(name as keyof typeof computations, args, now, signal)
-    : call(name, args, now);
+export function createExecutor(call: ReturnType<typeof createService>, prices: PricesFile, sync: Sync) {
+  const jobs = createJobs(call, prices, sync);
+  return async (name: string, args: unknown, signal: AbortSignal) => {
+    signal.throwIfAborted();
+    const now = new Date();
+    return Object.hasOwn(computations, name)
+      ? jobs.run(name as keyof typeof computations, args, now, signal)
+      : call(name, args, now);
+  };
 }
