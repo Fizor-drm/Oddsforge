@@ -85,6 +85,7 @@ export function useLabCraft(engine: Engine | null) {
   // The user's WORK lives in the shared workspace store, not here: this component's sibling
   // (ItemActions) is unmounted whenever you switch tabs, and local state died with it. `useField`
   // keeps useState's exact signature so every call site below is untouched.
+  const [baseName,setBaseName] = useField('lab','baseName');
   const [baseId, setBaseId] = useField('lab', 'baseId');
   const [level, setLevel] = useField('lab', 'level');
   const [targets, setTargets] = useField('lab', 'targets');
@@ -205,7 +206,7 @@ export function useLabCraft(engine: Engine | null) {
     setSpare(NO_SPARE);
     setBasis(TRADE);
   };
-  const changeBase = (id: string) => { setBaseId(id); clearCraft(); };
+  const changeBase = (id: string, name?:string) => { setBaseName(name); if(id===baseId && name) return; setBaseId(id); clearCraft(); };
 
   const selectedIds = useMemo(() => new Set(targets.map((t) => t.modId)), [targets]);
   // A regular essence needs a Magic item and turns it Rare, so at most one essence-only mod per craft.
@@ -525,7 +526,7 @@ export function useLabCraft(engine: Engine | null) {
   const onPickTier = (modId: string, t: number) => setPickTier((p) => ({ ...p, [modId]: t }));
 
   return {
-    engine, data, bases, baseId, level, setLevel, changeBase, category, limits, runes, setRunes,
+    engine, data, bases, baseId, baseName, level, setLevel, changeBase, category, limits, runes, setRunes,
     budget, setBudget, baseCost, setBaseCost, targets, fractured, pinned, pinEffect, spare, setSpare,
     freeSlots, search, setSearch, pickTier, onPickTier, filtered, counts, slots, modById,
     addingTo, setAddingTo, blockFor, spareBlock, addSpare, offerSpare,

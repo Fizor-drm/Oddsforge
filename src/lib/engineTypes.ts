@@ -241,6 +241,7 @@ export interface RuneChoice {
  * inline prop types that could drift apart.
  */
 export interface ImportedItem {
+  readonly baseName?: string;
   readonly baseId: string;
   readonly level: number;
   readonly rarity: 'magic' | 'rare';
@@ -257,6 +258,7 @@ export interface ImportedItem {
  * item can hold a disjunction. What the Lab and the Item tab's plan both take as a goal.
  */
 export interface CraftGoal {
+  readonly baseName?: string;
   readonly baseId: string;
   readonly level: number;
   readonly targets: readonly TargetInput[];

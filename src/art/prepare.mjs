@@ -73,6 +73,12 @@ async function generate() {
   const { FileLoader } = await import(pathToFileURL(require.resolve('pathofexile-dat/bundles.js')).href);
   const loader = await FileLoader.create({fetchFile:name=>readFile(join(root,'Bundles2',name))});
   await clientFonts(loader);
+  const implicit = await readFile(join(process.env.ODDS_ART_TOOLS??'.','implicit.json'),'utf8').catch(()=>null);
+  if (implicit && JSON.parse(implicit).patch===patch) await writeFile(join(folder,'implicit.json'),implicit);
+  const bases = JSON.parse(await readFile('src/art/base-art.json','utf8'));
+  if (bases.patch===patch) {
+    for (const [key,path] of Object.entries(bases.sources)) assets.push([key,path.replace(/\.dds$/i,'')]);
+  }
   const convert = [];
   let index = 0;
   async function worker() {
@@ -80,14 +86,14 @@ async function generate() {
       const [name,path] = assets[index++];
       const png=join(folder,name+'.png');
       if(await access(png).then(()=>true,()=>false)) continue;
-      try {
+      if (!name.startsWith("base-")) try {
         const r = await fetch('https://web.poecdn.com/image/'+path+'.png',{signal:AbortSignal.timeout(3500)});
         if(r.ok && r.headers.get('content-type')?.startsWith('image/png')) {
           const bytes = Buffer.from(await r.arrayBuffer());
           if (bytes.readUInt32BE()===0x89504e47) { await writeFile(png,bytes); continue; }
         }
       } catch { /* The local client also works offline. */ }
-      const data = await loader.tryGetFileContents(path.toLowerCase()+'.dds');
+      const data = await loader.tryGetFileContents(path.toLowerCase()+'.dds').catch(()=>null);
       if (!data) {console.warn('Unavailable art:',name);continue;}
       await writeFile(join(folder,name+'.dds'),data);
       convert.push(name);

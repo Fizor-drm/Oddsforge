@@ -23,3 +23,28 @@ prepare.mjs before using uv and fontTools to package whole fonts as WOFF2.
 On a new client version check changed font names, copyright and licensing before
 updating hashes, the patch cache and font-licenses.html. The footer links to the
 licence and notices included with the deployment. No fonts are tracked by Git.
+
+## Named bases and implicit modifiers
+
+Run the bilingual extraction in ../i18n/README.md first. In the same external
+tool directory create viewdata/config.json with the same steam path, English only,
+files: [] and these tables (name and columns).
+
+- BaseItemTypes — Id, Name, Implicit_Mods, ItemVisualIdentity
+- ItemVisualIdentity — Id, DDSFile
+- Stats — Id
+- Mods — Id, Stat1 through Stat8 and Stat1Value through Stat8Value
+
+From viewdata run node ../node_modules/pathofexile-dat/dist/cli/run.js.
+At the checkout root run node src/art/bases.mjs <tool-directory> before
+npm run build. This regenerates base-art.json (names, paths and ambiguous
+fallbacks) and implicit.json in the external tools directory. Set ODDS_ART_TOOLS
+and ODDS_POE2 as above for the build. Named art is read directly from Bundles2
+at build time, deduplicated by DDS path. Use a matching client for the patch.
+Original game files and the generated implicit cache must stay out of Git.
+
+The key is a base group and its English name. Energy Blade occurs in two weapon
+classes. Conflicting images within the same group use representative art.
+For implicit effects require matching stat IDs and numeric conditions in both
+languages. Skip unsupported transforms and conflicting records. Pasted implicit
+lines take priority. Clipboard text, rolls and rare names are session-only.

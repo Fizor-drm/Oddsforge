@@ -202,7 +202,7 @@ function place(data: PatchData, mods: readonly { modId: string; tierDisplay: num
  * scratch" means.
  */
 export const goalOf = (it: ImportedItem): CraftGoal => ({
-  baseId: it.baseId,
+  baseId: it.baseId, baseName:it.baseName,
   level: it.level,
   targets: [...it.prefixes, ...it.suffixes].map((m) => ({ modId: m.modId, tierDisplay: m.tierDisplay })),
   // The runes come across because they are part of what makes the item legal: aim at its four suffixes
@@ -228,7 +228,7 @@ export function readGear(data: PatchData, it: StreamerItem): GearReading {
   }
 
   const item: ImportedItem = {
-    baseId: it.baseId, level: it.level, rarity: 'rare', ...held, ...(it.runes ? { runes: it.runes } : {}),
+    baseId: it.baseId, baseName:it.baseName, level: it.level, rarity: 'rare', ...held, ...(it.runes ? { runes: it.runes } : {}),
   };
   const blocked = it.corrupted
     // A Corrupted item takes no further currency, so importing it would offer a craft that cannot be
@@ -290,7 +290,7 @@ export function readGear(data: PatchData, it: StreamerItem): GearReading {
     for (const id of candidates) targets.push({ modId: id, tierDisplay: m.tierDisplay, slot });
   }
   const goal: CraftGoal = {
-    baseId: it.baseId, level: it.level, targets, ...(it.runes ? { runes: it.runes } : {}),
+    baseId: it.baseId, baseName:it.baseName, level: it.level, targets, ...(it.runes ? { runes: it.runes } : {}),
   };
   return { item, goal, omitted, ...(rune ? { rune } : {}), ...blocked };
 }

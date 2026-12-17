@@ -9,6 +9,7 @@ import {
   type GearReading, type StreamerFile, type StreamerItem,
 } from '../../lib/streamerGear';
 import type { CraftGoal, ImportedItem } from '../../lib/engineTypes';
+import { rememberName } from "./pastedDisplay";
 import { craftFromScratch, importToItem, useAsTarget } from '../../lib/importItem';
 
 /**
@@ -307,7 +308,7 @@ const StreamerGear: React.FC<{ data: PatchData; routes?: GearRoutes }> = ({ data
             <Button size="sm" variant="outline" onClick={() => routes.aim(reading.goal)} disabled={blocked}>
               I have some of these →
             </Button>
-            <Button size="sm" variant="outline" onClick={() => routes.own(reading.item)} disabled={blocked}>
+            <Button size="sm" variant="outline" onClick={() => {rememberName(reading.item,item.name); routes.own(reading.item)}} disabled={blocked}>
               I own this one →
             </Button>
           </div>

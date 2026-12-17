@@ -32,7 +32,7 @@ export function importToItem(it: ImportedItem): void {
     mode: 'item',
     item: {
       ...ws.item,
-      baseId: it.baseId,
+      baseId: it.baseId, baseName:it.baseName,
       level: it.level,
       rarity: it.rarity,
       prefixes: it.prefixes,
@@ -61,7 +61,7 @@ export function craftFromScratch(goal: CraftGoal): void {
     mode: 'plan',
     lab: {
       ...ws.lab,
-      baseId: goal.baseId,
+      baseId: goal.baseId, baseName:goal.baseName,
       level: goal.level,
       targets: [...goal.targets],
       // Chosen afresh for a new craft; carrying them over would apply the last craft's decisions to
@@ -95,7 +95,7 @@ export function useAsTarget(goal: CraftGoal): void {
     mode: 'item',
     item: {
       ...ws.item,
-      baseId: goal.baseId,
+      baseId: goal.baseId, baseName:keep?ws.item.baseName:goal.baseName,
       level: keep ? ws.item.level : goal.level,
       prefixes: keep ? ws.item.prefixes : [],
       suffixes: keep ? ws.item.suffixes : [],

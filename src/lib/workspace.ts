@@ -25,6 +25,7 @@ import { PREFS_PREFIX } from './currencyPrefs';
 
 export interface LabState {
   readonly baseId: string;
+  readonly baseName?: string;
   readonly level: number;
   readonly targets: readonly TargetInput[];
   /** Targets already fractured on the base — the craft starts from a Rare holding them. */
@@ -51,6 +52,7 @@ export interface LabState {
 
 export interface ItemTabState {
   readonly baseId: string;
+  readonly baseName?: string;
   readonly level: number;
   readonly rarity: 'magic' | 'rare';
   readonly prefixes: readonly ItemModInput[];
@@ -160,7 +162,7 @@ interface Wire {
   readonly v: number;
   readonly m: WireMode;
   readonly l: {
-    readonly b: string; readonly lv: number; readonly t: readonly WireTarget[];
+    readonly bn?: string; readonly b: string; readonly lv: number; readonly t: readonly WireTarget[];
     readonly f: readonly string[]; readonly p: readonly string[]; readonly bg: string;
     /** Socketed runes, by id. Written only when the craft uses one — see `FORMAT_RUNES`. */
     readonly ru?: readonly string[];
@@ -172,7 +174,7 @@ interface Wire {
     readonly bc?: string;
   };
   readonly i: {
-    readonly b: string; readonly lv: number; readonly r: 'm' | 'r';
+    readonly bn?: string; readonly b: string; readonly lv: number; readonly r: 'm' | 'r';
     readonly px: readonly WireItemMod[]; readonly sx: readonly WireItemMod[];
     readonly sm: 'c' | 'p'; readonly t: readonly WireTarget[];
     readonly ru?: readonly string[];
@@ -202,14 +204,14 @@ interface WireIn {
   readonly v: number;
   readonly m: unknown;
   readonly l: {
-    readonly b: unknown; readonly lv: unknown; readonly t: readonly WireTargetIn[];
+    readonly bn?: string; readonly b: unknown; readonly lv: unknown; readonly t: readonly WireTargetIn[];
     readonly f: readonly string[]; readonly p: readonly string[]; readonly bg: unknown;
     readonly ru?: unknown;
     readonly sp?: unknown;
     readonly bc?: unknown;
   };
   readonly i: {
-    readonly b: unknown; readonly lv: unknown; readonly r: 'm' | 'r';
+    readonly bn?: string; readonly b: unknown; readonly lv: unknown; readonly r: 'm' | 'r';
     readonly px: readonly WireItemModIn[]; readonly sx: readonly WireItemModIn[];
     readonly sm: 'c' | 'p'; readonly t: readonly WireTargetIn[];
     readonly ru?: unknown;
@@ -332,7 +334,7 @@ export function encodeWorkspace(ws: Workspace): string {
     v: labSpare || itemSpare ? FORMAT_SPARE : usesRunes ? FORMAT_RUNES : usesSlots ? FORMAT_SLOTS : FORMAT_BASE,
     m: WIRE_MODE[ws.mode],
     l: {
-      b: lb, lv: ws.lab.level, t: t(lb, ws.lab.targets, labSlots),
+      b: lb, bn:ws.lab.baseName, lv: ws.lab.level, t: t(lb, ws.lab.targets, labSlots),
       f: [...ws.lab.fractured].map((id) => strip(lb, id)),
       p: [...ws.lab.pinned].map((id) => strip(lb, id)),
       bg: ws.lab.budget, bc: ws.lab.baseCost,
@@ -340,7 +342,7 @@ export function encodeWorkspace(ws: Workspace): string {
       ...(labSpare ? { sp: labSpare } : {}),
     },
     i: {
-      b: ib, lv: ws.item.level, r: ws.item.rarity === 'magic' ? 'm' : 'r',
+      b: ib, bn:ws.item.baseName, lv: ws.item.level, r: ws.item.rarity === 'magic' ? 'm' : 'r',
       px: im(ws.item.prefixes), sx: im(ws.item.suffixes),
       sm: ws.item.subMode === 'plan' ? 'p' : 'c', t: t(ib, ws.item.target, itemSlots),
       ...(ws.item.runes.length ? { ru: [...ws.item.runes] } : {}),
@@ -509,6 +511,7 @@ function decodeOrThrow(payload: string, data: PatchData): DecodeResult | null {
     return first === undefined ? new Set() : new Set([first]);
   };
 
+  const named = (id:string,name?:string) => name && data.bases.get(id)?.bases?.includes(name) ? {baseName:name} : {};
   const lb = knownBase(wire.l.b);
   const ib = knownBase(wire.i.b);
   const d = defaultWorkspace();
@@ -516,12 +519,12 @@ function decodeOrThrow(payload: string, data: PatchData): DecodeResult | null {
     workspace: {
       mode: modeOf(wire.m),
       lab: {
-        baseId: lb, level: clampLevel(wire.l.lv, d.lab.level), targets: targets(lb, wire.l.t),
+        baseId: lb, ...named(lb,wire.l.bn), level: clampLevel(wire.l.lv, d.lab.level), targets: targets(lb, wire.l.t),
         fractured: oneFractured(ids(lb, wire.l.f)), pinned: ids(lb, wire.l.p), budget: clampText(wire.l.bg),
         baseCost: clampText(wire.l.bc), runes: runeIds(wire.l.ru), spare: spareOf(wire.l.sp),
       },
       item: {
-        baseId: ib, level: clampLevel(wire.i.lv, d.item.level), rarity: wire.i.r === 'm' ? 'magic' : 'rare',
+        baseId: ib, ...named(ib,wire.i.bn), level: clampLevel(wire.i.lv, d.item.level), rarity: wire.i.r === 'm' ? 'magic' : 'rare',
         // Across BOTH sides, since the cap is per item and a link could put one on each.
         ...(() => {
           const seen = { any: false };

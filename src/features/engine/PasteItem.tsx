@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import { rememberPaste } from "./pastedDisplay";
 import React, { useMemo, useState } from 'react';
 import type { PatchData } from '../../../packages/engine/src/types.ts';
 import { Button } from '../../components/ui/button';
@@ -151,7 +152,12 @@ const PasteItem: React.FC<{
 
   const apply = () => {
     if (!reading || !mods || !canApply) return;
+    const printed = ' '+reading.baseName.trim().toLowerCase().replace(/\s+/g,' ')+' ';
+    const baseName = data.bases.get(reading.baseId)?.bases?.filter(b=>printed.includes(' '+b.toLowerCase()+' '))
+      .sort((a,b)=>b.length-a.length)[0];
+    rememberPaste(reading,mods);
     onApply({
+      baseName,
       baseId: reading.baseId,
       level: reading.level ?? 82,
       rarity: reading.rarity,

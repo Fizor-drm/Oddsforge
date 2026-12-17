@@ -48,6 +48,7 @@ export function useItemCraft() {
   // In the shared workspace store, not local state: this component is UNMOUNTED whenever the user
   // switches to the plan tab (EngineLab renders it conditionally), which used to throw away the whole
   // item they had built. `useField` keeps useState's signature, so nothing below changes.
+  const [baseName,setBaseName] = useField('item','baseName');
   const [baseId, setBaseId] = useField('item', 'baseId');
   const [level, setLevel] = useField('item', 'level');
   const [rarity, setRarity] = useField('item', 'rarity');
@@ -146,7 +147,7 @@ export function useItemCraft() {
    * emptied every imported item whose base was not the one already on screen, which is nearly all of
    * them. The base picker is the only place the user changes a base, so that is where the clear goes.
    */
-  const changeBase = (id: string) => { setBaseId(id); clearItem(); };
+  const changeBase = (id: string, name?:string) => { setBaseName(name); if(id===baseId && name) return; setBaseId(id); clearItem(); };
   // Dropping to magic can overflow the 1-per-side cap; trim to keep the item legal.
   //
   // This is a synchronous setState in an effect, which `react-hooks/set-state-in-effect` flags, and
@@ -460,7 +461,7 @@ export function useItemCraft() {
   const playOut = () => { if (solved) run(solved, true); };
 
   return {
-    engine, loadErr, rates, bases, baseId, changeBase, level, setLevel, rarity, setRarity, runes, setRunes,
+    engine, loadErr, rates, bases, baseId, baseName, changeBase, level, setLevel, rarity, setRarity, runes, setRunes,
     category, prefixes, suffixes, search, setSearch, filtered, capOf, occupiedFamilies, addItemMod,
     itemMods, clearItem, fracturedIds, desecratedIds, heldTier, patchItemMod, toggleFractured,
     toggleDesecrated, dropItemMod, subMode, setSubMode, item, checkAddable,

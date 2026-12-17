@@ -71,6 +71,7 @@ export interface PasteRow {
 }
 
 export interface PasteReading {
+  readonly rareName?: string;
   readonly baseName: string;
   readonly baseId: string | undefined;
   readonly baseIds: readonly string[];
@@ -197,6 +198,7 @@ export function readPastedItem(
   }
 
   return {
+    ...(rarity==='rare' && parsed.nameLines.length>1 ? {rareName:parsed.nameLines[0]}:{}),
     baseName,
     baseId: base?.id,
     baseIds: tablet ? [] : match.ids,
