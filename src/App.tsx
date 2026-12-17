@@ -60,7 +60,7 @@ export default function App() {
       </header>
       {local && <Suspense fallback={null}><Chat open={chat} /></Suspense>}
 
-      <main className="container py-3 sm:py-4 px-3 sm:px-4 space-y-3">
+      <main className={showGuide ? "container py-3 px-3" : "forge-main"}>
         {/* Above the guide and the lab alike, so it shows on every tab and on the guide page. Turned on
             and off in data/notice.json (LeagueNotice). */}
         <LeagueNotice />

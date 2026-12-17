@@ -1,5 +1,5 @@
 import { matchesMod } from '../../i18n/locale';
-import { useAutoSolve } from './useAutoSolve';
+import { useAutoSolve, useManualSolve } from './useAutoSolve';
 import { useMode } from '../../lib/workspace';
 import React, { useMemo, useState } from 'react';
 import {
@@ -400,8 +400,9 @@ export function useLabCraft(engine: Engine | null) {
     c.runes,c.spare,budget,baseCost,excludedKeys]);
   const signature = engine && activeMode === 'plan' && targets.length && !essenceFractureConflict
     ? keyFor({ baseId, level, targets, fractured, pinned, runes, spare }) : '';
+  const manual = useManualSolve();
   const run = (job: LabRun, playOut = false) => {
-    start(keyFor(job.craft));
+    manual.start(keyFor(job.craft));
     setRunErr(null);
     setStale(false);
     runner.run(playOut ? { ...job.req, playOut: true } : job.req, {
@@ -510,7 +511,7 @@ export function useLabCraft(engine: Engine | null) {
     run(jobFor(solved.craft, solved.effortId, on));
   };
 
-  const start = useAutoSolve(signature, compute, runner);
+  useAutoSolve(signature, compute, runner, manual);
   const canCompute = targets.length > 0 && !runner.computing && !essenceFractureConflict;
   // The same test as the Item tab's: a true cost on screen to read instead of the routes.
   const trueCostAnswered = markov !== null && markov.applicable && markov.feasible;

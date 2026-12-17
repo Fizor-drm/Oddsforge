@@ -1,5 +1,5 @@
 import { matchesMod } from '../../i18n/locale';
-import { useAutoSolve } from './useAutoSolve';
+import { useAutoSolve, useManualSolve } from './useAutoSolve';
 import { useEffect, useMemo, useState } from 'react';
 import {
   listBases, listMods, listPerfectEssences, listDesecrated, priceBasis, modFamilies, isRollable,
@@ -411,8 +411,9 @@ export function useItemCraft() {
   // here would lock the page for its whole duration. The old `setTimeout(…, 0)` tried to let a spinner
   // paint first, but that is a race against the frame deadline and lost about half the time.
   const signature = engine && subMode === 'plan' && target.length ? JSON.stringify([item,target,spare,excludedKeys]) : '';
+  const manual = useManualSolve();
   const run = (job: ItemRun, playOut = false) => {
-    start(signature);
+    manual.start(signature);
     setPlanErr(null); setStale(false); setTookMs(null);
     runner.run(
       playOut ? { ...job.req, playOut: true } : job.req,
@@ -449,7 +450,7 @@ export function useItemCraft() {
     });
   };
 
-  const start = useAutoSolve(signature, compute, runner);
+  useAutoSolve(signature, compute, runner, manual);
 
   /** "Play it out": the craft on screen solved again and played out on real items — see `useLabCraft`. */
   const playOut = () => { if (solved) run(solved, true); };

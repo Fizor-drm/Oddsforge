@@ -76,7 +76,7 @@ html { scroll-behavior:auto }
 #craft-pane-0 .items-end.gap-4 > :is(label,.flex-col,button) {grid-column:span 1}
 #craft-pane-0 .items-end.gap-4 > label:first-child,#craft-pane-0 .items-end.gap-4 > button.bg-primary {grid-column:span 2}
 #craft-pane-0 .items-end.gap-4 > .flex-1 {display:none}
-#craft-pane-0 .items-end.gap-4 :is(input,select) {width:100%}
+#craft-pane-0 .items-end.gap-4 :is(input:not([type=checkbox]),select) {width:100%}
 #craft-pane-0 [data-grade] {border-inline:0;border-radius:0;padding:6px;background-color:#121210}
 #craft-pane-0 [data-grade] select {flex:1 1 115px;width:0}
 [data-grade] {color:var(--cool)}
@@ -101,7 +101,7 @@ html { scroll-behavior:auto }
 .forge-row .truncate {white-space:normal;overflow-wrap:anywhere}
 .forge-row select {width:32%;color:#dbd5ca;font-size:12px}
 .forge-row [data-add] {color:inherit}
-.pool-pin {width:28px;height:30px;display:grid;place-items:center;color:#c49c60}
+.pool-pin {grid-column:3;grid-row:1;width:28px;height:30px;display:grid;place-items:center;color:#c49c60}
 .pool-pin:hover {color:#ffe4a1}
 .pool-pin:disabled {opacity:.35}
 .forge-tiers {display:contents}
@@ -155,3 +155,13 @@ html { scroll-behavior:auto }
 
 .forge-context {display:flex;flex-wrap:wrap;gap:6px;color:#abbef5;font-size:12px}
 .forge-context span {border:1px solid #524736;padding:3px 6px}
+
+#craft-pane-0 .items-end.gap-4 > :is(fieldset,.basis-full) {grid-column:1/-1}
+#craft-pane-0 fieldset > div {gap:3px 8px}
+#craft-pane-0 fieldset label {font-size:12px}
+#craft-pane-0 fieldset input {width:15px;flex:none}
+.forge-app .forge-main:has(.workbench) > div[role=status] {flex:none}
+.forge-main:has(.workbench) .forge-lab > .forge-lab {max-height:none}
+.forge-row:has(.pool-pin) {grid-template-columns:38px minmax(0,1fr) 28px}
+.forge-pane select {min-width:0;max-width:100%}
+.forge-pane .forge-scroll {min-height:0}

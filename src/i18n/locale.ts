@@ -40,6 +40,7 @@ const alias: Record<string,string> = {
 };
 export const official = (s: string) => Object.prototype.hasOwnProperty.call(game, s) ? game[s] : game[alias[s] ?? ''];
 const patterns: [RegExp,string][] = [
+  [/^can roll (.+)$/, '$1 を抽選可能'],
   [/^Target item \((\d+) mods?\)$/, '目標アイテム（$1 モッド）'],
   [/^Target item \((\d+) slots?, (\d+) mods?( named)?\)$/, '目標アイテム（$1 枠・$2 モッド）'],
   [/^Plan (\d+)$/, '手順 $1'], [/^Running (craft_\w+)$/, '$1 を実行中'],
@@ -59,6 +60,12 @@ export function translate(text: string): string {
   const key = raw.replace(/\s+/g,' ');
   const direct = official(raw) ?? (Object.prototype.hasOwnProperty.call(ui,key) ? ui[key] : undefined);
   if (direct !== undefined) return text.replace(raw, () => direct);
+  const aim = raw.match(/^aims for (.+)$/);
+  if (aim) return '目標・' + (official(aim[1]!) ?? aim[1]);
+  const grade = raw.match(/^(Greater|Normal|Lesser|desecrated)( · .*)$/);
+  if (grade) return translate(grade[1]!) + grade[2];
+  const orb = raw.match(/^(\w+) \((Greater|Perfect|Lesser)\)$/);
+  if (orb) return official(orb[2] + ' ' + alias[orb[1]!]) ?? raw;
   for (const [pattern,format] of patterns) {
     if (pattern.test(raw)) return text.replace(raw, () => raw.replace(pattern,format));
   }
