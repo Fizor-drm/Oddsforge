@@ -1,7 +1,7 @@
 {
-  "name": "poe2-htc",
+  "name": "oddsforge",
   "version": "1.2.0",
-  "description": "Path of Exile 2 How to Craft",
+  "description": "Oddsforge — Path of Exile 2 crafting tools",
   "author": {
     "name": "Dboire",
     "email": "dboire@student.42.fr",
@@ -11,6 +11,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "mcp": "node packages/mcp/src/index.ts",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
@@ -30,6 +31,7 @@
     "update-streamers": "npx tsx tools/streamers/fetch.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@noble/hashes": "^2.5.0",
     "@sentry/react": "^10.26.0",
     "@vercel/analytics": "^1.5.0",

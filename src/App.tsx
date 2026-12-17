@@ -40,7 +40,7 @@ export default function App() {
           <div className="flex items-center gap-2 sm:gap-4">
             <div>
               <h1 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight">
-                POE2HTC
+                Oddsforge
               </h1>
               <p className="text-[10px] sm:text-xs text-muted-foreground hidden sm:block">Path of Exile 2 How to Craft</p>
             </div>

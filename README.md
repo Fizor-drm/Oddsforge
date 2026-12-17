@@ -1,4 +1,34 @@
-# POE2 How To Craft
+# Oddsforge
+
+Free, local Path of Exile 2 crafting tools. This is a modified fork of
+[POE2_HTC](https://github.com/Dboire9/POE2_HTC) by Dboire (Dboire9), under
+[AGPL-3.0](LICENSE). Modified 2026-12-17: shared craft contracts, validation,
+read-only MCP server and branding. [Corresponding source](https://github.com/Fizor-drm/Oddsforge).
+
+## Local MCP server (Node 24 LTS)
+
+Run `npm ci`, then `npm run --silent mcp`. For a client, use command `node` with the
+absolute path to `packages/mcp/src/index.ts` as its only argument. Transport is stdio;
+no API key, game access or price refresh is required. Tools:
+
+- `craft_search`: `{"query":"movement speed","kind":"mod","base":"Boots","ilvl":82}`
+- `craft_mod_pool`: `{"base":"Rings","ilvl":82,"affix":"suffix","offset":0,"limit":10}`
+- `craft_prices`: `{"keys":["exalt","chaos"],"overrides":{"currency":{"chaos":12}}}`
+- `craft_parse_item`: `{"item_text":"Rarity: Magic\nEnveloped Masked Greathelm\n--------\nItem Level: 81\n--------\n+219 to Armour"}`
+
+Weights are community estimates. Display tiers start at T1 (best). Missing prices are
+unavailable, not free. The sheet identifies estimates in aggregate, not by listing.
+`prices_as_of` is the last price change date; acquisition time is unknown. `STALE_PRICES`
+starts the next UTC day. An override affects only that call. Read-only results use null
+for inapplicable solver fields. For fixed restarts, a percentile is null when the CDF
+cannot certify its crossing; adaptive solver bounds are not restart distributions.
+
+To sync, add `upstream` pointing to the original repository, `git fetch upstream`, review
+and merge the selected upstream revision on `beta`, then run `npm test -- --run`.
+Record the revision and actual sync time separately from the price date. Leave the fork's
+price refresh workflow disabled. The following project documentation and badges refer to upstream.
+
+## POE2 How To Craft (upstream)
 
 <div align="center">
 

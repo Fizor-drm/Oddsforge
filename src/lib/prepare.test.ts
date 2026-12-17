@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { optimize } from './engine.ts';
+import { listMods, optimize } from './engine.ts';
+import { createService } from '../../packages/craft-service/src/service.ts';
 import { loadShippedPatch } from '../../packages/engine/src/loadPatch.ts';
 import { loadFrozenPrices } from '../../packages/optimizer/src/frozenPrices.ts';
 import { optimizePareto } from '../../packages/optimizer/src/optimize.ts';
@@ -12,6 +13,17 @@ const ring = [
   { modId: 'Rings/FireResistance', minTierIndex: 5 },
 ];
 const webRing = ring.map(({ modId }) => ({ modId, tierDisplay: 3 }));
+
+it('AC27: the MCP pool returns the same display tiers and level gates as Web', () => {
+  const call = createService({ data, essences: { essences: [] } }, { prices: {}, unit: 'exalt-equivalent' });
+  const mod_id = 'Rings/FireResistance';
+  const web = listMods(data, 'Rings').suffixes.find(m => m.id === mod_id)!;
+  const response = call('craft_mod_pool', { base: 'Rings', ilvl: 82, mod_id }, new Date('2026-12-17'));
+  expect(web.tiers.length).toBeGreaterThan(1);
+  expect(response).toMatchObject({ ok: true, result: { suffixes: [{ mod_id,
+    tiers: web.tiers.filter(t => t.ilvl <= 82).map(t => ({ tier_display: t.display, required_ilvl: t.ilvl })),
+  }] } });
+});
 
 describe('from-white preparation on the frozen patch and price sheet', () => {
   it('keeps the Greater Insulation alternative in the Fire Resistance slot and matches the Web frontier', () => {

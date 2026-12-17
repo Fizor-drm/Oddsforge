@@ -40,7 +40,7 @@ jobs:
         run: npm run type-check:engine && npm run type-check:optimizer
 
       - name: Check Oddsforge contracts (regressions run in the Test step)
-        run: npx tsc -p packages/craft-service
+        run: npx tsc -p packages/craft-service && npx tsc -p packages/mcp
 
       # `tsc` sees no unused import, no floating promise, no stale eslint-disable, no accidental `any`
       # in a test. Added 2026-09-01 — see eslint.config.js for why the two trees get different tiers.
