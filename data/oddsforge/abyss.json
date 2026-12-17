@@ -1,0 +1,486 @@
+{
+  "source": {
+    "patch": "1.0.0",
+    "build": "27464856",
+    "date": "2026-12-18",
+    "tool": "ggpk-explorer v1.17.8",
+    "schema": "232de549d8cc2851cd1d96be8591c9316722b0f517d765c6a949d35465ec1623",
+    "tables": [
+      "Mods",
+      "BaseItemTypes",
+      "EssenceMods",
+      "EssenceTargetItemCategories",
+      "ConquerorsCurrencyTypes",
+      "mods_by_base"
+    ]
+  },
+  "additions": {
+    "AbyssModBodyArmourUlamanSuffixDeflectDamagePrevented": {
+      "family": "DeflectDamageTaken",
+      "families": [
+        "DeflectDamageTaken"
+      ],
+      "text": "Prevent +#% of Damage from Deflected Hits",
+      "tags": [
+        "ulaman_mod"
+      ],
+      "name": "of Ulaman",
+      "ilvl": 65,
+      "ranges": [
+        [
+          3,
+          5
+        ]
+      ],
+      "bases": [
+        "Body_Armours_dex",
+        "Body_Armours_dex_int",
+        "Body_Armours_str_dex"
+      ]
+    },
+    "AbyssModBodyArmourUlamanSuffixCompanionReservationEfficiency": {
+      "family": "CompanionReservationEfficiency",
+      "families": [
+        "CompanionReservationEfficiency"
+      ],
+      "text": "#% increased Reservation Efficiency of Companion Skills",
+      "tags": [
+        "ulaman_mod"
+      ],
+      "name": "of Ulaman",
+      "ilvl": 65,
+      "ranges": [
+        [
+          12,
+          18
+        ]
+      ],
+      "bases": [
+        "Body_Armours_dex",
+        "Body_Armours_dex_int",
+        "Body_Armours_str_dex"
+      ]
+    },
+    "AbyssModBodyArmourKurgalSuffixDamageTakenFromManaBeforeLife": {
+      "family": "DamageRemovedFromManaBeforeLife",
+      "families": [
+        "DamageRemovedFromManaBeforeLife"
+      ],
+      "text": "#% of Damage is taken from Mana before Life",
+      "tags": [
+        "kurgal_mod"
+      ],
+      "name": "of Kurgal",
+      "ilvl": 65,
+      "ranges": [
+        [
+          10,
+          20
+        ]
+      ],
+      "bases": [
+        "Body_Armours_dex_int",
+        "Body_Armours_int",
+        "Body_Armours_str_int"
+      ]
+    },
+    "AbyssModShieldUlamanSuffixParryDebuffMagnitude": {
+      "family": "ParriedDebuff",
+      "families": [
+        "ParriedDebuff"
+      ],
+      "text": "#% increased Parried Debuff Magnitude",
+      "tags": [
+        "ulaman_mod"
+      ],
+      "name": "of Ulaman",
+      "ilvl": 65,
+      "ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "bases": [
+        "Bucklers",
+        "Targes"
+      ]
+    },
+    "AbyssModShieldUlamanSuffixParryDebuffDuration": {
+      "family": "ParriedDebuff",
+      "families": [
+        "ParriedDebuff"
+      ],
+      "text": "#% increased Parried Debuff Duration",
+      "tags": [
+        "ulaman_mod"
+      ],
+      "name": "of Ulaman",
+      "ilvl": 65,
+      "ranges": [
+        [
+          25,
+          35
+        ]
+      ],
+      "bases": [
+        "Bucklers",
+        "Targes"
+      ]
+    },
+    "AbyssModBodyShieldAmanamuSuffixLifeRecoup": {
+      "family": "DamageTakenGainedAsLife",
+      "families": [
+        "DamageTakenGainedAsLife"
+      ],
+      "text": "#% of Damage taken Recouped as Life",
+      "tags": [
+        "amanamu_mod"
+      ],
+      "name": "of Amanamu",
+      "ilvl": 65,
+      "ranges": [
+        [
+          10,
+          20
+        ]
+      ],
+      "bases": [
+        "Crest_Shields",
+        "Helmets_str",
+        "Helmets_str_dex",
+        "Helmets_str_int",
+        "Targes",
+        "Tower_Shields"
+      ]
+    },
+    "AbyssModBodyShieldKurgalSuffixArmourAppliesToChaosDamage": {
+      "family": "ArmourAppliesToChaosDamage",
+      "families": [
+        "ArmourAppliesToChaosDamage"
+      ],
+      "text": "+#% of Armour also applies to Chaos Damage",
+      "tags": [
+        "kurgal_mod"
+      ],
+      "name": "of Kurgal",
+      "ilvl": 65,
+      "ranges": [
+        [
+          23,
+          31
+        ]
+      ],
+      "bases": [
+        "Crest_Shields",
+        "Helmets_str",
+        "Helmets_str_dex",
+        "Helmets_str_int",
+        "Targes",
+        "Tower_Shields"
+      ]
+    },
+    "AbyssModShieldUlamanSuffixLightningTakenAsPhysAndGlancingWhileActiveBlocking": {
+      "family": "PhysicalDamageTakenAsLightningWhileActiveBlocking",
+      "families": [
+        "PhysicalDamageTakenAsLightningWhileActiveBlocking",
+        "BlockDamageTakenWhileActiveBlocking"
+      ],
+      "text": "#% of Physical damage taken as Lightning damage while Blocking\nYou take #% of damage from Blocked Hits while Blocking",
+      "tags": [
+        "ulaman_mod"
+      ],
+      "name": "of Ulaman",
+      "ilvl": 65,
+      "ranges": [
+        [
+          30,
+          40
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "bases": [
+        "Crest_Shields",
+        "Targes",
+        "Tower_Shields"
+      ]
+    },
+    "AbyssModShieldAmanamuSuffixShieldSkillsFullyBreakArmourOnHeavyStun": {
+      "family": "ShieldSkillsStunningAlsoFullyBreaksArmour",
+      "families": [
+        "ShieldSkillsStunningAlsoFullyBreaksArmour"
+      ],
+      "text": "Shield Skills fully Break Armour when they Heavy Stun targets",
+      "tags": [
+        "amanamu_mod"
+      ],
+      "name": "of Amanamu",
+      "ilvl": 65,
+      "ranges": [],
+      "bases": [
+        "Crest_Shields",
+        "Targes",
+        "Tower_Shields"
+      ]
+    },
+    "AbyssModShieldAmanamuSuffixHeavyStunDecaySelf": {
+      "family": "HeavyStunDecayRate",
+      "families": [
+        "HeavyStunDecayRate"
+      ],
+      "text": "Your Heavy Stun buildup empties #% faster",
+      "tags": [
+        "amanamu_mod"
+      ],
+      "name": "of Amanamu",
+      "ilvl": 65,
+      "ranges": [
+        [
+          30,
+          40
+        ]
+      ],
+      "bases": [
+        "Crest_Shields",
+        "Targes",
+        "Tower_Shields"
+      ]
+    },
+    "AbyssModGlovesAmanamuSuffixCurseAreaOfEffect": {
+      "family": "CurseAreaOfEffect",
+      "families": [
+        "CurseAreaOfEffect"
+      ],
+      "text": "#% increased Area of Effect of Curses",
+      "tags": [
+        "amanamu_mod"
+      ],
+      "name": "of Amanamu",
+      "ilvl": 65,
+      "ranges": [
+        [
+          12,
+          20
+        ]
+      ],
+      "bases": [
+        "Gloves_dex",
+        "Gloves_dex_int",
+        "Gloves_str_dex"
+      ]
+    },
+    "AbyssModGlovesAmanamuSuffixImmobilisationBuildUp": {
+      "family": "Immobilise",
+      "families": [
+        "Immobilise"
+      ],
+      "text": "#% increased Immobilisation Buildup",
+      "tags": [
+        "amanamu_mod"
+      ],
+      "name": "of Amanamu",
+      "ilvl": 65,
+      "ranges": [
+        [
+          10,
+          20
+        ]
+      ],
+      "bases": [
+        "Gloves_dex",
+        "Gloves_dex_int",
+        "Gloves_str_dex"
+      ]
+    },
+    "AbyssModGlovesUlamanSuffixFrenzyChargeConsumedSkillSpeed": {
+      "family": "IncreasedSpeed",
+      "families": [
+        "IncreasedSpeed"
+      ],
+      "text": "#% increased Skill Speed if you've consumed a Frenzy Charge Recently",
+      "tags": [
+        "ulaman_mod"
+      ],
+      "name": "of Ulaman",
+      "ilvl": 65,
+      "ranges": [
+        [
+          8,
+          12
+        ]
+      ],
+      "bases": [
+        "Gloves_dex_int",
+        "Gloves_int",
+        "Gloves_str_int"
+      ]
+    },
+    "AbyssModGlovesKurgalSuffixArcaneSurgeOnCriticalHit": {
+      "family": "ArcaneSurgeOnCrit",
+      "families": [
+        "ArcaneSurgeOnCrit"
+      ],
+      "text": "#% chance to Gain Arcane Surge when you deal a Critical Hit",
+      "tags": [
+        "kurgal_mod"
+      ],
+      "name": "of Kurgal",
+      "ilvl": 65,
+      "ranges": [
+        [
+          10,
+          15
+        ]
+      ],
+      "bases": [
+        "Gloves_dex_int",
+        "Gloves_int",
+        "Gloves_str_int"
+      ]
+    },
+    "AbyssModGlovesKurgalSuffixCastSpeedWhileOnFullMana": {
+      "family": "CastSpeedOnFullLife",
+      "families": [
+        "CastSpeedOnFullLife"
+      ],
+      "text": "#% increased Cast Speed when on Full Life",
+      "tags": [
+        "kurgal_mod"
+      ],
+      "name": "of Kurgal",
+      "ilvl": 65,
+      "ranges": [
+        [
+          8,
+          15
+        ]
+      ],
+      "bases": [
+        "Gloves_dex_int",
+        "Gloves_int",
+        "Gloves_str_int"
+      ]
+    },
+    "AbyssModHelmUlamanSuffixMarkedEnemyTakeIncreasedDamage": {
+      "family": "MarkDamage",
+      "families": [
+        "MarkDamage"
+      ],
+      "text": "Enemies you Mark take #% increased Damage",
+      "tags": [
+        "ulaman_mod"
+      ],
+      "name": "of Ulaman",
+      "ilvl": 65,
+      "ranges": [
+        [
+          4,
+          8
+        ]
+      ],
+      "bases": [
+        "Helmets_dex",
+        "Helmets_dex_int",
+        "Helmets_str_dex"
+      ]
+    },
+    "AbyssModHelmUlamanSuffixCriticalHitDamage": {
+      "family": "CriticalStrikeMultiplier",
+      "families": [
+        "CriticalStrikeMultiplier"
+      ],
+      "text": "#% increased Critical Damage Bonus",
+      "tags": [
+        "ulaman_mod"
+      ],
+      "name": "of Ulaman",
+      "ilvl": 65,
+      "ranges": [
+        [
+          13,
+          20
+        ]
+      ],
+      "bases": [
+        "Helmets_dex",
+        "Helmets_dex_int",
+        "Helmets_str_dex"
+      ]
+    },
+    "AbyssModBodyShieldKurgalSuffixElementalEnergyShieldRecoup": {
+      "family": "ElementalDamageTakenRecoupedAsEnergyShield",
+      "families": [
+        "ElementalDamageTakenRecoupedAsEnergyShield"
+      ],
+      "text": "#% of Elemental Damage taken Recouped as Energy Shield",
+      "tags": [
+        "kurgal_mod"
+      ],
+      "name": "of Kurgal",
+      "ilvl": 65,
+      "ranges": [
+        [
+          10,
+          20
+        ]
+      ],
+      "bases": [
+        "Helmets_dex",
+        "Helmets_dex_int",
+        "Helmets_int",
+        "Helmets_str",
+        "Helmets_str_dex",
+        "Helmets_str_int"
+      ]
+    },
+    "AbyssModHelmKurgalSuffixArcaneSurgeEffect": {
+      "family": "ArcaneSurgeEffect",
+      "families": [
+        "ArcaneSurgeEffect"
+      ],
+      "text": "#% increased effect of Arcane Surge on you",
+      "tags": [
+        "kurgal_mod"
+      ],
+      "name": "of Kurgal",
+      "ilvl": 65,
+      "ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "bases": [
+        "Helmets_dex_int",
+        "Helmets_int",
+        "Helmets_str_int"
+      ]
+    },
+    "AbyssModHelmAmanamuSuffixGloryGeneration": {
+      "family": "GloryGeneration",
+      "families": [
+        "GloryGeneration"
+      ],
+      "text": "#% increased Glory generation",
+      "tags": [
+        "amanamu_mod"
+      ],
+      "name": "of Amanamu",
+      "ilvl": 65,
+      "ranges": [
+        [
+          10,
+          20
+        ]
+      ],
+      "bases": [
+        "Helmets_str",
+        "Helmets_str_dex",
+        "Helmets_str_int"
+      ]
+    }
+  }
+}

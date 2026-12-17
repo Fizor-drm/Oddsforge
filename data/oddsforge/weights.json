@@ -1,0 +1,2379 @@
+{
+  "source": {
+    "patch": "1.0.0",
+    "build": "27464856",
+    "date": "2026-12-18",
+    "tool": "ggpk-explorer v1.17.8",
+    "schema": "232de549d8cc2851cd1d96be8591c9316722b0f517d765c6a949d35465ec1623",
+    "tables": [
+      "Mods",
+      "BaseItemTypes",
+      "EssenceMods",
+      "EssenceTargetItemCategories",
+      "ConquerorsCurrencyTypes",
+      "mods_by_base"
+    ]
+  },
+  "counts": {
+    "0": 4213,
+    "1": 3201
+  },
+  "estimates": [
+    {
+      "id": "Amulets/GlobalIncreaseTrapSkillGemLevel",
+      "type": "suffix",
+      "family": "IncreaseSocketedGemLevel",
+      "name": "of Explosives",
+      "ilvl": 5,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "GlobalTrapSkillGemLevel1",
+      "n": 17,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Amulets/GlobalIncreaseTrapSkillGemLevel",
+      "type": "suffix",
+      "family": "IncreaseSocketedGemLevel",
+      "name": "of Shrapnel",
+      "ilvl": 41,
+      "ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "client": "GlobalTrapSkillGemLevel2",
+      "n": 19,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 800
+    },
+    {
+      "id": "Amulets/GlobalIncreaseTrapSkillGemLevel",
+      "type": "suffix",
+      "family": "IncreaseSocketedGemLevel",
+      "name": "of Sabotage",
+      "ilvl": 75,
+      "ranges": [
+        [
+          3,
+          3
+        ]
+      ],
+      "client": "GlobalTrapSkillGemLevel3",
+      "n": 18,
+      "inferred": 0,
+      "min": 100,
+      "max": 1000,
+      "weight": 800
+    },
+    {
+      "id": "Belts/AllFlaskChargeGeneration",
+      "type": "prefix",
+      "family": "FlaskChargeGeneration",
+      "name": "Lush",
+      "ilvl": 1,
+      "ranges": [
+        [
+          0.3,
+          0.4
+        ]
+      ],
+      "client": "BeltFlaskChargeGeneration1",
+      "n": 8,
+      "inferred": 0,
+      "min": 800,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Belts/AllFlaskChargeGeneration",
+      "type": "prefix",
+      "family": "FlaskChargeGeneration",
+      "name": "Flourishing",
+      "ilvl": 16,
+      "ranges": [
+        [
+          0.4,
+          0.4
+        ]
+      ],
+      "client": "BeltFlaskChargeGeneration2",
+      "n": 7,
+      "inferred": 0,
+      "min": 800,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Belts/AllFlaskChargeGeneration",
+      "type": "prefix",
+      "family": "FlaskChargeGeneration",
+      "name": "Fecund",
+      "ilvl": 32,
+      "ranges": [
+        [
+          0.4,
+          0.5
+        ]
+      ],
+      "client": "BeltFlaskChargeGeneration3",
+      "n": 6,
+      "inferred": 0,
+      "min": 800,
+      "max": 1000,
+      "weight": 900
+    },
+    {
+      "id": "Belts/AllFlaskChargeGeneration",
+      "type": "prefix",
+      "family": "FlaskChargeGeneration",
+      "name": "Verdant",
+      "ilvl": 55,
+      "ranges": [
+        [
+          0.5,
+          0.6
+        ]
+      ],
+      "client": "BeltFlaskChargeGeneration4",
+      "n": 8,
+      "inferred": 0,
+      "min": 800,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Belts/AllFlaskChargeGeneration",
+      "type": "prefix",
+      "family": "FlaskChargeGeneration",
+      "name": "Sylvan",
+      "ilvl": 75,
+      "ranges": [
+        [
+          0.6,
+          0.6
+        ]
+      ],
+      "client": "BeltFlaskChargeGeneration5",
+      "n": 5,
+      "inferred": 0,
+      "min": 800,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Bows/AdditionalFrenzyChargeChance",
+      "type": "suffix",
+      "family": "AdditionalChargeChance",
+      "name": "of Frenzy",
+      "ilvl": 50,
+      "ranges": [
+        [
+          30,
+          50
+        ]
+      ],
+      "client": "ChanceForAdditionalFrenzy1",
+      "n": 9,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Bows/MovementVelocityPenaltyWhilePerformingAction",
+      "type": "suffix",
+      "family": "MovementVelocityPenalty",
+      "name": "of Unencumbrance",
+      "ilvl": 55,
+      "ranges": [
+        [
+          -20,
+          -10
+        ]
+      ],
+      "client": "ReducedMovementSpeedPenalty1",
+      "n": 11,
+      "inferred": 1,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Bows/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Slow Demise",
+      "ilvl": 55,
+      "ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude1",
+      "n": 11,
+      "inferred": 1,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Bows/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Degeneration",
+      "ilvl": 70,
+      "ranges": [
+        [
+          31,
+          45
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude2",
+      "n": 9,
+      "inferred": 1,
+      "min": 125,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Crossbows/MovementVelocityPenaltyWhilePerformingAction",
+      "type": "suffix",
+      "family": "MovementVelocityPenalty",
+      "name": "of Unencumbrance",
+      "ilvl": 55,
+      "ranges": [
+        [
+          -20,
+          -10
+        ]
+      ],
+      "client": "ReducedMovementSpeedPenalty1",
+      "n": 12,
+      "inferred": 1,
+      "min": 250,
+      "max": 1000,
+      "weight": 625
+    },
+    {
+      "id": "Crossbows/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Slow Demise",
+      "ilvl": 55,
+      "ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude1",
+      "n": 12,
+      "inferred": 1,
+      "min": 250,
+      "max": 1000,
+      "weight": 625
+    },
+    {
+      "id": "Crossbows/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Degeneration",
+      "ilvl": 70,
+      "ranges": [
+        [
+          31,
+          45
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude2",
+      "n": 10,
+      "inferred": 1,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Crossbows/GrenadeCooldownUse",
+      "type": "suffix",
+      "family": "GrenadeCooldownUse",
+      "name": "of Stockpiling",
+      "ilvl": 65,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "GrenadeSkillAdditionalCooldownUse1",
+      "n": 7,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Crossbows/GrenadeCooldownUse",
+      "type": "suffix",
+      "family": "GrenadeCooldownUse",
+      "name": "of Ordnance",
+      "ilvl": 72,
+      "ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "client": "GrenadeSkillAdditionalCooldownUse2",
+      "n": 6,
+      "inferred": 1,
+      "min": 125,
+      "max": 750,
+      "weight": 500
+    },
+    {
+      "id": "Daggers/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Slow Demise",
+      "ilvl": 55,
+      "ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude1",
+      "n": 13,
+      "inferred": 13,
+      "min": 188,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Daggers/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Degeneration",
+      "ilvl": 70,
+      "ranges": [
+        [
+          31,
+          45
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude2",
+      "n": 11,
+      "inferred": 11,
+      "min": 125,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Daggers/AdditionalShadeLimit",
+      "type": "suffix",
+      "family": "AdditionalShadeLimit",
+      "name": "of Nightfall",
+      "ilvl": 55,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "MaximumShades1",
+      "n": 13,
+      "inferred": 13,
+      "min": 188,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Daggers/MaximumDarkness",
+      "type": "suffix",
+      "family": "MaximumDarkness",
+      "name": "of Dusk",
+      "ilvl": 50,
+      "ranges": [
+        [
+          3,
+          6
+        ]
+      ],
+      "client": "MaximumDarkness1",
+      "n": 9,
+      "inferred": 9,
+      "min": 188,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Daggers/MaximumDarkness",
+      "type": "suffix",
+      "family": "MaximumDarkness",
+      "name": "of the Eclipse",
+      "ilvl": 75,
+      "ranges": [
+        [
+          7,
+          10
+        ]
+      ],
+      "client": "MaximumDarkness2",
+      "n": 8,
+      "inferred": 8,
+      "min": 100,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Foci/GlobalIncreaseSpellSkillGemLevel",
+      "type": "prefix",
+      "family": "IncreaseSocketedGemLevel",
+      "name": "Mage's",
+      "ilvl": 33,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "GlobalSpellGemsLevelFociPrefix1",
+      "n": 5,
+      "inferred": 0,
+      "min": 1000,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_dex/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Menace",
+      "ilvl": 5,
+      "ranges": [
+        [
+          10,
+          14
+        ]
+      ],
+      "client": "CriticalStrikeChance1",
+      "n": 11,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_dex/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Havoc",
+      "ilvl": 20,
+      "ranges": [
+        [
+          15,
+          19
+        ]
+      ],
+      "client": "CriticalStrikeChance2",
+      "n": 13,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_dex/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Disaster",
+      "ilvl": 30,
+      "ranges": [
+        [
+          20,
+          24
+        ]
+      ],
+      "client": "CriticalStrikeChance3",
+      "n": 8,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "Gloves_dex/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Calamity",
+      "ilvl": 44,
+      "ranges": [
+        [
+          25,
+          29
+        ]
+      ],
+      "client": "CriticalStrikeChance4",
+      "n": 11,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_dex/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Ruin",
+      "ilvl": 58,
+      "ranges": [
+        [
+          30,
+          34
+        ]
+      ],
+      "client": "CriticalStrikeChance5",
+      "n": 11,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_dex_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Menace",
+      "ilvl": 5,
+      "ranges": [
+        [
+          10,
+          14
+        ]
+      ],
+      "client": "CriticalStrikeChance1",
+      "n": 12,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "Gloves_dex_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Havoc",
+      "ilvl": 20,
+      "ranges": [
+        [
+          15,
+          19
+        ]
+      ],
+      "client": "CriticalStrikeChance2",
+      "n": 14,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "Gloves_dex_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Disaster",
+      "ilvl": 30,
+      "ranges": [
+        [
+          20,
+          24
+        ]
+      ],
+      "client": "CriticalStrikeChance3",
+      "n": 9,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Gloves_dex_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Calamity",
+      "ilvl": 44,
+      "ranges": [
+        [
+          25,
+          29
+        ]
+      ],
+      "client": "CriticalStrikeChance4",
+      "n": 13,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Gloves_dex_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Ruin",
+      "ilvl": 58,
+      "ranges": [
+        [
+          30,
+          34
+        ]
+      ],
+      "client": "CriticalStrikeChance5",
+      "n": 12,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "Gloves_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Menace",
+      "ilvl": 5,
+      "ranges": [
+        [
+          10,
+          14
+        ]
+      ],
+      "client": "CriticalStrikeChance1",
+      "n": 11,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Havoc",
+      "ilvl": 20,
+      "ranges": [
+        [
+          15,
+          19
+        ]
+      ],
+      "client": "CriticalStrikeChance2",
+      "n": 13,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Disaster",
+      "ilvl": 30,
+      "ranges": [
+        [
+          20,
+          24
+        ]
+      ],
+      "client": "CriticalStrikeChance3",
+      "n": 9,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Calamity",
+      "ilvl": 44,
+      "ranges": [
+        [
+          25,
+          29
+        ]
+      ],
+      "client": "CriticalStrikeChance4",
+      "n": 12,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Ruin",
+      "ilvl": 58,
+      "ranges": [
+        [
+          30,
+          34
+        ]
+      ],
+      "client": "CriticalStrikeChance5",
+      "n": 12,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_str/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Menace",
+      "ilvl": 5,
+      "ranges": [
+        [
+          10,
+          14
+        ]
+      ],
+      "client": "CriticalStrikeChance1",
+      "n": 12,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_str/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Havoc",
+      "ilvl": 20,
+      "ranges": [
+        [
+          15,
+          19
+        ]
+      ],
+      "client": "CriticalStrikeChance2",
+      "n": 14,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_str/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Disaster",
+      "ilvl": 30,
+      "ranges": [
+        [
+          20,
+          24
+        ]
+      ],
+      "client": "CriticalStrikeChance3",
+      "n": 9,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_str/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Calamity",
+      "ilvl": 44,
+      "ranges": [
+        [
+          25,
+          29
+        ]
+      ],
+      "client": "CriticalStrikeChance4",
+      "n": 12,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_str/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Ruin",
+      "ilvl": 58,
+      "ranges": [
+        [
+          30,
+          34
+        ]
+      ],
+      "client": "CriticalStrikeChance5",
+      "n": 12,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Gloves_str_dex/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Menace",
+      "ilvl": 5,
+      "ranges": [
+        [
+          10,
+          14
+        ]
+      ],
+      "client": "CriticalStrikeChance1",
+      "n": 13,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Gloves_str_dex/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Havoc",
+      "ilvl": 20,
+      "ranges": [
+        [
+          15,
+          19
+        ]
+      ],
+      "client": "CriticalStrikeChance2",
+      "n": 15,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Gloves_str_dex/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Disaster",
+      "ilvl": 30,
+      "ranges": [
+        [
+          20,
+          24
+        ]
+      ],
+      "client": "CriticalStrikeChance3",
+      "n": 9,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Gloves_str_dex/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Calamity",
+      "ilvl": 44,
+      "ranges": [
+        [
+          25,
+          29
+        ]
+      ],
+      "client": "CriticalStrikeChance4",
+      "n": 13,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Gloves_str_dex/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Ruin",
+      "ilvl": 58,
+      "ranges": [
+        [
+          30,
+          34
+        ]
+      ],
+      "client": "CriticalStrikeChance5",
+      "n": 12,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "Gloves_str_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Menace",
+      "ilvl": 5,
+      "ranges": [
+        [
+          10,
+          14
+        ]
+      ],
+      "client": "CriticalStrikeChance1",
+      "n": 13,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Gloves_str_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Havoc",
+      "ilvl": 20,
+      "ranges": [
+        [
+          15,
+          19
+        ]
+      ],
+      "client": "CriticalStrikeChance2",
+      "n": 15,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Gloves_str_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Disaster",
+      "ilvl": 30,
+      "ranges": [
+        [
+          20,
+          24
+        ]
+      ],
+      "client": "CriticalStrikeChance3",
+      "n": 10,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Gloves_str_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Calamity",
+      "ilvl": 44,
+      "ranges": [
+        [
+          25,
+          29
+        ]
+      ],
+      "client": "CriticalStrikeChance4",
+      "n": 14,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 725
+    },
+    {
+      "id": "Gloves_str_int/CriticalStrikeChance",
+      "type": "suffix",
+      "family": "CriticalStrikeChanceIncrease",
+      "name": "of Ruin",
+      "ilvl": 58,
+      "ranges": [
+        [
+          30,
+          34
+        ]
+      ],
+      "client": "CriticalStrikeChance5",
+      "n": 13,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "OneHand_Maces/MaximumRage",
+      "type": "suffix",
+      "family": "MaximumRage",
+      "name": "of Raging",
+      "ilvl": 55,
+      "ranges": [
+        [
+          5,
+          8
+        ]
+      ],
+      "client": "MaximumRage1",
+      "n": 12,
+      "inferred": 1,
+      "min": 200,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "OneHand_Maces/MaximumRage",
+      "type": "suffix",
+      "family": "MaximumRage",
+      "name": "of Berserking",
+      "ilvl": 75,
+      "ranges": [
+        [
+          9,
+          12
+        ]
+      ],
+      "client": "MaximumRage2",
+      "n": 7,
+      "inferred": 1,
+      "min": 100,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "OneHand_Maces/GloryOnKill",
+      "type": "suffix",
+      "family": "GloryGeneration",
+      "name": "of the Arena",
+      "ilvl": 45,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "GloryOnKill1",
+      "n": 9,
+      "inferred": 1,
+      "min": 500,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "OneHand_Maces/GloryOnKill",
+      "type": "suffix",
+      "family": "GloryGeneration",
+      "name": "of the Champion",
+      "ilvl": 75,
+      "ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "client": "GloryOnKill2",
+      "n": 7,
+      "inferred": 1,
+      "min": 100,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "OneHand_Maces/AdditionalFissureChance",
+      "type": "suffix",
+      "family": "FissureChance",
+      "name": "of Earthshattering",
+      "ilvl": 55,
+      "ranges": [
+        [
+          40,
+          60
+        ]
+      ],
+      "client": "AdditionalFissure1",
+      "n": 12,
+      "inferred": 1,
+      "min": 200,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "OneHand_Maces/AftershockChance",
+      "type": "suffix",
+      "family": "AftershockChance",
+      "name": "of Tremors",
+      "ilvl": 50,
+      "ranges": [
+        [
+          11,
+          20
+        ]
+      ],
+      "client": "AftershockChance1",
+      "n": 8,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "OneHand_Maces/AftershockChance",
+      "type": "suffix",
+      "family": "AftershockChance",
+      "name": "of the Earthquake",
+      "ilvl": 70,
+      "ranges": [
+        [
+          21,
+          30
+        ]
+      ],
+      "client": "AftershockChance2",
+      "n": 9,
+      "inferred": 1,
+      "min": 125,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "OneHand_Maces/WarcriesExertAnAdditionalAttack",
+      "type": "suffix",
+      "family": "WarcriesExertAnAdditionalAttack",
+      "name": "of Roaring",
+      "ilvl": 45,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "WarcryEmpowerments1",
+      "n": 9,
+      "inferred": 1,
+      "min": 500,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "OneHand_Maces/ArmourBreak",
+      "type": "suffix",
+      "family": "ArmourBreak",
+      "name": "of Cracking",
+      "ilvl": 55,
+      "ranges": [
+        [
+          50,
+          75
+        ]
+      ],
+      "client": "ArmourBreak1",
+      "n": 12,
+      "inferred": 1,
+      "min": 200,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "OneHand_Maces/ArmourBreak",
+      "type": "suffix",
+      "family": "ArmourBreak",
+      "name": "of Shattering",
+      "ilvl": 70,
+      "ranges": [
+        [
+          76,
+          100
+        ]
+      ],
+      "client": "ArmourBreak2",
+      "n": 9,
+      "inferred": 1,
+      "min": 125,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "OneHand_Maces/AdditionalEnduranceChargeChance",
+      "type": "suffix",
+      "family": "AdditionalChargeChance",
+      "name": "of Endurance",
+      "ilvl": 50,
+      "ranges": [
+        [
+          30,
+          50
+        ]
+      ],
+      "client": "ChanceForAdditionalEndurance1",
+      "n": 8,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "OneHand_Swords/MaximumRage",
+      "type": "suffix",
+      "family": "MaximumRage",
+      "name": "of Raging",
+      "ilvl": 55,
+      "ranges": [
+        [
+          5,
+          8
+        ]
+      ],
+      "client": "MaximumRage1",
+      "n": 13,
+      "inferred": 13,
+      "min": 188,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "OneHand_Swords/MaximumRage",
+      "type": "suffix",
+      "family": "MaximumRage",
+      "name": "of Berserking",
+      "ilvl": 75,
+      "ranges": [
+        [
+          9,
+          12
+        ]
+      ],
+      "client": "MaximumRage2",
+      "n": 8,
+      "inferred": 8,
+      "min": 100,
+      "max": 1000,
+      "weight": 687.5
+    },
+    {
+      "id": "OneHand_Swords/GloryOnKill",
+      "type": "suffix",
+      "family": "GloryGeneration",
+      "name": "of the Arena",
+      "ilvl": 45,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "GloryOnKill1",
+      "n": 10,
+      "inferred": 10,
+      "min": 500,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "OneHand_Swords/GloryOnKill",
+      "type": "suffix",
+      "family": "GloryGeneration",
+      "name": "of the Champion",
+      "ilvl": 75,
+      "ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "client": "GloryOnKill2",
+      "n": 8,
+      "inferred": 8,
+      "min": 100,
+      "max": 1000,
+      "weight": 687.5
+    },
+    {
+      "id": "OneHand_Swords/ArmourBreak",
+      "type": "suffix",
+      "family": "ArmourBreak",
+      "name": "of Cracking",
+      "ilvl": 55,
+      "ranges": [
+        [
+          50,
+          75
+        ]
+      ],
+      "client": "ArmourBreak1",
+      "n": 13,
+      "inferred": 13,
+      "min": 188,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "OneHand_Swords/ArmourBreak",
+      "type": "suffix",
+      "family": "ArmourBreak",
+      "name": "of Shattering",
+      "ilvl": 70,
+      "ranges": [
+        [
+          76,
+          100
+        ]
+      ],
+      "client": "ArmourBreak2",
+      "n": 11,
+      "inferred": 11,
+      "min": 125,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "OneHand_Swords/AdditionalFrenzyChargeChance",
+      "type": "suffix",
+      "family": "AdditionalChargeChance",
+      "name": "of Frenzy",
+      "ilvl": 50,
+      "ranges": [
+        [
+          30,
+          50
+        ]
+      ],
+      "client": "ChanceForAdditionalFrenzy1",
+      "n": 9,
+      "inferred": 9,
+      "min": 188,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "OneHand_Swords/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Slow Demise",
+      "ilvl": 55,
+      "ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude1",
+      "n": 13,
+      "inferred": 13,
+      "min": 188,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "OneHand_Swords/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Degeneration",
+      "ilvl": 70,
+      "ranges": [
+        [
+          31,
+          45
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude2",
+      "n": 11,
+      "inferred": 11,
+      "min": 125,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Quarterstaves/AdditionalPowerChargeChance",
+      "type": "suffix",
+      "family": "AdditionalChargeChance",
+      "name": "of Power",
+      "ilvl": 50,
+      "ranges": [
+        [
+          30,
+          50
+        ]
+      ],
+      "client": "ChanceForAdditionalPower1",
+      "n": 9,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Spears/AdditionalFrenzyChargeChance",
+      "type": "suffix",
+      "family": "AdditionalChargeChance",
+      "name": "of Frenzy",
+      "ilvl": 50,
+      "ranges": [
+        [
+          30,
+          50
+        ]
+      ],
+      "client": "ChanceForAdditionalFrenzy1",
+      "n": 10,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Spears/MovementVelocityPenaltyWhilePerformingAction",
+      "type": "suffix",
+      "family": "MovementVelocityPenalty",
+      "name": "of Unencumbrance",
+      "ilvl": 55,
+      "ranges": [
+        [
+          -20,
+          -10
+        ]
+      ],
+      "client": "ReducedMovementSpeedPenalty1",
+      "n": 14,
+      "inferred": 1,
+      "min": 125,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Spears/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Slow Demise",
+      "ilvl": 55,
+      "ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude1",
+      "n": 14,
+      "inferred": 1,
+      "min": 125,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Spears/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Degeneration",
+      "ilvl": 70,
+      "ranges": [
+        [
+          31,
+          45
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude2",
+      "n": 11,
+      "inferred": 1,
+      "min": 125,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Staves/AdditionalPowerChargeChance",
+      "type": "suffix",
+      "family": "AdditionalChargeChance",
+      "name": "of Power",
+      "ilvl": 50,
+      "ranges": [
+        [
+          30,
+          50
+        ]
+      ],
+      "client": "ChanceForAdditionalPower1",
+      "n": 9,
+      "inferred": 0,
+      "min": 750,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Staves/CurseEffectiveness",
+      "type": "suffix",
+      "family": "CurseEffectiveness",
+      "name": "of Affliction",
+      "ilvl": 45,
+      "ranges": [
+        [
+          13,
+          18
+        ]
+      ],
+      "client": "CurseMagnitude1",
+      "n": 11,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Staves/CurseEffectiveness",
+      "type": "suffix",
+      "family": "CurseEffectiveness",
+      "name": "of Torment",
+      "ilvl": 75,
+      "ranges": [
+        [
+          19,
+          25
+        ]
+      ],
+      "client": "CurseMagnitude2",
+      "n": 11,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Staves/WitheredEffect",
+      "type": "suffix",
+      "family": "WitheredEffect",
+      "name": "of Turmoil",
+      "ilvl": 50,
+      "ranges": [
+        [
+          19,
+          29
+        ]
+      ],
+      "client": "WitherEffect1",
+      "n": 9,
+      "inferred": 0,
+      "min": 750,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Staves/WitheredEffect",
+      "type": "suffix",
+      "family": "WitheredEffect",
+      "name": "of Entropy",
+      "ilvl": 78,
+      "ranges": [
+        [
+          31,
+          37
+        ]
+      ],
+      "client": "WitherEffect2",
+      "n": 10,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Staves/IncreasedDecay",
+      "type": "suffix",
+      "family": "IncreasedDecay",
+      "name": "of Rot",
+      "ilvl": 45,
+      "ranges": [
+        [
+          31,
+          37
+        ]
+      ],
+      "client": "DecayGain1",
+      "n": 11,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Staves/IncreasedDecay",
+      "type": "suffix",
+      "family": "IncreasedDecay",
+      "name": "of Putrefaction",
+      "ilvl": 75,
+      "ranges": [
+        [
+          41,
+          57
+        ]
+      ],
+      "client": "DecayGain2",
+      "n": 11,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Staves/ElementalExposureEffect",
+      "type": "suffix",
+      "family": "ExposureEffect",
+      "name": "of Decline",
+      "ilvl": 40,
+      "ranges": [
+        [
+          25,
+          40
+        ]
+      ],
+      "client": "ExposureEffect1",
+      "n": 11,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Staves/ElementalExposureEffect",
+      "type": "suffix",
+      "family": "ExposureEffect",
+      "name": "of the Storms",
+      "ilvl": 70,
+      "ranges": [
+        [
+          41,
+          55
+        ]
+      ],
+      "client": "ExposureEffect2",
+      "n": 9,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Staves/MaximumElementalInfusion",
+      "type": "suffix",
+      "family": "ElementalInfusion",
+      "name": "of Collection",
+      "ilvl": 65,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "MaximumInfusions1",
+      "n": 9,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Staves/MaximumElementalInfusion",
+      "type": "suffix",
+      "family": "ElementalInfusion",
+      "name": "of Hording",
+      "ilvl": 79,
+      "ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "client": "MaximumInfusions2",
+      "n": 9,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Staves/SpellChanceToFireTwoAdditionalProjectiles",
+      "type": "suffix",
+      "family": "SpellsFire2AdditionalProjectileChance",
+      "name": "of Splintering",
+      "ilvl": 45,
+      "ranges": [
+        [
+          10,
+          15
+        ]
+      ],
+      "client": "SpellChanceForTwoAdditionalProjectiles1",
+      "n": 11,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Staves/SpellChanceToFireTwoAdditionalProjectiles",
+      "type": "suffix",
+      "family": "SpellsFire2AdditionalProjectileChance",
+      "name": "of Abundance",
+      "ilvl": 78,
+      "ranges": [
+        [
+          16,
+          20
+        ]
+      ],
+      "client": "SpellChanceForTwoAdditionalProjectiles2",
+      "n": 10,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "TwoHand_Maces/MaximumRage",
+      "type": "suffix",
+      "family": "MaximumRage",
+      "name": "of Raging",
+      "ilvl": 55,
+      "ranges": [
+        [
+          8,
+          12
+        ]
+      ],
+      "client": "MaximumRageTwoHand1",
+      "n": 12,
+      "inferred": 1,
+      "min": 200,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "TwoHand_Maces/MaximumRage",
+      "type": "suffix",
+      "family": "MaximumRage",
+      "name": "of Berserking",
+      "ilvl": 75,
+      "ranges": [
+        [
+          13,
+          18
+        ]
+      ],
+      "client": "MaximumRageTwoHand2",
+      "n": 7,
+      "inferred": 1,
+      "min": 100,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Maces/GloryOnKill",
+      "type": "suffix",
+      "family": "GloryGeneration",
+      "name": "of the Arena",
+      "ilvl": 45,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "GloryOnKill1",
+      "n": 9,
+      "inferred": 1,
+      "min": 500,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Maces/GloryOnKill",
+      "type": "suffix",
+      "family": "GloryGeneration",
+      "name": "of the Champion",
+      "ilvl": 75,
+      "ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "client": "GloryOnKill2",
+      "n": 7,
+      "inferred": 1,
+      "min": 100,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Maces/AdditionalFissureChance",
+      "type": "suffix",
+      "family": "FissureChance",
+      "name": "of Earthshattering",
+      "ilvl": 55,
+      "ranges": [
+        [
+          40,
+          60
+        ]
+      ],
+      "client": "AdditionalFissure1",
+      "n": 12,
+      "inferred": 1,
+      "min": 200,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "TwoHand_Maces/AftershockChance",
+      "type": "suffix",
+      "family": "AftershockChance",
+      "name": "of Tremors",
+      "ilvl": 50,
+      "ranges": [
+        [
+          11,
+          20
+        ]
+      ],
+      "client": "AftershockChance1",
+      "n": 8,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "TwoHand_Maces/AftershockChance",
+      "type": "suffix",
+      "family": "AftershockChance",
+      "name": "of the Earthquake",
+      "ilvl": 70,
+      "ranges": [
+        [
+          21,
+          30
+        ]
+      ],
+      "client": "AftershockChance2",
+      "n": 9,
+      "inferred": 1,
+      "min": 125,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "TwoHand_Maces/WarcriesExertAnAdditionalAttack",
+      "type": "suffix",
+      "family": "WarcriesExertAnAdditionalAttack",
+      "name": "of Roaring",
+      "ilvl": 45,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "WarcryEmpowerments1",
+      "n": 9,
+      "inferred": 1,
+      "min": 500,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Maces/ArmourBreak",
+      "type": "suffix",
+      "family": "ArmourBreak",
+      "name": "of Cracking",
+      "ilvl": 55,
+      "ranges": [
+        [
+          50,
+          75
+        ]
+      ],
+      "client": "ArmourBreak1",
+      "n": 12,
+      "inferred": 1,
+      "min": 200,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "TwoHand_Maces/ArmourBreak",
+      "type": "suffix",
+      "family": "ArmourBreak",
+      "name": "of Shattering",
+      "ilvl": 70,
+      "ranges": [
+        [
+          76,
+          100
+        ]
+      ],
+      "client": "ArmourBreak2",
+      "n": 9,
+      "inferred": 1,
+      "min": 125,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "TwoHand_Maces/AdditionalEnduranceChargeChance",
+      "type": "suffix",
+      "family": "AdditionalChargeChance",
+      "name": "of Endurance",
+      "ilvl": 50,
+      "ranges": [
+        [
+          30,
+          50
+        ]
+      ],
+      "client": "ChanceForAdditionalEndurance1",
+      "n": 8,
+      "inferred": 0,
+      "min": 250,
+      "max": 1000,
+      "weight": 875
+    },
+    {
+      "id": "TwoHand_Swords/MaximumRage",
+      "type": "suffix",
+      "family": "MaximumRage",
+      "name": "of Raging",
+      "ilvl": 55,
+      "ranges": [
+        [
+          8,
+          12
+        ]
+      ],
+      "client": "MaximumRageTwoHand1",
+      "n": 13,
+      "inferred": 13,
+      "min": 200,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Swords/MaximumRage",
+      "type": "suffix",
+      "family": "MaximumRage",
+      "name": "of Berserking",
+      "ilvl": 75,
+      "ranges": [
+        [
+          13,
+          18
+        ]
+      ],
+      "client": "MaximumRageTwoHand2",
+      "n": 8,
+      "inferred": 8,
+      "min": 100,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Swords/GloryOnKill",
+      "type": "suffix",
+      "family": "GloryGeneration",
+      "name": "of the Arena",
+      "ilvl": 45,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "GloryOnKill1",
+      "n": 10,
+      "inferred": 10,
+      "min": 500,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Swords/GloryOnKill",
+      "type": "suffix",
+      "family": "GloryGeneration",
+      "name": "of the Champion",
+      "ilvl": 75,
+      "ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "client": "GloryOnKill2",
+      "n": 8,
+      "inferred": 8,
+      "min": 100,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Swords/ArmourBreak",
+      "type": "suffix",
+      "family": "ArmourBreak",
+      "name": "of Cracking",
+      "ilvl": 55,
+      "ranges": [
+        [
+          50,
+          75
+        ]
+      ],
+      "client": "ArmourBreak1",
+      "n": 13,
+      "inferred": 13,
+      "min": 200,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Swords/ArmourBreak",
+      "type": "suffix",
+      "family": "ArmourBreak",
+      "name": "of Shattering",
+      "ilvl": 70,
+      "ranges": [
+        [
+          76,
+          100
+        ]
+      ],
+      "client": "ArmourBreak2",
+      "n": 11,
+      "inferred": 11,
+      "min": 125,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Swords/AdditionalFrenzyChargeChance",
+      "type": "suffix",
+      "family": "AdditionalChargeChance",
+      "name": "of Frenzy",
+      "ilvl": 50,
+      "ranges": [
+        [
+          30,
+          50
+        ]
+      ],
+      "client": "ChanceForAdditionalFrenzy1",
+      "n": 9,
+      "inferred": 9,
+      "min": 250,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Swords/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Slow Demise",
+      "ilvl": 55,
+      "ranges": [
+        [
+          20,
+          30
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude1",
+      "n": 13,
+      "inferred": 13,
+      "min": 200,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "TwoHand_Swords/DamagingAilmentEffect",
+      "type": "suffix",
+      "family": "AilmentEffect",
+      "name": "of Degeneration",
+      "ilvl": 70,
+      "ranges": [
+        [
+          31,
+          45
+        ]
+      ],
+      "client": "DamagingAilmentMagnitude2",
+      "n": 11,
+      "inferred": 11,
+      "min": 125,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Wands/AdditionalPowerChargeChance",
+      "type": "suffix",
+      "family": "AdditionalChargeChance",
+      "name": "of Power",
+      "ilvl": 50,
+      "ranges": [
+        [
+          30,
+          50
+        ]
+      ],
+      "client": "ChanceForAdditionalPower1",
+      "n": 9,
+      "inferred": 0,
+      "min": 750,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Wands/CurseEffectiveness",
+      "type": "suffix",
+      "family": "CurseEffectiveness",
+      "name": "of Affliction",
+      "ilvl": 45,
+      "ranges": [
+        [
+          13,
+          18
+        ]
+      ],
+      "client": "CurseMagnitude1",
+      "n": 11,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Wands/CurseEffectiveness",
+      "type": "suffix",
+      "family": "CurseEffectiveness",
+      "name": "of Torment",
+      "ilvl": 75,
+      "ranges": [
+        [
+          19,
+          25
+        ]
+      ],
+      "client": "CurseMagnitude2",
+      "n": 11,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Wands/WitheredEffect",
+      "type": "suffix",
+      "family": "WitheredEffect",
+      "name": "of Turmoil",
+      "ilvl": 50,
+      "ranges": [
+        [
+          19,
+          29
+        ]
+      ],
+      "client": "WitherEffect1",
+      "n": 9,
+      "inferred": 0,
+      "min": 750,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Wands/WitheredEffect",
+      "type": "suffix",
+      "family": "WitheredEffect",
+      "name": "of Entropy",
+      "ilvl": 78,
+      "ranges": [
+        [
+          31,
+          37
+        ]
+      ],
+      "client": "WitherEffect2",
+      "n": 10,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Wands/IncreasedDecay",
+      "type": "suffix",
+      "family": "IncreasedDecay",
+      "name": "of Rot",
+      "ilvl": 45,
+      "ranges": [
+        [
+          31,
+          37
+        ]
+      ],
+      "client": "DecayGain1",
+      "n": 11,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Wands/IncreasedDecay",
+      "type": "suffix",
+      "family": "IncreasedDecay",
+      "name": "of Putrefaction",
+      "ilvl": 75,
+      "ranges": [
+        [
+          41,
+          57
+        ]
+      ],
+      "client": "DecayGain2",
+      "n": 11,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Wands/ElementalExposureEffect",
+      "type": "suffix",
+      "family": "ExposureEffect",
+      "name": "of Decline",
+      "ilvl": 40,
+      "ranges": [
+        [
+          25,
+          40
+        ]
+      ],
+      "client": "ExposureEffect1",
+      "n": 11,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Wands/ElementalExposureEffect",
+      "type": "suffix",
+      "family": "ExposureEffect",
+      "name": "of the Storms",
+      "ilvl": 70,
+      "ranges": [
+        [
+          41,
+          55
+        ]
+      ],
+      "client": "ExposureEffect2",
+      "n": 9,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Wands/MaximumElementalInfusion",
+      "type": "suffix",
+      "family": "ElementalInfusion",
+      "name": "of Collection",
+      "ilvl": 65,
+      "ranges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "client": "MaximumInfusions1",
+      "n": 9,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 750
+    },
+    {
+      "id": "Wands/MaximumElementalInfusion",
+      "type": "suffix",
+      "family": "ElementalInfusion",
+      "name": "of Hording",
+      "ilvl": 79,
+      "ranges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "client": "MaximumInfusions2",
+      "n": 9,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    },
+    {
+      "id": "Wands/SpellChanceToFireTwoAdditionalProjectiles",
+      "type": "suffix",
+      "family": "SpellsFire2AdditionalProjectileChance",
+      "name": "of Splintering",
+      "ilvl": 45,
+      "ranges": [
+        [
+          10,
+          15
+        ]
+      ],
+      "client": "SpellChanceForTwoAdditionalProjectiles1",
+      "n": 11,
+      "inferred": 0,
+      "min": 500,
+      "max": 1000,
+      "weight": 1000
+    },
+    {
+      "id": "Wands/SpellChanceToFireTwoAdditionalProjectiles",
+      "type": "suffix",
+      "family": "SpellsFire2AdditionalProjectileChance",
+      "name": "of Abundance",
+      "ilvl": 78,
+      "ranges": [
+        [
+          16,
+          20
+        ]
+      ],
+      "client": "SpellChanceForTwoAdditionalProjectiles2",
+      "n": 10,
+      "inferred": 0,
+      "min": 125,
+      "max": 1000,
+      "weight": 500
+    }
+  ]
+}

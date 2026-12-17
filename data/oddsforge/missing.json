@@ -1,0 +1,1124 @@
+{
+  "source": {
+    "patch": "1.0.0",
+    "build": "27464856",
+    "date": "2026-12-18",
+    "tool": "ggpk-explorer v1.17.8",
+    "schema": "232de549d8cc2851cd1d96be8591c9316722b0f517d765c6a949d35465ec1623",
+    "tables": [
+      "Mods",
+      "BaseItemTypes",
+      "EssenceMods",
+      "EssenceTargetItemCategories",
+      "ConquerorsCurrencyTypes",
+      "mods_by_base"
+    ]
+  },
+  "impaling": {
+    "id": "ConquerorsGrantsTriggerImpalingBladeOnHeavyStun1",
+    "domain": "SENTINEL",
+    "generation": "SUFFIX",
+    "ilvl": 65,
+    "tags": [
+      "dagger",
+      "sword"
+    ],
+    "weaponBloodmark": "Bloodmarked by Komaki",
+    "currency": "Bloodvial of Komaki"
+  },
+  "weaponRange": [
+    {
+      "id": "SwordImplicitWeaponRange1",
+      "generation": "UNIQUE",
+      "range": [
+        25,
+        25
+      ],
+      "bases": [
+        "Sickle Sword"
+      ]
+    },
+    {
+      "id": "SwordImplicitWeaponRange2",
+      "generation": "UNIQUE",
+      "range": [
+        25,
+        25
+      ],
+      "bases": [
+        "Greatsword"
+      ]
+    },
+    {
+      "id": "MaceImplicitWeaponRange1",
+      "generation": "UNIQUE",
+      "range": [
+        25,
+        25
+      ],
+      "bases": [
+        "Spiked Club",
+        "Runeforged Spiked Club"
+      ]
+    },
+    {
+      "id": "SpearImplicitWeaponRange1",
+      "generation": "UNIQUE",
+      "range": [
+        25,
+        25
+      ],
+      "bases": [
+        "Broad Spear",
+        "Massive Spear",
+        "Grand Spear"
+      ]
+    },
+    {
+      "id": "QuarterstaffWeaponRange1",
+      "generation": "UNIQUE",
+      "range": [
+        16,
+        16
+      ],
+      "bases": [
+        "Long Quarterstaff",
+        "Reaching Quarterstaff",
+        "Runeforged Long Quarterstaff",
+        "Runemastered Long Quarterstaff",
+        "Striking Quarterstaff"
+      ]
+    },
+    {
+      "id": "CorruptionLocalWeaponRangeIncrease1",
+      "generation": "CORRUPTED",
+      "range": [
+        10,
+        20
+      ],
+      "bases": []
+    },
+    {
+      "id": "UniqueLocalWeaponRangeIncrease1",
+      "generation": "UNIQUE",
+      "range": [
+        20,
+        20
+      ],
+      "bases": []
+    },
+    {
+      "id": "CorruptionUpgradeLocalWeaponRangeIncrease1",
+      "generation": "UNIQUE",
+      "range": [
+        20,
+        40
+      ],
+      "bases": []
+    }
+  ],
+  "missing": [
+    [
+      "Amulets",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "Amulets",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Amulets",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Amulets",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "Amulets",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Amulets",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Amulets",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "Amulets",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Amulets",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Belts",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "Belts",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "Belts",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "Bows",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Bows",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Bows",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Bucklers",
+      "Lesser Essence of Enhancement",
+      "LocalIncreasedEvasionRatingPercent2",
+      "conditional-outcome"
+    ],
+    [
+      "Bucklers",
+      "Essence of Enhancement",
+      "LocalIncreasedEvasionRatingPercent4",
+      "conditional-outcome"
+    ],
+    [
+      "Bucklers",
+      "Greater Essence of Enhancement",
+      "LocalIncreasedEvasionRatingPercent5",
+      "conditional-outcome"
+    ],
+    [
+      "Bucklers",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Bucklers",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Bucklers",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Crest_Shields",
+      "Greater Essence of the Body",
+      "IncreasedLife8",
+      "tier-code-conflict"
+    ],
+    [
+      "Crest_Shields",
+      "Lesser Essence of Enhancement",
+      "LocalIncreasedArmourAndEnergyShield2",
+      "conditional-outcome"
+    ],
+    [
+      "Crest_Shields",
+      "Essence of Enhancement",
+      "LocalIncreasedArmourAndEnergyShield4",
+      "conditional-outcome"
+    ],
+    [
+      "Crest_Shields",
+      "Greater Essence of Enhancement",
+      "LocalIncreasedArmourAndEnergyShield5",
+      "conditional-outcome"
+    ],
+    [
+      "Crest_Shields",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "Crest_Shields",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Crest_Shields",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "Crest_Shields",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Crest_Shields",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "Crest_Shields",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Crossbows",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "Crossbows",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Crossbows",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "Crossbows",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Crossbows",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "Crossbows",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Daggers",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Daggers",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Daggers",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Daggers",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Daggers",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Daggers",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Foci",
+      "Essence of Hysteria",
+      "EnergyShieldRechargeRate5______",
+      "unmapped-force"
+    ],
+    [
+      "Foci",
+      "Lesser Essence of Enhancement",
+      "LocalIncreasedEnergyShieldPercent2",
+      "conditional-outcome"
+    ],
+    [
+      "Foci",
+      "Essence of Enhancement",
+      "LocalIncreasedEnergyShieldPercent4",
+      "conditional-outcome"
+    ],
+    [
+      "Foci",
+      "Greater Essence of Enhancement",
+      "LocalIncreasedEnergyShieldPercent5",
+      "conditional-outcome"
+    ],
+    [
+      "Foci",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Foci",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Foci",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Gloves_int",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Gloves_int",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Gloves_int",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Gloves_str",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Gloves_str",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Gloves_str",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Gloves_str_int",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Gloves_str_int",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Gloves_str_int",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Helmets_dex",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Helmets_dex",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Helmets_dex",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Helmets_str",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Helmets_str",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Helmets_str",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Helmets_str_dex",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Helmets_str_dex",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Helmets_str_dex",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "OneHand_Maces",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "OneHand_Maces",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "OneHand_Maces",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "OneHand_Swords",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "OneHand_Swords",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "OneHand_Swords",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "OneHand_Swords",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "OneHand_Swords",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "OneHand_Swords",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Quarterstaves",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Quarterstaves",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Quarterstaves",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Quarterstaves",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Quarterstaves",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Quarterstaves",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Quivers",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Quivers",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Quivers",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Rings",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "Rings",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Rings",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Rings",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "Rings",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Rings",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Rings",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "Rings",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Rings",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Sceptres",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "Sceptres",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Sceptres",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "Sceptres",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Sceptres",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "Sceptres",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Spears",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "Spears",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Spears",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "Spears",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Spears",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "Spears",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Staves",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Staves",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Staves",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_chaos",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_chaos",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_chaos",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_cold",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_cold",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_cold",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_fire",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_fire",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_fire",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_lightning",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_lightning",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_lightning",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_physical",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_physical",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Staves_physical",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Targes",
+      "Lesser Essence of Enhancement",
+      "LocalIncreasedArmourAndEvasion2",
+      "conditional-outcome"
+    ],
+    [
+      "Targes",
+      "Essence of Enhancement",
+      "LocalIncreasedArmourAndEvasion4",
+      "conditional-outcome"
+    ],
+    [
+      "Targes",
+      "Greater Essence of Enhancement",
+      "LocalIncreasedArmourAndEvasion5",
+      "conditional-outcome"
+    ],
+    [
+      "Targes",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "Targes",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "Targes",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "Targes",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "Targes",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "Targes",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Tower_Shields",
+      "Lesser Essence of Enhancement",
+      "LocalIncreasedPhysicalDamageReductionRatingPercent2",
+      "conditional-outcome"
+    ],
+    [
+      "Tower_Shields",
+      "Essence of Enhancement",
+      "LocalIncreasedPhysicalDamageReductionRatingPercent4",
+      "conditional-outcome"
+    ],
+    [
+      "Tower_Shields",
+      "Greater Essence of Enhancement",
+      "LocalIncreasedPhysicalDamageReductionRatingPercent5",
+      "conditional-outcome"
+    ],
+    [
+      "Tower_Shields",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "Tower_Shields",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "Tower_Shields",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "TwoHand_Maces",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "TwoHand_Maces",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "TwoHand_Maces",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "TwoHand_Swords",
+      "Lesser Essence of the Infinite",
+      "Strength2",
+      "conditional-outcome"
+    ],
+    [
+      "TwoHand_Swords",
+      "Lesser Essence of the Infinite",
+      "Dexterity2",
+      "conditional-outcome"
+    ],
+    [
+      "TwoHand_Swords",
+      "Essence of the Infinite",
+      "Strength4",
+      "conditional-outcome"
+    ],
+    [
+      "TwoHand_Swords",
+      "Essence of the Infinite",
+      "Dexterity4",
+      "conditional-outcome"
+    ],
+    [
+      "TwoHand_Swords",
+      "Greater Essence of the Infinite",
+      "Strength6",
+      "conditional-outcome"
+    ],
+    [
+      "TwoHand_Swords",
+      "Greater Essence of the Infinite",
+      "Dexterity6",
+      "conditional-outcome"
+    ],
+    [
+      "Wands",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Wands",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Wands",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_chaos",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_chaos",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_chaos",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_cold",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_cold",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_cold",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_fire",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_fire",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_fire",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_lightning",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_lightning",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_lightning",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_physical",
+      "Lesser Essence of the Infinite",
+      "Intelligence2",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_physical",
+      "Essence of the Infinite",
+      "Intelligence4",
+      "conditional-outcome"
+    ],
+    [
+      "Wands_physical",
+      "Greater Essence of the Infinite",
+      "Intelligence6",
+      "conditional-outcome"
+    ]
+  ]
+}
