@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import fontNotice from './art/font-licenses.html?url';
 import { textures } from './art/textures';
 import { language, setLanguage } from './i18n/locale';
 import React, { Suspense, lazy, useState } from 'react';
@@ -106,7 +107,7 @@ export default function App() {
 
       <footer className="forge-footer">
         <span>POE2_HTC by Dboire · AGPL-3.0 · Not affiliated with Grinding Gear Games</span>
-        <span>Fontin © Jos Buivenga / exljbris</span>
+        <span>Fontin © Jos Buivenga / exljbris · <a href={fontNotice} target="_blank" rel="noopener noreferrer">Noto Sans CJK JP / Koruri · Apache 2.0</a></span>
         <span>Game art © Grinding Gear Games · Non-commercial fan project</span>
           <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 text-xs text-muted-foreground">
             <button

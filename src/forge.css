@@ -303,8 +303,8 @@ html { scroll-behavior:auto }
 .forge-pane ol li.flex .min-w-40 {min-width:min(145px,100%)}
 
 :root {
-  --body-face:"Fontin",Georgia,"Noto Sans JP","Yu Gothic","Meiryo",serif;
-  --display-face:"Fontin SmallCaps",Georgia,"Noto Sans JP","Yu Gothic","Meiryo",serif;
+  --body-face:"Fontin",Georgia,"Odds Noto JP","Odds Koruri","Noto Sans JP","Yu Gothic","Meiryo",serif;
+  --display-face:"Fontin SmallCaps",Georgia,"Odds Noto JP","Odds Koruri","Noto Sans JP","Yu Gothic","Meiryo",serif;
 }
 .forge-app,.forge-app :is(button,select,input,textarea,option,table,.affix-tags small,.tally,.tooltip-item,.tabular-nums,.font-mono) {font-family:var(--body-face);font-variant-numeric:tabular-nums}
 .forge-app :is(h1,h2,h3,h4,.tooltip-item header,.affix-tabs button,.relic button,.ledger-bar,.forge-nav button,.forge-jump button) {font-family:var(--display-face);line-height:1.35}

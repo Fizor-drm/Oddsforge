@@ -55,9 +55,19 @@ test('Japanese workbench · engine values, stable identity, JSON, mobile and lan
   expect(new Set(cells).size).toBe(1);
   if(fonts.loaded.length) expect(fonts.loaded).toEqual(['loaded','loaded']);
   if(process.env.ODDS_SHOTS) {
-    console.log(fonts);
+    const cdp=await page.context().newCDPSession(page);
+    await cdp.send('DOM.enable');
+    await cdp.send('CSS.enable');
+    const {root}=await cdp.send('DOM.getDocument');
+    const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector:'.item-effect > span:last-child'});
+    const used=(await cdp.send('CSS.getPlatformFontsForNode',{nodeId})).fonts;
+    console.log(used);
+    if (process.env.ODDS_POE2) {
+      expect(used.some(f=>f.isCustomFont && f.postScriptName==='NotoSansCJKjp-Regular')).toBe(true);
+      expect(used.some(f=>f.isCustomFont && f.familyName.includes('Fontin'))).toBe(true);
+    }
+    await cdp.detach();
     await page.screenshot({path:'../desktop.png'});
-
   }
   const key = 'Boots_dex_int/MovementVelocity';
   await page.getByTestId('tab-suffixes').click();

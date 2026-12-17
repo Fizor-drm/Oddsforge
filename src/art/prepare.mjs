@@ -1,7 +1,8 @@
+import { createHash } from 'node:crypto';
 import { Buffer } from 'node:buffer';
 import console from 'node:console';
 const {fetch,AbortSignal} = globalThis;
-// Optional, licensed local build. Only final PNGs enter Vite's module graph.
+// Only web-ready assets are referenced by the client.
 import { readFile, mkdir, writeFile, access } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -43,11 +44,35 @@ const assets = Object.entries(sources).map(([name,path])=>[name,'Art/2DItems/'+p
 for(const file of ['ItemsHeaderRareLeft','ItemsHeaderRareMiddle','ItemsHeaderRareRight','ItemsBackground2x3','InventoryTabSelected','BuySellTabInactiveMiddle']) {
   assets.push([file,'Art/Textures/Interface/2D/2DArt/UIImages/InGame/'+file]);
 }
+// Check the source bytes before applying the bundled Apache notices. A patch
+// replacing either font needs a fresh review of its name table and licence.
+const japanese = [
+  ['notosanscjkjp-regular','Odds Noto JP','1eb44b7c923c0830ef19321601ad37037792b96ffcc289478dc49c5ce83a8ce6'],
+  ['koruri-regular','Odds Koruri','bb26bde06a30ec071a3b2d4a9a74132f261ce64e69f7845ff9c26eeba4d32d5d'],
+];
+async function clientFonts(loader) {
+  for (const [file,,hash] of japanese) {
+    const out=join(folder,file+'.woff2');
+    if (await access(out).then(()=>true,()=>false)) continue;
+    try {
+      const bytes=await loader.getFileContents('art/2dart/fonts/'+file+'.ttf');
+      if (createHash('sha256').update(bytes).digest('hex')!==hash) {
+        console.warn('Unverified font version, skipping',file);
+        continue;
+      }
+      const input=join(folder,file+'.ttf');
+      await writeFile(input,bytes);
+      const run=spawnSync('uv',['run','--with','fonttools[woff]==4.60.1','python','src/art/webfont.py',input,out],{stdio:'inherit'});
+      if(run.status!==0) console.warn('Could not convert',file);
+    } catch {console.warn('Unavailable font',file);}
+  }
+}
 async function generate() {
   await mkdir(folder,{recursive:true});
   const require = createRequire(resolve(process.env.ODDS_ART_TOOLS??'.','package.json'));
   const { FileLoader } = await import(pathToFileURL(require.resolve('pathofexile-dat/bundles.js')).href);
   const loader = await FileLoader.create({fetchFile:name=>readFile(join(root,'Bundles2',name))});
+  await clientFonts(loader);
   const convert = [];
   let index = 0;
   async function worker() {
@@ -96,6 +121,10 @@ async function prepareFonts() {
       return '@font-face{font-family:"'+name+'";src:url(data:font/woff;base64,'+bytes.toString('base64')+') format("woff");font-display:swap}';
     } catch {return '';}
   }));
+  for (const [file,name] of japanese) {
+    if (!await access(join(folder,file+'.woff2')).then(()=>true,()=>false)) continue;
+    rules.push('@font-face{font-family:"'+name+'";src:url("./'+patch+'/'+file+'.woff2") format("woff2");font-display:swap;unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FE30-FE4F,U+FF00-FFEF,U+20000-2FFFF}');
+  }
   await writeFile(join(cache,'fonts.css'),rules.join('\n'));
 }
 await prepareFonts().catch(()=>console.warn('Using fallback typography.'));
