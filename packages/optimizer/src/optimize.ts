@@ -214,6 +214,8 @@ export interface ParetoResult {
 }
 
 export interface OptimizeParetoOptions {
+  /** Optional absolute wall-clock deadline (Unix ms), shared across slot expansions. */
+  deadline?: number;
   level?: number;
   /**
    * Wall-clock ceiling. Absent by default and absent in tests, so results stay deterministic and
@@ -450,7 +452,9 @@ export function optimizePareto(
     (id) => resolveMod(data, id).source === 'desecrated',
     { is: (id) => isEssenceMod(resolveMod(data, id)), cap: limitsOf(base).crafted });
   const one = (t: readonly TierTarget[], onProgress?: (d: number, n: number) => void): ParetoResult =>
-    paretoForOneCraft(data, rawPrices, base, t, { ...opts, ...(onProgress ? { onProgress } : {}) });
+    opts.deadline !== undefined && Date.now() >= opts.deadline
+      ? { frontier: [], plansEvaluated: 0, truncated: true }
+      : paretoForOneCraft(data, rawPrices, base, t, { ...opts, ...(onProgress ? { onProgress } : {}) });
   if (combos.length > 1) return mergeParetoRuns(combos, one, opts.onProgress);
   return one(combos[0] ?? targets);
 }
@@ -576,7 +580,9 @@ function paretoForOneCraft(
   // alchemy opener's exalt tail deserves it just as much as the add chain does.
   const found = searchSkeletons(data, prices, white, withGreaterExaltations(prices, skeletons), {
     ...(opts.policy ? { policy: opts.policy } : {}),
-    ...(opts.maxMillis === undefined ? {} : { maxMillis: opts.maxMillis }),
+    ...(opts.deadline !== undefined
+      ? { maxMillis: Math.min(opts.maxMillis ?? Infinity, opts.deadline - Date.now()) }
+      : opts.maxMillis === undefined ? {} : { maxMillis: opts.maxMillis }),
     ...(opts.onProgress ? { onProgress: opts.onProgress } : {}),
   });
 
