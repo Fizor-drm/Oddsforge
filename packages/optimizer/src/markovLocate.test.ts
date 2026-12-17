@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
 import { loadPatch } from '../../engine/src/loadPatch.ts';
 import { whiteItem } from '../../engine/src/item.ts';
 import type { ItemState, PlacedMod } from '../../engine/src/types.ts';
@@ -38,9 +38,13 @@ const CASTER: TierTarget[] = [
   { modId: 'Wands/IncreasedCastSpeed', minTierIndex: top('Wands/IncreasedCastSpeed') - 2 },
 ];
 
+// Five tests read the same immutable route table. Build it once, with room for a busy CI runner.
+let caster: MarkovResult;
+beforeAll(() => { caster = solveFromWhite(wands, CASTER); }, 120_000);
+
 describe('keyOfItem — an item lands where the solve put it', () => {
   it('places the white base at the start, and every starting item at its own row', () => {
-    const r = solveFromWhite(wands, CASTER);
+    const r = caster;
     const t = r.routes!;
     expect(t).toBeDefined();
     const start = keyOfItem(t, data, whiteItem(wands, 82));
@@ -69,7 +73,7 @@ describe('keyOfItem — an item lands where the solve put it', () => {
   });
 
   it('reads a roll below the tier asked for as blocked, not as done', () => {
-    const r = solveFromWhite(wands, CASTER);
+    const r = caster;
     const t = r.routes!;
     const low: ItemState = {
       base: wands, level: 82, rarity: 'magic',
@@ -86,7 +90,7 @@ describe('keyOfItem — an item lands where the solve put it', () => {
   it('reads a different mod of a target\'s family as blocking it — the solve\'s own sibling map', () => {
     // A carved Spell Damage holds the family the Spell Damage target needs, so it blocks it, exactly as
     // the solve reads it (markovSiblings.ts) — not as junk, which would block nothing.
-    const r = solveFromWhite(wands, CASTER);
+    const r = caster;
     const sib = 'Wands/Desecrated_WeaponCasterDamagePrefix';
     expect(r.routes!.locate.blocks.map(([id]) => id)).toContain(sib);
     const item: ItemState = { base: wands, level: 82, rarity: 'rare', prefixes: [{ modId: sib, tierName: tierName(sib, 0) }], suffixes: [] };
@@ -100,15 +104,15 @@ describe('keyOfItem — an item lands where the solve put it', () => {
   });
 
   it('counts a mod nobody asked for as junk', () => {
-    const r = solveFromWhite(wands, CASTER);
+    const r = caster;
     const got = keyOfItem(r.routes!, data, itemWith(wands, ['Wands/IncreasedMana'], 'magic'));
     expect(got.ok && got.key.split(':')[2]).toBe('1');
   });
 });
 
 describe('keyOfItem — what it refuses, by name', () => {
-  const r = solveFromWhite(wands, CASTER);
-  const t = r.routes!;
+  let t: NonNullable<MarkovResult['routes']>;
+  beforeAll(() => { t = caster.routes!; });
 
   it('another base', () => {
     const got = keyOfItem(t, data, itemWith(rings, ['Rings/IncreasedLife'], 'magic'));
