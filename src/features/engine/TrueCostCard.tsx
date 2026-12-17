@@ -93,7 +93,7 @@ const TrueCostCard: React.FC<{
             floor from an item you hold, which never restarts, so value iteration starts at 0 and climbs;
             a ceiling from white. Rendering it as a bare number would be the most precise-looking wrong
             figure in the app. */}
-        <span className="text-2xl font-bold tabular-nums text-primary" title={exactExalts(markov.expectedCost)}>
+        <span className="text-2xl font-bold tabular-nums text-primary" title={exactExalts(markov.expectedCost) + (Number.isFinite(markov.expectedCost) ? " · " + markov.expectedCost + " ex" : "")}>
           {formatBoundedCost(markov.bound, markov.expectedCost, rates)}
         </span>
       </div>

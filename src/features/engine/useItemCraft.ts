@@ -1,3 +1,4 @@
+import { useAutoSolve } from './useAutoSolve';
 import { useEffect, useMemo, useState } from 'react';
 import {
   listBases, listMods, listPerfectEssences, listDesecrated, priceBasis, modFamilies, isRollable,
@@ -157,7 +158,7 @@ export function useItemCraft() {
     setPrefixes((p) => p.slice(0, CAP[rarity]));
     setSuffixes((s) => s.slice(0, CAP[rarity]));
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPlan(null); setPlanErr(null);
+    setPlanErr(null);
   }, [rarity, setPrefixes, setSuffixes]);
 
   const onItem = useMemo(() => new Set([...prefixes, ...suffixes].map((m) => m.modId)), [prefixes, suffixes]);
@@ -189,7 +190,6 @@ export function useItemCraft() {
       x.modId === modId ? { ...x, fractured: on } : { ...x, fractured: false }));
     setPrefixes(set);
     setSuffixes(set);
-    setPlan(null);
   };
   const desecratedIds = useMemo(
     () => new Set([...prefixes, ...suffixes].filter((m) => m.desecrated).map((m) => m.modId)),
@@ -209,7 +209,6 @@ export function useItemCraft() {
       x.modId === modId ? { ...x, desecrated: on } : { ...x, desecrated: false }));
     setPrefixes(set);
     setSuffixes(set);
-    setPlan(null);
   };
   const occupiedFamilies = useMemo(() => {
     const s = new Set<string>();
@@ -257,7 +256,6 @@ export function useItemCraft() {
     const set = (l: readonly ItemModInput[]) => l.map((x) => (x.modId === modId ? { ...x, tierDisplay } : x));
     setPrefixes(set);
     setSuffixes(set);
-    setPlan(null);
   };
 
   const filtered = useMemo(() => {
@@ -352,14 +350,12 @@ export function useItemCraft() {
     if (spareBlock(side) !== null) return;
     setSpare(withSpare(spare, side, 1));
     setAddingTo(null);
-    setPlan(null);
   };
   const addTarget = (mod: EngineMod) => {
     if (blockFor(mod) !== null) return;
     const slot = addingTo;
     setTarget((t) => [...t, slot === null ? { modId: mod.id, tierDisplay: 1 } : { modId: mod.id, tierDisplay: 1, slot }]);
     setAddingTo(null);
-    setPlan(null);
   };
   /** Stamp a slot id on a lone target so a second candidate has something to join. */
   const startAlternative = (index: number) => {
@@ -378,7 +374,6 @@ export function useItemCraft() {
       return next.map((x) => (x.slot !== undefined && alone.get(x.slot) === 1
         ? { modId: x.modId, tierDisplay: x.tierDisplay } : x));
     });
-    setPlan(null);
   };
   /**
    * "Copy my current mods" — the target becomes what the item already is.
@@ -391,7 +386,6 @@ export function useItemCraft() {
    */
   const copyItemToTarget = () => {
     setTarget([...prefixes, ...suffixes].map((m) => ({ modId: m.modId, tierDisplay: m.tierDisplay })));
-    setPlan(null);
   };
   /**
    * Which of three things a target is, relative to the item you hold.
@@ -410,12 +404,14 @@ export function useItemCraft() {
   const patchTarget = (modId: string, tierDisplay: number) =>
     setTarget((t) => t.map((x) => (x.modId === modId ? { ...x, tierDisplay } : x)));
   // A change to the target's free slots outdates the answer on screen, like every other target edit.
-  const clearPlan = () => setPlan(null);
+  const clearPlan = () => setPlanErr(null);
 
   // Runs in a Web Worker: this is the multi-second solve (a 3-target craft takes ~3.9s), and running it
   // here would lock the page for its whole duration. The old `setTimeout(…, 0)` tried to let a spinner
   // paint first, but that is a race against the frame deadline and lost about half the time.
+  const signature = engine && subMode === 'plan' && target.length ? JSON.stringify([item,target,spare,excludedKeys]) : '';
   const run = (job: ItemRun, playOut = false) => {
+    start(signature);
     setPlanErr(null); setStale(false); setTookMs(null);
     runner.run(
       playOut ? { ...job.req, playOut: true } : job.req,
@@ -452,6 +448,8 @@ export function useItemCraft() {
     });
   };
 
+  const start = useAutoSolve(signature, compute, runner);
+
   /** "Play it out": the craft on screen solved again and played out on real items — see `useLabCraft`. */
   const playOut = () => { if (solved) run(solved, true); };
 
@@ -463,7 +461,7 @@ export function useItemCraft() {
     target, spare, setSpare, freeSlots, modById, targetable, perfect, desecratedTargets, onItem,
     addingTo, setAddingTo, blockFor, spareBlock, addSpare, addTarget, startAlternative, removeTargetMod,
     copyItemToTarget, targetState, patchTarget, clearPlan, targetSlots, excludedKeys, blockedBy,
-    plan, markov, markovSpare, solvedFor, alongSig, planErr, stale, trueCostAnswered, showRoutes, setShowRoutes,
+    plan: target.length ? plan : null, markov: target.length ? markov : null, markovSpare, solvedFor, alongSig, planErr, stale, trueCostAnswered, showRoutes, setShowRoutes,
     tookMs, computing: runner.computing, progress: runner.progress, cancel: runner.cancel, compute, playOut,
   };
 }

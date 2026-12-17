@@ -1,8 +1,11 @@
+import { TierTable, type PoolData } from './TierTable';
 import React from 'react';
 import { modFamilies, type EngineMod } from '../../lib/engine';
 import { FOCUS_RING } from './ui';
 
 interface BuilderColumnProps {
+  readonly data: PoolData;
+  readonly patch: (id: string, tier: number) => void;
   readonly title: string;
   readonly list: readonly EngineMod[];
   readonly count: number;
@@ -13,13 +16,14 @@ interface BuilderColumnProps {
 
 // Module-level, not defined inside a component: a component created in render gets a new identity each
 // render and would remount this subtree every keystroke (dropping the search box's focus).
-const BuilderColumn: React.FC<BuilderColumnProps> = ({ title, list, count, cap, occupiedFamilies, onAdd }) => (
-  <div className="flex-1 min-w-0">
-    <div className="flex items-center justify-between mb-1">
+const BuilderColumn: React.FC<BuilderColumnProps> = ({ data, patch, title, list, count, cap, occupiedFamilies, onAdd }) => {
+
+  return <details open className="forge-group flex-1 min-w-0">
+    <summary>
       <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</h4>
       <span className="text-xs text-muted-foreground">{count}/{cap}</span>
-    </div>
-    <div className="max-h-56 overflow-y-auto rounded-md border border-border divide-y divide-border/50">
+    </summary>
+    <div>
       {list.length === 0 && <p className="px-2 py-3 text-xs text-muted-foreground">No matches</p>}
       {list.map((m) => {
         const famTaken = modFamilies(m).some((f) => occupiedFamilies.has(f));
@@ -29,8 +33,9 @@ const BuilderColumn: React.FC<BuilderColumnProps> = ({ title, list, count, cap, 
         // was already shown visually for one case; this makes the rest reachable the same way.
         const reasonId = disabled ? `item-why-${m.id}` : undefined;
         return (
-          <button
-            key={m.id}
+          <div className="forge-row" key={m.id} data-grade={m.source}>
+          <TierTable mod={m} data={data} disabled={disabled} onAdd={value => { onAdd(m); patch(m.id, value); }} />
+          <button data-add=""
             onClick={() => onAdd(m)}
             disabled={disabled}
             className={`flex w-full items-center gap-2 text-left px-2 py-1.5 text-sm hover:bg-accent ${FOCUS_RING} disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed`}
@@ -42,11 +47,12 @@ const BuilderColumn: React.FC<BuilderColumnProps> = ({ title, list, count, cap, 
             {m.source === 'desecrated' && <span className="shrink-0 rounded bg-rose-500/15 px-1 text-[10px] text-rose-600 dark:text-rose-300">desecrated</span>}
             {famTaken && <span className="shrink-0 text-[10px] text-muted-foreground">family in use</span>}
             {reasonId && <span id={reasonId} className="sr-only">{reason}</span>}
-          </button>
+          <span aria-hidden="true">＋</span></button>
+          </div>
         );
       })}
     </div>
-  </div>
-);
+  </details>;
+};
 
 export default BuilderColumn;

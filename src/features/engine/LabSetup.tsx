@@ -1,10 +1,10 @@
+import { poolKeys } from './TierTable';
 import React from 'react';
 import { Card } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
 import { SearchEffort } from './SearchEffort';
 import { InfoTip } from '../../components/ui/info-tip';
 import RunePicker from './RunePicker';
-import SolveProgress from './SolveProgress';
 import CurrencyExclusions from './CurrencyExclusions';
 import BaseSelect, { BaseOddsHint } from './BaseSelect';
 import ModColumn from './ModColumn';
@@ -15,9 +15,7 @@ import type { LabCraft } from './useLabCraft';
 const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
   const {
     bases, baseId, changeBase, level, setLevel, budget, setBudget, fractured, baseCost, setBaseCost,
-    category, runes, setRunes, share, targets, reset, result, compute, canCompute, computing, progress,
-    cancel, runErr, outcome, search, setSearch, filtered, counts, spare, limits, offerSpare, spareBlock,
-    addSpare, blockFor, pickTier, onPickTier, addTarget, craftFound,
+    category, runes, setRunes, share, targets, reset, result, compute, canCompute, computing, runErr, outcome, craftFound,
   } = lab;
   return (
     <Card className="p-4 space-y-4">
@@ -44,7 +42,7 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
               </InfoTip>
             </span>
             <input
-              id="lab-budget" type="number" min={0} step="any" value={budget} placeholder="ex"
+              id="lab-budget" type="number" min={0} step="any" value={budget} placeholder="50 ex"
               onChange={(e) => setBudget(e.target.value)}
               className={`${selectCls} w-28`}
             />
@@ -87,7 +85,7 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
 
       <CurrencyExclusions />
 
-      {computing && <SolveProgress progress={progress} onCancel={cancel} />}
+
 
       {/* The one place a finished solve is announced. `polite` so it waits for a pause rather than
           interrupting, and it lives outside the conditional above so the region exists before the
@@ -96,8 +94,23 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
         {computing ? '' : runErr ? `Could not compute: ${runErr}` : outcome}
       </p>
 
-      {/* Mod picker */}
-      <div>
+    </Card>
+  );
+};
+
+export function LabPool({ lab }: { lab: LabCraft }) {
+  const { search, setSearch, filtered, counts, spare, limits, offerSpare, spareBlock, addSpare,
+    blockFor, pickTier, onPickTier, addTarget, togglePinned, data } = lab;
+  const [source, setSource] = React.useState('');
+  const pool = { data, source, togglePinned };
+  return (
+      <div className="forge-pool" onKeyDown={poolKeys}>
+        <div className="forge-filter">
+        <select aria-label="Filter by source" className={selectCls} value={source} onChange={e => setSource(e.target.value)}>
+          <option value="">All sources</option>
+          {[...new Set([...lab.modById.values()].map(m => m.source))].map(s =>
+            <option key={s} value={s}>{s}</option>)}
+        </select>
         <label htmlFor="lab-mod-search" className="sr-only">Search modifiers to add as targets</label>
         <input
           id="lab-mod-search"
@@ -106,25 +119,25 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
           placeholder="Search modifiers to add as targets…"
           className={`${selectCls} w-full mb-2`}
         />
+        </div>
         {/* Stacks on a phone. A bare `flex` kept both columns side by side at every width, so
             on a narrow screen each got half of it and the mod text was crushed to nothing. */}
         <div className="flex flex-col sm:flex-row gap-4">
-          <ModColumn
+          <ModColumn {...pool}
             title="Prefixes" side="prefix" list={filtered.prefixes}
             count={counts.prefix + spare.prefixes} cap={limits.prefixes}
-            {...(offerSpare ? { spare: { block: spareBlock('prefix'), onAdd: () => addSpare('prefix') } } : {})}
+            {...(offerSpare && !source ? { spare: { block: spareBlock('prefix'), onAdd: () => addSpare('prefix') } } : {})}
             blockFor={blockFor} pickTier={pickTier} onPickTier={onPickTier} onAdd={addTarget}
           />
-          <ModColumn
+          <ModColumn {...pool}
             title="Suffixes" side="suffix" list={filtered.suffixes}
             count={counts.suffix + spare.suffixes} cap={limits.suffixes}
-            {...(offerSpare ? { spare: { block: spareBlock('suffix'), onAdd: () => addSpare('suffix') } } : {})}
+            {...(offerSpare && !source ? { spare: { block: spareBlock('suffix'), onAdd: () => addSpare('suffix') } } : {})}
             blockFor={blockFor} pickTier={pickTier} onPickTier={onPickTier} onAdd={addTarget}
           />
         </div>
       </div>
-    </Card>
   );
-};
+}
 
 export default LabSetup;

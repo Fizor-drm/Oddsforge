@@ -2,7 +2,9 @@ import React from 'react';
 import { Card } from '../../components/ui/card';
 import { Spinner } from '../../components/ui/spinner';
 import QuickCurrencyCheck from './QuickCurrencyCheck';
-import YourItemCard from './YourItemCard';
+import Workbench from './Workbench';
+import SolveProgress from './SolveProgress';
+import YourItemCard, { ItemPool } from './YourItemCard';
 import ItemFullPlan from './ItemFullPlan';
 import ItemResults from './ItemResults';
 import { FOCUS_RING } from './ui';
@@ -36,7 +38,9 @@ const ItemActions: React.FC = () => {
     `px-3 py-1.5 rounded ${active ? 'bg-background shadow-sm font-medium' : 'text-muted-foreground hover:text-foreground'}`;
 
   return (
-    <div className="space-y-4">
+    <Workbench engine={engine} pool={<ItemPool it={it} />}
+      progress={it.computing && <SolveProgress progress={it.progress} onCancel={it.cancel} />}
+      item={<>
       <YourItemCard it={it} />
 
       {/* Sub-mode toggle */}
@@ -57,15 +61,12 @@ const ItemActions: React.FC = () => {
         </button>
       </div>
 
-      {subMode === 'check' ? (
-        <QuickCurrencyCheck engine={engine} item={item} addable={checkAddable} itemMods={itemMods} rates={rates} />
-      ) : (
-        <>
-          <ItemFullPlan it={it} />
-          <ItemResults it={it} />
-        </>
-      )}
-    </div>
+      {subMode === 'plan' && <ItemFullPlan it={it} />}
+      </>}
+      results={subMode === 'check'
+        ? <QuickCurrencyCheck engine={engine} item={item} addable={checkAddable} rates={rates} itemMods={itemMods} />
+        : <ItemResults it={it} />}
+    />
   );
 };
 

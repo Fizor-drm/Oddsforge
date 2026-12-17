@@ -7,7 +7,6 @@ import { modSourceLabel, modTextAtTier } from '../../lib/engineMap';
 import { MIXED_TIER_NOTE, mixedTierAlternatives } from '../../lib/targetSlots';
 import { slotsOfTargets } from '../../lib/gearTrade';
 import { SearchEffort } from './SearchEffort';
-import SolveProgress from './SolveProgress';
 import CurrencyExclusions from './CurrencyExclusions';
 import { FreeSlotNote, FreeSlotRows, withSpare } from './FreeSlots';
 import { GearTradeLink } from './GearTradeLink';
@@ -32,7 +31,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
     engine, rates, baseId, itemMods, copyItemToTarget, freeSlots, addSpare, modById, addTarget, addingTo,
     setAddingTo, spareBlock, targetable, perfect, desecratedTargets, blockFor, onItem, targetSlots, target,
     targetState, heldTier, patchTarget, removeTargetMod, startAlternative, spare, setSpare, computing,
-    progress, cancel, compute, blockedBy, tookMs, clearPlan,
+    compute, blockedBy, tookMs, clearPlan,
   } = it;
   return (
     <Card className="p-4 space-y-3">
@@ -288,9 +287,7 @@ const ItemFullPlan: React.FC<{ it: ItemCraft }> = ({ it }) => {
 
       <CurrencyExclusions />
 
-      {computing ? (
-        <SolveProgress progress={progress} onCancel={cancel} />
-      ) : (
+      {!computing && (
         <>
           {/* This tab always OBEYED the effort setting (`limitsFor(effort)` below) but never
               rendered the control, so a from-item craft ran under whatever was last picked on

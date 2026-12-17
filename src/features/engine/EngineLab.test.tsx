@@ -921,15 +921,13 @@ describe('EngineLab — crafts to try on an empty Plan tab', () => {
     expect(screen.queryByText('New here? Start with a ready craft')).toBeNull();
   });
 
-  // A first visit meets the ready crafts before the base picker and the wall of modifiers (2026-11-15).
-  it('sits above the base picker and the modifiers, on a first visit', async () => {
+  it('keeps ready crafts, setup and search in separate panes on first visit', async () => {
     await loaded();
-    const card = screen.getByRole('heading', { name: 'New here? Start with a ready craft' });
-    const search = screen.getByPlaceholderText(/Search modifiers to add as targets/i);
-    const base = screen.getByText(/^Base$/i);
-    for (const below of [search, base]) {
-      expect(card.compareDocumentPosition(below) & Node.DOCUMENT_POSITION_FOLLOWING, below.textContent ?? 'search').toBeTruthy();
-    }
+    expect(within(screen.getByRole('region', { name: 'Results' }))
+      .getByRole('heading', { name: 'New here? Start with a ready craft' })).toBeVisible();
+    expect(within(screen.getByRole('region', { name: 'Item & targets' })).getByText(/^Base$/i)).toBeVisible();
+    expect(within(screen.getByRole('region', { name: 'Mod pool' }))
+      .getByPlaceholderText(/Search modifiers to add as targets/i)).toBeVisible();
   });
 
   // A player who knows the planner puts it away once: folded to one line, kept folded on the next visit.

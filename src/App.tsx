@@ -38,29 +38,50 @@ export default function App() {
   const [nextOpen, setNextOpen] = useState(false);
   const showGuide = useIsGuide();
   return (
-    <div className="min-h-screen text-foreground bg-background">
-      <header className="border-b border-border bg-gradient-to-r from-[oklch(0.20_0_0)] to-[oklch(0.24_0_0)]">
-        <div className="container flex items-center justify-between gap-2 sm:gap-4 py-3 px-3 sm:px-4">
-          <div className="flex items-center gap-2 sm:gap-4">
-            <div>
-              <h1 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight">
-                Oddsforge
-              </h1>
-              <p className="text-[10px] sm:text-xs text-muted-foreground hidden sm:block">Path of Exile 2 How to Craft</p>
-            </div>
+    <div className="forge-app text-foreground bg-background">
+      <header className="forge-header">
+        <h1>
+          <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" fill="currentColor">
+            <path d="M20 1 39 20 20 39 1 20Z" fill="none" stroke="currentColor"/>
+            <path d="M7 15h24l-1 5h-5l-3 4 5 4H13l5-4-2-4q-6 0-9-5M20 6l3 5-3 2-3-2z"/>
+          </svg>Oddsforge
+        </h1>
+        <div id="forge-meta" />
+        {local && <button className="forge-ai" aria-expanded={chat} onClick={() => setChat(!chat)}>AI chat</button>}
+      </header>
+      {local && <Suspense fallback={null}><Chat open={chat} /></Suspense>}
+
+      <main className="container py-3 sm:py-4 px-3 sm:px-4 space-y-3">
+        {/* Above the guide and the lab alike, so it shows on every tab and on the guide page. Turned on
+            and off in data/notice.json (LeagueNotice). */}
+        <LeagueNotice />
+        <LeagueNotice notice={notices.update} />
+        {showGuide && (
+          <Suspense fallback={<p className="text-xs text-muted-foreground">Loading the guide…</p>}>
+            <GuidePage />
+          </Suspense>
+        )}
+        {/* HIDDEN, never unmounted. A computed plan and an in-flight Web Worker solve live in
+            EngineLab's state, so unmounting it to show the guide would throw away a solve that may
+            have been running for minutes — for the sake of reading a paragraph.
+
+            Attribute AND class, saying the same thing twice on purpose: the attribute is what the
+            browser's UA stylesheet and jsdom both honour (so `toBeVisible()` means something in the
+            tests), and Tailwind's utility is the guard in case a stylesheet ever overrides
+            `[hidden]`. Nothing else on this element sets `display`, so they cannot disagree. */}
+        <div hidden={showGuide} className={showGuide ? 'hidden' : undefined}>
+          <div className="forge-lab">
+            <RateApp version={version} open={rateOpen} onClose={() => setRateOpen(false)} />
+            <WhatNext version={version} open={nextOpen} onClose={() => setNextOpen(false)} />
+            <ReportProblem version={version} open={reporting} onClose={() => setReporting(false)} />
+            <EngineLab />
           </div>
+        </div>
+      </main>
 
-          {/* WRAPS, never disappears. This block used to be `hidden md:flex`, so on a phone there
-              was no Discord link and no way to report a bug — the exact loop the app depends on
-              while it is gathering feedback. The chips stay at every width; their words come back at
-              `sm`/`lg`.
-
-              Every control carries an explicit aria-label because of that: these buttons took their
-              accessible name from text like "💬 Join Discord", and hiding the words would collapse
-              the name to "💬". The emoji is aria-hidden and the name is stated. */}
+      <footer className="forge-footer">
+        <span>POE2_HTC by Dboire · AGPL-3.0 · Not affiliated with Grinding Gear Games</span>
           <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 text-xs text-muted-foreground">
-            {local && <button className={CHIP + ' border-border hover:text-foreground'} aria-expanded={chat}
-              onClick={() => setChat(!chat)}>AI chat</button>}
             <button
               onClick={() => openExternalLink('https://github.com/Dboire9')}
               className="hidden sm:flex items-center gap-2 hover:text-primary transition-colors cursor-pointer bg-transparent border-none"
@@ -129,38 +150,7 @@ export default function App() {
               <span className="hidden lg:inline">⭐ Star &amp; Contribute</span>
             </button>
           </div>
-        </div>
-      </header>
-      {local && <Suspense fallback={null}><Chat open={chat} /></Suspense>}
-
-      <main className="container py-3 sm:py-4 px-3 sm:px-4 space-y-3">
-        {/* Above the guide and the lab alike, so it shows on every tab and on the guide page. Turned on
-            and off in data/notice.json (LeagueNotice). */}
-        <LeagueNotice />
-        <LeagueNotice notice={notices.update} />
-        {showGuide && (
-          <Suspense fallback={<p className="text-xs text-muted-foreground">Loading the guide…</p>}>
-            <GuidePage />
-          </Suspense>
-        )}
-        {/* HIDDEN, never unmounted. A computed plan and an in-flight Web Worker solve live in
-            EngineLab's state, so unmounting it to show the guide would throw away a solve that may
-            have been running for minutes — for the sake of reading a paragraph.
-
-            Attribute AND class, saying the same thing twice on purpose: the attribute is what the
-            browser's UA stylesheet and jsdom both honour (so `toBeVisible()` means something in the
-            tests), and Tailwind's utility is the guard in case a stylesheet ever overrides
-            `[hidden]`. Nothing else on this element sets `display`, so they cannot disagree. */}
-        <div hidden={showGuide} className={showGuide ? 'hidden' : undefined}>
-          <div className="space-y-3">
-            <RateApp version={version} open={rateOpen} onClose={() => setRateOpen(false)} />
-            <WhatNext version={version} open={nextOpen} onClose={() => setNextOpen(false)} />
-            <ReportProblem version={version} open={reporting} onClose={() => setReporting(false)} />
-            <EngineLab />
-          </div>
-        </div>
-      </main>
-
+      </footer>
       <Toaster />
     </div>
   );

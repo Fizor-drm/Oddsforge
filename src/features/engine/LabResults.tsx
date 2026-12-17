@@ -84,6 +84,14 @@ const LabResults: React.FC<{ lab: LabCraft }> = ({ lab }) => {
   const budgetEx = budget.trim() !== '' && Number(budget) > 0 ? Number(budget) : undefined;
   return (
     <>
+      {market && !runErr && (alts || markov || result) && <nav className="forge-links">
+        {markov && <button onClick={() => document.getElementById('purchase-view')?.scrollIntoView()}>Purchase comparison</button>}
+        {alts && <button onClick={() => document.getElementById('budget-view')?.scrollIntoView()}>Budget alternatives</button>}
+        {result && foldRoutes && <button onClick={() => {
+          setShowRoutes(true);
+          requestAnimationFrame(() => document.getElementById('fixed-view')?.scrollIntoView());
+        }}>Fixed plans</button>}
+      </nav>}
       {/* "Cannot craft this target" asserted about the GAME over a message that may only describe a
           restriction of this planner (some throws are real rules like ">3 prefixes"; others are not).
           Naming the planner is accurate either way, and the message underneath carries the specifics. */}
@@ -186,18 +194,18 @@ const LabResults: React.FC<{ lab: LabCraft }> = ({ lab }) => {
           2026-09-11). It reads the solve above, which may bin a bought item and start over; the Item
           tab's `WhatToBuy` asks the keep-the-item question from its own solve. See StartFromItem. */}
       {markov && !runErr && engine && market && (
-        <StartFromItem
+        <div id="purchase-view"><StartFromItem
           key={markovRun} markov={markov} engine={engine} rates={priceBasis(engine).rates}
           {...(solvedFor ? { solvedFor } : {})}
           carved={fractured.size > 0} ranAt={markovEffort} computing={computing} recompute={compute}
-        />
+        /></div>
       )}
 
       {result && !runErr && market && foldRoutes && (
         <RoutesToggle open={showRoutes} count={result.frontier.length} onToggle={setShowRoutes} />
       )}
       {result && !runErr && market && (!foldRoutes || showRoutes) && (
-        <FrontierView
+        <div id="fixed-view"><FrontierView
           result={result} odds={odds}
           // The true-cost card above carries the same note; once is enough.
           oddsNoteAbove={Boolean(markov && !runErr && markov.applicable && markov.feasible)}
@@ -247,9 +255,9 @@ const LabResults: React.FC<{ lab: LabCraft }> = ({ lab }) => {
                   </InfoTip>
                 </p>
               ) : undefined}
-        />
+        /></div>
       )}
-      {alts && !runErr && market && <AlternativesView alts={alts} budget={altBudget} rates={rates} />}
+      {alts && !runErr && market && <div id="budget-view"><AlternativesView alts={alts} budget={altBudget} rates={rates} /></div>}
     </>
   );
 };

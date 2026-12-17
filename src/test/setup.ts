@@ -15,6 +15,7 @@ afterEach(async () => {
   setWorkspace(defaultWorkspace());
   setExclusions({});
   localStorage.clear();
+  window.history.replaceState(null, '', window.location.pathname);
 });
 
 /**

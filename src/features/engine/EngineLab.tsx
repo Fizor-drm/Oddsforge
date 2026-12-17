@@ -1,7 +1,7 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { Card } from '../../components/ui/card';
 import { Spinner } from '../../components/ui/spinner';
-import { decodeWorkspace, getWorkspace, renamedNote, setWorkspace, useMode } from '../../lib/workspace';
+import { decodeWorkspace, getWorkspace, renamedNote, setWorkspace, useMode, useWorkspace, shareUrl } from '../../lib/workspace';
 import { toast } from 'sonner';
 import StreamerGear, { DEFAULT_ROUTES, type GearRoutes } from './StreamerGear';
 import ItemActions from './ItemActions';
@@ -10,7 +10,10 @@ import WorkerBlockedNotice from './WorkerBlockedNotice';
 // a player who never opens it should not download them.
 const TabletsTab = lazy(() => import('../tablets/TabletsTab'));
 import UserGuide from './UserGuide';
-import LabSetup from './LabSetup';
+import { createPortal } from 'react-dom';
+import Workbench, { Source } from './Workbench';
+import SolveProgress from './SolveProgress';
+import LabSetup, { LabPool } from './LabSetup';
 import LabTargets from './LabTargets';
 import ExampleCrafts from './ExampleCrafts';
 import LabResults from './LabResults';
@@ -33,14 +36,18 @@ const EngineLab: React.FC = () => {
   // A craft sent here from Streamer gear is priced on the trade market, whatever the Lab held before.
   const gearRoutes: GearRoutes = { ...DEFAULT_ROUTES, scratch: (goal) => { forgetStarter(); DEFAULT_ROUTES.scratch(goal); } };
 
+  const incoming = React.useRef(new URLSearchParams(window.location.search).get('s'));
   // A shared link wins over whatever was saved locally — you clicked it expecting to see that item —
   // but never silently: the previous workspace is snapshotted so the toast can put it back.
   useEffect(() => {
     if (!data) return; // ids can only be validated once the patch data is loaded
-    const payload = new URLSearchParams(window.location.search).get('s');
+    const payload = incoming.current;
+    incoming.current = null;
     if (!payload) return;
-    // Drop `?s=` immediately, so a later reload doesn't re-apply a stale link over newer work.
-    window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+    // Consume the incoming payload once. Subsequent edits replace it with the live workspace.
+    const url = new URL(window.location.href);
+    url.searchParams.delete('s');
+    window.history.replaceState(null, '', url);
     const decoded = decodeWorkspace(payload, data);
     if (!decoded) {
       toast.error('That link could not be read', { description: 'It looks truncated or is from a newer version.' });
@@ -62,6 +69,13 @@ const EngineLab: React.FC = () => {
       action: { label: 'Undo', onClick: () => setWorkspace(previous) },
     });
   }, [data, forgetStarter]);
+
+  const ws = useWorkspace();
+  useEffect(() => {
+    if (!data || getWorkspace() !== ws) return;
+    const url = shareUrl(ws) + window.location.hash;
+    if (window.location.href !== url) window.history.replaceState(null, '', url);
+  }, [ws, data]);
 
   if (loadErr) {
     return (
@@ -96,9 +110,12 @@ const EngineLab: React.FC = () => {
   const tabCls = (active: boolean) =>
     `px-3 py-1.5 rounded ${active ? 'bg-background shadow-sm font-medium' : 'text-muted-foreground hover:text-foreground'}`;
 
+  const meta = document.getElementById('forge-meta');
   return (
-    <div className="space-y-4">
+    <div className="forge-lab">
+      {meta && engine && createPortal(<Source engine={engine} />, meta)}
       {blockedNotice}
+      <div className="forge-nav">
       <UserGuide />
 
       <div className="inline-flex rounded-md border border-border bg-muted/40 p-0.5 text-sm">
@@ -148,17 +165,20 @@ const EngineLab: React.FC = () => {
         </button>
       </div>
 
+      </div>
       {mode === 'item' ? <ItemActions />
         : mode === 'tablets' ? <Suspense fallback={<Spinner />}><TabletsTab /></Suspense>
         : mode === 'gear' ? <StreamerGear data={data} routes={gearRoutes} />
-        : (<>
-          {/* The ready crafts first: a first visit should get an answer in one click before it meets the
-              base picker and the modifiers (ExampleCrafts.tsx). Gone once the craft has a target. */}
-          <ExampleCrafts lab={lab} />
-          <LabSetup lab={lab} />
-          <LabTargets lab={lab} />
-          <LabResults lab={lab} />
-        </>)}
+        : engine && <Workbench engine={engine} found={lab.foundResult}
+          progress={lab.computing && <SolveProgress progress={lab.progress} onCancel={lab.cancel} />}
+          item={<><LabSetup lab={lab} /><LabTargets lab={lab} /></>}
+          pool={<LabPool lab={lab} />}
+          results={<>
+            <ExampleCrafts lab={lab} />
+            {lab.targets.length > 0 && !lab.result && !lab.markov && !lab.computing && !lab.runErr &&
+              <p className="forge-empty">Select Find plans to compare costs and chances for your targets.</p>}
+            <LabResults lab={lab} />
+          </>} />}
     </div>
   );
 };

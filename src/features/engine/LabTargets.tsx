@@ -76,7 +76,7 @@ const LabTargets: React.FC<{ lab: LabCraft }> = ({ lab }) => {
           const canFracture = mod.source === 'normal'; // only a rollable mod can be pre-carved on the base
           const isPinned = pinned.has(t.modId) || isFractured; // a carved mod is pinned by definition
           return (
-            <div key={t.modId} className={`flex flex-wrap items-center gap-2 rounded-md border px-2 py-1.5 ${isFractured ? 'border-amber-500/60 bg-amber-500/10' : 'border-border/60'}`}>
+            <div data-grade={isFractured ? 'fractured' : mod.source} key={t.modId} className={`flex flex-wrap items-center gap-2 rounded-md border px-2 py-1.5 ${isFractured ? 'border-amber-500/60 bg-amber-500/10' : 'border-border/60'}`}>
               <Badge variant={mod.type === 'prefix' ? 'default' : 'secondary'} className="text-[10px]">
                 {mod.type === 'prefix' ? 'P' : 'S'}
               </Badge>

@@ -78,6 +78,11 @@ export default function Chat({ open }: { open: boolean }) {
       <span>Sent to your provider with up to six previous exchanges.</span>
       <button disabled={!!status} onClick={() => setHistory([])}>Clear chat</button>
     </div>
+    {share && current && <div className="forge-context">
+      <span>{'item' in current ? current.item.base : current.base} · ilvl {'item' in current ? current.item.ilvl : current.ilvl}</span>
+      {'budget_ex' in current && current.budget_ex !== undefined && <span>{current.budget_ex} ex</span>}
+      {current.targets.map(t => <span key={t.mod_id}>{t.mod_id.split('/').pop()} T{t.tier_display}</span>)}
+    </div>}
     {share && current && <details><summary>Preview shared setup</summary><pre>{JSON.stringify(current,null,2)}</pre></details>}
     <div role="status">{status}</div>
     {history.length > 0 && <div className="of-columns" key={history.length}>

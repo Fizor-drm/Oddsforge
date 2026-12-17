@@ -1,3 +1,4 @@
+import { TierTable, type PoolData } from './TierTable';
 import React from 'react';
 import type { EngineMod } from '../../lib/engine';
 import { AnyModRow } from './FreeSlots';
@@ -20,6 +21,9 @@ function tierOption(mod: EngineMod, ti: EngineMod['tiers'][number]): string {
 }
 
 interface ModColumnProps {
+  readonly data: PoolData;
+  readonly source: string;
+  readonly togglePinned: (id: string) => void;
   readonly title: string;
   readonly side: 'prefix' | 'suffix';
   readonly list: readonly EngineMod[];
@@ -48,14 +52,15 @@ interface ModColumnProps {
 // each render, so React would remount this whole subtree on every keystroke — dropping the search box's
 // focus and detaching the "+" buttons mid-interaction. Hoisting it fixes both.
 const ModColumn: React.FC<ModColumnProps> = ({
-  title, side, list, count, cap, spare, blockFor, pickTier, onPickTier, onAdd,
-}) => (
-  <div className="flex-1 min-w-0">
-    <div className="flex items-center justify-between mb-1">
+  data, source, togglePinned, title, side, list: all, count, cap, spare, blockFor, pickTier, onPickTier, onAdd,
+}) => {
+  const list = source ? all.filter(m => m.source === source) : all;
+  return <details open className="forge-group flex-1 min-w-0">
+    <summary>
       <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{title}</h4>
       <span className="text-xs text-muted-foreground">{count}/{cap}</span>
-    </div>
-    <div className="max-h-64 overflow-y-auto rounded-md border border-border divide-y divide-border/50">
+    </summary>
+    <div>
       {spare && <AnyModRow side={side} block={spare.block} onAdd={spare.onAdd} />}
       {list.length === 0 && <p className="px-2 py-3 text-xs text-muted-foreground">No matches</p>}
       {list.map((m) => {
@@ -69,8 +74,12 @@ const ModColumn: React.FC<ModColumnProps> = ({
         // screen reader and touch alike. Render the reason as real text and point the controls at it.
         const reasonId = disabled ? `why-${m.id}` : undefined;
         return (
+          <div className="forge-row" key={m.id} data-grade={m.source}>
+            <TierTable mod={m} data={data} disabled={disabled} onAdd={value => onAdd(m, value)} />
           <div
-            key={m.id}
+            onClick={e => {
+              if (!disabled && !(e.target as HTMLElement).closest('button,select')) onAdd(m, tier);
+            }}
             className={`flex items-center gap-1.5 px-2 py-1 ${disabled ? 'opacity-40' : ''}`}
             title={disabled ? reason : m.id}
           >
@@ -92,7 +101,7 @@ const ModColumn: React.FC<ModColumnProps> = ({
               {m.tiers.map((ti) => <option key={ti.display} value={ti.display}>{tierOption(m, ti)}</option>)}
             </select>
             <button
-              onClick={() => onAdd(m, tier)}
+              data-add="" onClick={() => onAdd(m, tier)}
               disabled={disabled}
               className="shrink-0 grid h-7 w-7 place-items-center rounded-md border border-border text-lg leading-none hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed"
               aria-label={`Add ${m.text} at ${tierOption(m, m.tiers.find((x) => x.display === tier) ?? m.tiers[0]!)}`}
@@ -101,10 +110,17 @@ const ModColumn: React.FC<ModColumnProps> = ({
               <span aria-hidden="true">+</span>
             </button>
           </div>
+          <button className="pool-pin" disabled={disabled} aria-label={'Pin and add ' + m.text}
+            title="Add and pin this target" onClick={() => { onAdd(m, tier); togglePinned(m.id); }}>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="m11 2 7 7-3 1-3 4-1 3-8-8 3-1 4-3zM7 13l-5 5"/>
+            </svg>
+          </button>
+          </div>
         );
       })}
     </div>
-  </div>
-);
+  </details>;
+};
 
 export default ModColumn;

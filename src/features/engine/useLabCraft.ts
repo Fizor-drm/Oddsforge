@@ -1,3 +1,5 @@
+import { useAutoSolve } from './useAutoSolve';
+import { useMode } from '../../lib/workspace';
 import React, { useMemo, useState } from 'react';
 import {
   listBases, listMods, listDesecrated, listPerfectEssences, bossOmenAllowed, isRollable,
@@ -392,7 +394,13 @@ export function useLabCraft(engine: Engine | null) {
   // Runs in the same Web Worker as the from-item planner. These calls are fast (a few ms), so this is
   // about having ONE compute path rather than a fast one here and a slow one there — and about the main
   // thread never running the optimizer at all.
+  const [activeMode] = useMode();
+  const keyFor = (c: CraftFields) => JSON.stringify([c.baseId,c.level,c.targets,[...c.fractured],[...c.pinned],
+    c.runes,c.spare,budget,baseCost,excludedKeys]);
+  const signature = engine && activeMode === 'plan' && targets.length && !essenceFractureConflict
+    ? keyFor({ baseId, level, targets, fractured, pinned, runes, spare }) : '';
   const run = (job: LabRun, playOut = false) => {
+    start(keyFor(job.craft));
     setRunErr(null);
     setStale(false);
     runner.run(playOut ? { ...job.req, playOut: true } : job.req, {
@@ -501,6 +509,7 @@ export function useLabCraft(engine: Engine | null) {
     run(jobFor(solved.craft, solved.effortId, on));
   };
 
+  const start = useAutoSolve(signature, compute, runner);
   const canCompute = targets.length > 0 && !runner.computing && !essenceFractureConflict;
   // The same test as the Item tab's: a true cost on screen to read instead of the routes.
   const trueCostAnswered = markov !== null && markov.applicable && markov.feasible;

@@ -1,3 +1,4 @@
+import { poolKeys } from './TierTable';
 import React from 'react';
 import { Card } from '../../components/ui/card';
 import { Badge } from '../../components/ui/badge';
@@ -16,8 +17,7 @@ import type { ItemCraft } from './useItemCraft';
 const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
   const {
     engine, bases, baseId, changeBase, level, setLevel, rarity, setRarity, category, runes, setRunes,
-    clearItem, itemMods, target, plan, search, setSearch, filtered, prefixes, suffixes, capOf,
-    occupiedFamilies, addItemMod, fracturedIds, desecratedIds, heldTier, patchItemMod, toggleFractured,
+    clearItem, itemMods, target, plan, fracturedIds, desecratedIds, heldTier, patchItemMod, toggleFractured,
     toggleDesecrated, dropItemMod,
   } = it;
   return (
@@ -60,24 +60,6 @@ const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
         </Button>
       </div>
 
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Mods already on your item</p>
-        <label htmlFor="item-mod-search" className="sr-only">Search modifiers to add to your item</label>
-        <input
-          id="item-mod-search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search modifiers to add to your item…"
-          className={`${selectCls} w-full mb-2`}
-        />
-        {/* Stacks on a phone. A bare `flex` kept both columns side by side at every width, so
-            on a narrow screen each got half of it and the mod text was crushed to nothing. */}
-        <div className="flex flex-col sm:flex-row gap-4">
-          <BuilderColumn title="Prefixes" list={filtered.prefixes} count={prefixes.length} cap={capOf('prefix')} occupiedFamilies={occupiedFamilies} onAdd={addItemMod} />
-          <BuilderColumn title="Suffixes" list={filtered.suffixes} count={suffixes.length} cap={capOf('suffix')} occupiedFamilies={occupiedFamilies} onAdd={addItemMod} />
-        </div>
-      </div>
-
       {itemMods.length > 0 && (
         <>
           <div className="flex flex-wrap gap-2">
@@ -89,7 +71,7 @@ const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
               const isDesecrated = alwaysDesecrated || desecratedIds.has(m.id);
               return (
                 <span
-                  key={m.id}
+                  key={m.id} data-grade={isFractured ? 'fractured' : isDesecrated ? 'desecrated' : m.source}
                   className={`inline-flex max-w-full flex-wrap items-center gap-1.5 rounded-md border px-2 py-1 text-sm ${isFractured ? 'border-amber-500/60 bg-amber-500/10' : 'border-border/60'}`}
                 >
                   <Badge variant={m.type === 'prefix' ? 'default' : 'secondary'} className="text-[10px]">{m.type === 'prefix' ? 'P' : 'S'}</Badge>
@@ -190,3 +172,27 @@ const YourItemCard: React.FC<{ it: ItemCraft }> = ({ it }) => {
 };
 
 export default YourItemCard;
+
+export function ItemPool({ it }: { it: ItemCraft }) {
+  const { engine, patchItemMod, search, setSearch, filtered, prefixes, suffixes, capOf, occupiedFamilies, addItemMod } = it;
+  return (
+      <div className="forge-pool" onKeyDown={poolKeys}>
+        <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1">Mods already on your item</p>
+        <label htmlFor="item-mod-search" className="sr-only">Search modifiers to add to your item</label>
+        <input
+          id="item-mod-search"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search modifiers to add to your item…"
+          className={`${selectCls} w-full mb-2`}
+        />
+        {/* Stacks on a phone. A bare `flex` kept both columns side by side at every width, so
+            on a narrow screen each got half of it and the mod text was crushed to nothing. */}
+        <div className="flex flex-col sm:flex-row gap-4">
+          <BuilderColumn data={engine?.data} patch={patchItemMod} title="Prefixes" list={filtered.prefixes} count={prefixes.length} cap={capOf('prefix')} occupiedFamilies={occupiedFamilies} onAdd={addItemMod} />
+          <BuilderColumn data={engine?.data} patch={patchItemMod} title="Suffixes" list={filtered.suffixes} count={suffixes.length} cap={capOf('suffix')} occupiedFamilies={occupiedFamilies} onAdd={addItemMod} />
+        </div>
+      </div>
+
+  );
+}

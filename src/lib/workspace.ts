@@ -282,7 +282,8 @@ function fromBase64Url(s: string): string {
  * doesn't nest the old payload inside the new one.
  */
 export function shareUrl(ws: Workspace = getWorkspace()): string {
-  return `${window.location.origin}${window.location.pathname}?s=${encodeWorkspace(ws)}`;
+  const lang = new URLSearchParams(window.location.search).get('lang');
+  return `${window.location.origin}${window.location.pathname}?s=${encodeWorkspace(ws)}${lang === "ja" || lang === "en" ? "&lang=" + lang : ""}`;
 }
 
 /** Encode a workspace into the opaque `?s=` payload. */
