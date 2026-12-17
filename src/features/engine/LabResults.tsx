@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import { EngineMessage } from "./EngineMessage";
 import React from 'react';
 import { Card } from '../../components/ui/card';
 import { priceBasis } from '../../lib/engine';
@@ -100,7 +101,7 @@ const LabResults: React.FC<{ lab: LabCraft }> = ({ lab }) => {
       {runErr && (
         <Card className="p-4">
           <p className="text-destructive font-medium text-sm">The planner can’t build this target</p>
-          <p className="text-sm text-muted-foreground mt-1">{runErr}</p>
+          <div className="text-sm text-muted-foreground mt-1"><EngineMessage message={runErr}/></div>
         </Card>
       )}
 
@@ -114,7 +115,7 @@ const LabResults: React.FC<{ lab: LabCraft }> = ({ lab }) => {
       {markov && !runErr && result && !(markov.applicable && markov.feasible) && markov.reason && (
         <Card className="p-4">
           <p className="text-sm font-medium">{foundResult ? 'No plan from what drops for this craft' : 'No true expected cost for this craft'}</p>
-          <p className="text-sm text-muted-foreground mt-1">{markov.reason}</p>
+          <div className="text-sm text-muted-foreground mt-1"><EngineMessage message={markov.reason}/></div>
         </Card>
       )}
 

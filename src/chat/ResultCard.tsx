@@ -1,5 +1,6 @@
 /** @jsxImportSource @/i18n */
 import { useState } from 'react';
+import { EngineMessage } from '../features/engine/EngineMessage';
 import { Copy } from '../features/engine/Handoff';
 import { applyInput } from './apply';
 import { digest } from '../lib/handoff';
@@ -18,10 +19,10 @@ const labels: Record<string, string> = {
   changes: 'Goal changes', can_finish_exactly: 'Exact finish available',
 };
 function display(v: unknown): string {
-  if (v === null) return 'Unknown';
+  if (v === null) return translate('Unknown');
   if (Array.isArray(v)) return v.map(display).join(' / ') || 'None';
   if (object(v)) return Object.entries(v).map(([k,x]) => translate(k) + ' ' + display(x)).join(' · ');
-  return typeof v === 'string' ? translate(v) : JSON.stringify(v);
+  return typeof v === 'string' || typeof v === 'boolean' ? translate(String(v)) : JSON.stringify(v);
 }
 
 function Metrics({ row, title }: { row: Row; title: string }) {
@@ -30,13 +31,14 @@ function Metrics({ row, title }: { row: Row; title: string }) {
   if (row.search_complete === false) warnings.add('Partial search · optimality unknown');
   if (row.converged === false) warnings.add('Not converged');
   if (row.can_finish_exactly === false) warnings.add('Exact finish unavailable. Do not assume empty slots.');
-  if (row.white_error) warnings.add(display(row.white_error));
-  if (row.error) warnings.add(display(row.error));
+  const errors=[row.white_error,row.error].filter(object);
+  for(const error of [row.white_error,row.error]) if(error && !object(error)) warnings.add(display(error));
   if (row.pending || row.white_pending) warnings.add('Pending');
   if (row.bound === 'upper' || row.bound === 'lower') warnings.add(row.bound + ' bound only');
   if (row.feasible === false) warnings.add('Infeasible');
   const children = ['mdp','white_mdp','finish'].filter(k => object(row[k]));
   return <>
+    {errors.map((error,i)=><div className="of-warning" key={i}><EngineMessage code={typeof error.code==='string'?error.code:undefined} message={typeof error.message==='string'?error.message:JSON.stringify(error)}/></div>)}
     {(fields.length > 0 || warnings.size > 0) && <section>
       <strong>{title}</strong>
       {row.bound === 'exact' && <span> · exact bound</span>}
@@ -58,6 +60,7 @@ export function ResultCard({ name, value: v }: { name: string; value: Response }
   const [applied,setApplied] = useState<string[]|null>(null);
   const [failed,setFailed] = useState(false);
   const input = v.ok && object(v.input) ? v.input:null;
+  const adaptive = v.ok && (v.result.mdp || v.result.white_mdp || v.result.strategy_model==='adaptive_mdp' || v.result.candidates);
   const effort = typeof input?.effort==='string'?input.effort:'—';
   return <article className="of-card" data-testid="chat-result" data-tool={name}
     data-result-id={digest(v)} data-patch={v.patch} data-league={v.league??'unknown'}
@@ -67,8 +70,9 @@ export function ResultCard({ name, value: v }: { name: string; value: Response }
     <strong>{name}</strong> <time dateTime={v.executed_at}>{localTime(v.executed_at)}</time>
     <p>Patch {v.patch} · {v.league ?? 'Unknown league'} · Prices {v.prices_as_of ?? 'unknown'} {v.prices_estimated && '(estimated)'}</p>
     <p>Estimated weights · {v.weights_source}{v.assumed_weights && ' · Assumed weights'}</p>
+    {!!adaptive && <p className="solver-note">Web uses policy iteration and chat uses value iteration. MDP estimates may differ slightly.</p>}
     <details><summary>Calculation details · {effort} · {v.bound??'Unknown'}</summary>
-      {v.bound && <p>MDP · Value iteration</p>}
+      {!!adaptive && <p>MDP · Value iteration</p>}
       <p>Snapshot · {v.snapshot_id}</p>
       <p>{v.search_complete?'Search complete':'Partial search · optimality unknown'} · {v.converged===null?'Unknown':v.converged?'Converged':'Not converged'}</p>
     </details>
@@ -80,7 +84,7 @@ export function ResultCard({ name, value: v }: { name: string; value: Response }
     {failed ? <p role="alert">Cannot restore this item. Check the base, level and unresolved mods.</p>
       : applied && <p role="status">Applied · recalculating with web settings. <span>Web settings differ from tool limits.</span> {applied.length>0 && <span>Not applied · {applied.join(', ')}</span>}</p>}
     <Metrics title="Engine" row={{ warnings: v.warnings, search_complete: v.search_complete, converged: v.converged }} />
-    {v.ok ? <Metrics title="Result" row={v.result} /> : <p className="of-warning"><span translate="no">{v.error.code}</span>{language()==='ja' && <span> · {translate(v.error.code)}</span>} · {v.error.message}</p>}
+    {v.ok ? <Metrics title="Result" row={v.result} /> : <div className="of-warning"><EngineMessage message={v.error.message} code={v.error.code}/></div>}
     <details open={v.ok && !('strategy_model' in v.result || 'frontier' in v.result || 'white_mdp' in v.result)}>
       <summary>Full engine response</summary><pre>{JSON.stringify(v,null,2)}</pre>
     </details>

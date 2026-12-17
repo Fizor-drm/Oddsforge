@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import { EngineMessage } from "./EngineMessage";
 import React from 'react';
 import { Card } from '../../components/ui/card';
 import { Spinner } from '../../components/ui/spinner';
@@ -22,7 +23,7 @@ const ItemActions: React.FC = () => {
     return (
       <Card className="p-6">
         <p className="text-destructive font-medium">Failed to load engine data</p>
-        <p className="text-sm text-muted-foreground mt-1">{loadErr}</p>
+        <div className="text-sm text-muted-foreground mt-1"><EngineMessage message={loadErr}/></div>
       </Card>
     );
   }

@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import { EngineMessage } from "./EngineMessage";
 import React from 'react';
 import { Card } from '../../components/ui/card';
 import { priceBasis } from '../../lib/engine';
@@ -44,7 +45,7 @@ const ItemResults: React.FC<{ it: ItemCraft }> = ({ it }) => {
           {/* Says "plan", not "craft" — the failure is this planner's, and some of the messages
               underneath are its own restrictions rather than game rules. See docs/copy-audit.md. */}
           <p className="text-destructive font-medium text-sm">The planner can’t plan this craft</p>
-          <p className="text-sm text-muted-foreground mt-1">{planErr}</p>
+          <div className="text-sm text-muted-foreground mt-1"><EngineMessage message={planErr}/></div>
         </Card>
       )}
       {/* When the MDP doesn't model this craft the true-cost card simply wasn't rendered, so the
@@ -59,7 +60,7 @@ const ItemResults: React.FC<{ it: ItemCraft }> = ({ it }) => {
       {plan && !planErr && markov && !trueCostAnswered && markov.reason && (
         <Card className="p-4">
           <p className="text-sm font-medium">No true expected cost for this craft</p>
-          <p className="text-sm text-muted-foreground mt-1">{markov.reason}</p>
+          <div className="text-sm text-muted-foreground mt-1"><EngineMessage message={markov.reason}/></div>
         </Card>
       )}
       {plan && !planErr && markov?.applicable && markov.feasible && (

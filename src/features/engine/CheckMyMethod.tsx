@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import { EngineMessage } from "./EngineMessage";
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../components/ui/button';
 import type { Engine, EngineMarkovResult } from '../../lib/engine';
@@ -231,7 +232,7 @@ const CheckMyMethod: React.FC<{
             <p className="text-[11px] text-muted-foreground">Waits for the plan above to finish.</p>
           )}
           {runner.computing && <SolveProgress progress={runner.progress} onCancel={runner.cancel} />}
-          {error && <p className="text-xs text-destructive">{error}</p>}
+          {error && <div className="text-xs text-destructive"><EngineMessage message={error}/></div>}
           <div aria-live="polite">
             {shown && (
               <MethodResult

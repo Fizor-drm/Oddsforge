@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import { EngineMessage } from "./EngineMessage";
 import React from 'react';
 import PriceBasisNote from './PriceBasisNote';
 import EstimatedOddsNote, { NoteChip, oddsEstimated, type OddsSubject } from './EstimatedOddsNote';
@@ -85,7 +86,7 @@ const FrontierView: React.FC<{
         {result.reason ? (
           <>
             <p className="font-medium text-foreground">No step-by-step route for this craft.</p>
-            <p>{result.reason}</p>
+            <div><EngineMessage message={result.reason}/></div>
             <p>
               <span>If the <strong>true expected cost</strong> above shows a number, the craft is reachable. </span>
               <InfoTip label="Why the true cost differs">

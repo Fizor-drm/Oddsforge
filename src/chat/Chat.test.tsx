@@ -41,6 +41,8 @@ it('explains partial bounds and unresolved items in Japanese without altering co
     }}} />);
     expect(card).toHaveTextContent('UNRESOLVED_ITEM');
     expect(card).toHaveTextContent('未解決のモッド');
+    expect(screen.getByText('Unknown modifier').closest('details')).not.toHaveAttribute('open');
+    expect(screen.getByText('原文を表示')).toBeVisible();
   } finally { document.documentElement.lang = previous; }
 });
 

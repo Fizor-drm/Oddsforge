@@ -72,6 +72,7 @@ export function Handoff({craft,engine,found}:{craft:LabCraft|ItemCraft;engine:En
       {budget && <span>Budget chance · original goal<b title={serialize([budget.inBudget,budget.inBudgetMax])}>
         {budget.exact?'≈'+(budget.inBudget*100).toFixed(2):(Math.floor(budget.inBudget*10000)/100)+'–'+(Math.ceil(budget.inBudgetMax*10000)/100)}%</b></span>}
     </div>}
+    {result && markov?.applicable && <small className="solver-note">Web uses policy iteration and chat uses value iteration. MDP estimates may differ slightly.</small>}
     <div data-outdated={!!result && craft.outdated} className="handoff" data-testid="workspace" data-state={serialize(state)} data-result-id={id}>
     <details name="handoff">
       <summary data-testid="handoff-toggle">Export · JSON</summary>

@@ -11,6 +11,7 @@ test('Japanese workbench · engine values, stable identity, JSON, mobile and lan
   await page.goto('/?s='+s);
   const meta = page.getByTestId('result-meta');
   await expect(meta).toHaveAttribute('data-bound','exact');
+  await expect(page.locator('.solver-note')).toContainText('方策反復法');
   await expect(meta).toHaveAttribute('data-search-complete','true');
   await expect(meta).toHaveAttribute('data-snapshot-id',/^sha256:/);
   await expect(page.getByTestId('language')).toHaveValue('ja');
@@ -188,6 +189,7 @@ test('Chat preserves service values and history while applying a goal to the UI'
     await expect(card).toContainText('7.622011543');
     await expect(card).toContainText('9.5981575');
     await expect(card).toContainText('COST_PERCENTILES_INEXACT');
+    await expect(card.locator('.solver-note')).toContainText('価値反復法');
     await expect(page.getByTestId('tool-history')).toHaveAttribute('data-calls','["craft_plan"]');
     await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
     if (process.env.ODDS_SHOTS) await page.screenshot({path:'../chat.png'});
@@ -198,4 +200,34 @@ test('Chat preserves service values and history while applying a goal to the UI'
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('chat-toggle')).toHaveAttribute('aria-expanded','false');
   } finally {server.close(); server.closeAllConnections();}
+});
+
+test('Named bases retain their art and implicit. Pasted items show the actual rare name and roll', async ({page})=>{
+  await page.goto('/?lang=ja');
+  const project=page.getByTestId('project-item');
+  await expect(project).not.toContainText('未取得');
+  const search=page.getByTestId('base-search');
+  await page.locator('.base-lookup summary').click();
+  await search.fill('Amber Amulet');
+  await page.locator('.base-lookup button[data-base-name="Amber Amulet"]').click();
+  await expect(project).toHaveAttribute('data-base-name','Amber Amulet');
+  await page.reload();
+  await expect(project).toContainText('琥珀のアミュレット');
+  if(process.env.ODDS_POE2) {
+    await expect(project.getByTestId('implicit')).toContainText('筋力 +10–15');
+    await expect(project.locator('.inventory-slot')).toHaveAttribute('data-art','base');
+  }
+  await page.getByRole('button',{name:'手持ちから仕上げる'}).click();
+  await page.getByRole('button',{name:/アイテムを貼り付け/}).click();
+  await page.locator('#paste-item').fill(['Item Class: Amulets','Rarity: Rare','Kraken Crest','Amber Amulet','--------','Item Level: 82','--------','+87 to maximum Life','+32% to Fire Resistance'].join('\n'));
+  for (const id of ['Amulets/IncreasedLife','Amulets/FireResistance']) {
+    await page.locator('select').filter({has:page.locator('option[value="'+id+'"]')}).first().selectOption(id);
+  }
+  await page.getByRole('button',{name:'このアイテムを使用'}).click();
+  await expect(project).toContainText('Kraken Crest');
+  await expect(project).toContainText('琥珀のアミュレット');
+  await expect(project).toContainText('最大ライフ +87 (80–99)');
+  await expect(project).not.toContainText('未取得');
+  await expect(project).toContainText('火耐性 +32 (31–35)%');
+  if(process.env.ODDS_SHOTS) await project.screenshot({path:'../named-item.png'});
 });
