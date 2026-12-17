@@ -1,3 +1,4 @@
+import { withEstimates } from '../../data/oddsforge/apply.ts';
 // Browser facade over the pure TS crafting engine + optimizer. This is the client-side replacement
 // for the Java HTTP backend: it loads the patch data snapshot once (fetched as static assets so the
 // mods data never lands in the JS bundle) and exposes a small, UI-shaped API — list bases,
@@ -134,7 +135,7 @@ export function loadEngine(): Promise<Engine> {
         fetch(basesUrl).then((r) => jsonOf<BasesFile>(r, 'the base-item data')),
         fetch(pricesUrl).then((r) => jsonOf<PricesFile>(r, 'the price sheet')),
       ]);
-      return { data: indexPatch(mods, bases), prices: indexPrices(prices) };
+      return { data: withEstimates(indexPatch(mods, bases)), prices: indexPrices(prices) };
     })();
     // A FAILED load must not be memoised. It was: one dropped request left `cache` holding a rejected
     // promise for the life of the page, so every later Compute failed identically with no network
