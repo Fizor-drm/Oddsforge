@@ -43,6 +43,7 @@ test('Japanese workbench · engine values, stable identity, JSON, mobile and lan
   await expect(project.locator('.tier-badge')).toHaveText(['T6','T9','T8']);
   await expect(project).toContainText('目標 T1–T6');
   await expect(project.locator('.tally')).toHaveText('P2 S1 C0');
+  await expect(page.locator('.ledger-entries')).toContainText('グレーターエッセンス');
   const fonts = await page.evaluate(async ()=>{
     await document.fonts.ready;
     const ctx=document.createElement('canvas').getContext('2d')!;

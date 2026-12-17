@@ -37,7 +37,7 @@ const alias: Record<string,string> = {
   'Orbs of Transmutation':'Orb of Transmutation','Orbs of Augmentation':'Orb of Augmentation',
   Transmutation:'Orb of Transmutation', Augmentation:'Orb of Augmentation', transmute:'Orb of Transmutation', augment:'Orb of Augmentation',
   Transmute:'Orb of Transmutation', Augment:'Orb of Augmentation', Regal:'Regal Orb',
-  Exalt:'Exalted Orb', Annul:'Orb of Annulment', Alchemy:'Orb of Alchemy',
+  Exalted:'Exalted Orb', Annulment:'Orb of Annulment', Exalt:'Exalted Orb', Annul:'Orb of Annulment', Alchemy:'Orb of Alchemy',
 };
 export const official = (s: string) => Object.prototype.hasOwnProperty.call(game, s) ? game[s] : game[alias[s] ?? ''];
 const patterns: [RegExp,string][] = [
