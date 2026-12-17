@@ -14,6 +14,8 @@ import { useIsGuide } from './lib/guideRoute';
 import LeagueNotice from './features/engine/LeagueNotice';
 import notices from '../data/notice.json';
 
+const Chat = lazy(() => import('./chat/Chat'));
+
 // The guide is ~30 kB of prose that most visits never open, and the entry chunk is the thing
 // `preloadPatchData` exists to keep small — so it loads on demand, like the Sentry SDK.
 const GuidePage = lazy(() => import('./features/guide/GuidePage'));
@@ -29,6 +31,8 @@ const openExternalLink = (url: string) => {
 };
 
 export default function App() {
+  const [chat, setChat] = useState(false);
+  const local = !!document.querySelector('meta[name=odds-chat]');
   const [reporting, setReporting] = useState(false);
   const [rateOpen, setRateOpen] = useState(false);
   const [nextOpen, setNextOpen] = useState(false);
@@ -55,6 +59,8 @@ export default function App() {
               accessible name from text like "💬 Join Discord", and hiding the words would collapse
               the name to "💬". The emoji is aria-hidden and the name is stated. */}
           <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 text-xs text-muted-foreground">
+            {local && <button className={CHIP + ' border-border hover:text-foreground'} aria-expanded={chat}
+              onClick={() => setChat(!chat)}>AI chat</button>}
             <button
               onClick={() => openExternalLink('https://github.com/Dboire9')}
               className="hidden sm:flex items-center gap-2 hover:text-primary transition-colors cursor-pointer bg-transparent border-none"
@@ -125,6 +131,7 @@ export default function App() {
           </div>
         </div>
       </header>
+      {local && <Suspense fallback={null}><Chat open={chat} /></Suspense>}
 
       <main className="container py-3 sm:py-4 px-3 sm:px-4 space-y-3">
         {/* Above the guide and the lab alike, so it shows on every tab and on the guide page. Turned on

@@ -3,7 +3,37 @@
 Free, local Path of Exile 2 crafting tools. This is a modified fork of
 [POE2_HTC](https://github.com/Dboire9/POE2_HTC) by Dboire (Dboire9), under
 [AGPL-3.0](LICENSE). Modified 2026-12-17: shared craft contracts, validation,
-read-only MCP server, isolated calculations, budget alternatives, listing comparisons and branding. [Corresponding source](https://github.com/Fizor-drm/Oddsforge).
+read-only MCP server, isolated calculations, budget alternatives, listing comparisons, local AI chat and branding. [Corresponding source](https://github.com/Fizor-drm/Oddsforge).
+
+## Local AI chat (Node 24 LTS)
+
+1. Install dependencies with `npm ci` and build the Web UI with `npm run build`.
+2. Copy `.env.example` to `.env.chat` in the repository root. Set `ODDS_CHAT=1`,
+   enter the CLIProxyAPI key in `ODDS_KEY` and choose a function-calling model available
+   on your proxy in `ODDS_MODEL`. The example uses gpt-5. Leave the model blank to use
+   the first ID returned by `GET /models`. The default `ODDS_URL` is
+   `http://localhost:8317/v1`. Shell variables take precedence.
+3. Start CLIProxyAPI and run `npm run chat`. Open <http://127.0.0.1:4178/> and select
+   **AI chat**. Restart after editing settings. Rebuild after UI changes.
+4. Choose a base and targets on Plan, enable **Share current setup**, inspect the preview,
+   then ask “Use craft_plan for this goal with 50 ex. Verify the first plan with craft_evaluate.”
+   Compare the two engine cards. The cards show the authoritative values, including
+   probabilities as fractions and estimated weights. Check warnings and bounds before acting.
+
+The server listens only on IPv4 loopback. Keep the key in the ignored file or environment.
+Never use a VITE_ prefix, publish the settings, or forward the server to the internet.
+The static site and an unconfigured server have no chat access. A configured server sends
+your message, up to six earlier questions and answers, optional Plan or Item setup, and
+tool output to the proxy, which can forward them to its provider. Avoid sensitive text.
+Clear chat removes in-memory history. No model is contacted until you submit a question.
+
+Each turn runs tools sequentially with at most two active turns. `ODDS_CALLS` defaults
+to 12 requests (1–100), and `ODDS_MILLIS` to 120000 ms of tool time (1–3600000).
+Quick, standard and deep keep their 2, 10 and 60 second caps. Provider waits have a
+separate 120 second timeout per request. **Stop** cancels outstanding work.
+If a reply is too large, narrow the goal or price keys. For connection errors check
+the proxy, URL and model. For HTTP 401 check the key. The calculator works offline
+after the local build regardless of provider availability.
 
 ## Local MCP server (Node 24 LTS)
 

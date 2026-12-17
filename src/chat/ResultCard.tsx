@@ -1,0 +1,61 @@
+import type { Response } from '../../packages/craft-service/src/service';
+
+type Row = Record<string, unknown>;
+const object = (v: unknown): v is Row => !!v && typeof v === 'object' && !Array.isArray(v);
+const labels: Record<string, string> = {
+  decision: 'Decision', comparison: 'Comparison', strategy_model: 'Strategy', base_cost_ex: 'Base (ex)',
+  base_cost_included: 'Base included', price_ex: 'Purchase (ex)', expected_cost_ex: 'Expected cost (ex)',
+  expected_attempts: 'Expected attempts', success_probability_per_attempt: 'Success per attempt',
+  probability_within_budget: 'Within budget', cost_percentiles_ex: 'Percentiles (ex)',
+  craft_total_ex: 'Craft total (ex)', budget_ex: 'Budget (ex)', next_action: 'Next action',
+  within_expected_budget: 'Within expected budget', craft_within_expected_budget: 'Craft within expected budget',
+  changes: 'Goal changes', can_finish_exactly: 'Exact finish available',
+};
+function display(v: unknown): string {
+  if (v === null) return 'Unknown';
+  if (Array.isArray(v)) return v.map(display).join(' / ') || 'None';
+  if (object(v)) return Object.entries(v).map(([k,x]) => k + ' ' + display(x)).join(' · ');
+  return typeof v === 'string' ? v : JSON.stringify(v);
+}
+
+function Metrics({ row, title }: { row: Row; title: string }) {
+  const fields = Object.entries(row).filter(([key]) => Object.prototype.hasOwnProperty.call(labels, key) || key.endsWith('_ex'));
+  const warnings = new Set(Array.isArray(row.warnings) ? row.warnings.map(String) : []);
+  if (row.search_complete === false) warnings.add('Partial search · optimality unknown');
+  if (row.converged === false) warnings.add('Not converged');
+  if (row.can_finish_exactly === false) warnings.add('Exact finish unavailable. Do not assume empty slots.');
+  if (row.white_error) warnings.add(display(row.white_error));
+  if (row.error) warnings.add(display(row.error));
+  if (row.pending || row.white_pending) warnings.add('Pending');
+  if (row.bound === 'upper' || row.bound === 'lower') warnings.add(display(row.bound) + ' bound only');
+  if (row.feasible === false) warnings.add('Infeasible');
+  const children = ['mdp','white_mdp','finish'].filter(k => object(row[k]));
+  return <>
+    {(fields.length > 0 || warnings.size > 0) && <section>
+      <strong>{title}</strong>
+      {row.bound === 'exact' && <span> · exact bound</span>}
+      {warnings.size > 0 && <p className="of-warning">{[...warnings].join(' · ')}</p>}
+      <dl>{fields.map(([k,v]) => <div key={k}><dt>{labels[k] ?? k.replace(/_/g,' ')}</dt>
+        <dd>{k === 'next_action' && v === null && row.decision === 'completed' ? 'None' : display(v)}</dd></div>)}</dl>
+      {Array.isArray(row.steps) && <details><summary>Crafting steps</summary>
+        <ol>{row.steps.map((step,i) => <li key={i}>{i+1} · {display(step)}</li>)}</ol>
+      </details>}
+    </section>}
+    {children.map(k => <Metrics key={k} row={row[k] as Row} title={k === 'white_mdp' ? 'From white' : k === 'finish' ? 'Finish' : 'Adaptive MDP'} />)}
+    {['frontier','candidates'].map(k => Array.isArray(row[k]) && row[k].filter(object).map((child,i) =>
+      <Metrics key={k+i} row={child} title={child.id != null ? display(child.id) : child.original ? 'Original goal' : 'Plan ' + (i+1)} />))}
+  </>;
+}
+
+export function ResultCard({ name, value: v }: { name: string; value: Response }) {
+  return <article className="of-card">
+    <strong>{name}</strong> <time>{v.executed_at}</time>
+    <p>Patch {v.patch} · {v.league ?? 'Unknown league'} · Prices {v.prices_as_of ?? 'unknown'} {v.prices_estimated && '(estimated)'}</p>
+    <p>Estimated weights · {v.weights_source}{v.assumed_weights && ' · Assumed weights'}</p>
+    <Metrics title="Engine" row={{ warnings: v.warnings, search_complete: v.search_complete, converged: v.converged }} />
+    {v.ok ? <Metrics title="Result" row={v.result} /> : <p className="of-warning">{v.error.code} · {v.error.message}</p>}
+    <details open={v.ok && !('strategy_model' in v.result || 'frontier' in v.result || 'white_mdp' in v.result)}>
+      <summary>Full engine response</summary><pre>{JSON.stringify(v,null,2)}</pre>
+    </details>
+  </article>;
+}
