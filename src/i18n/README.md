@@ -18,7 +18,8 @@ and adjust the Steam installation path. The CLI reads the DAT schema from poe-to
   "translations": ["English","Japanese"],
   "tables": [
     {"name":"BaseItemTypes","columns":["Id","Name"]},
-    {"name":"ItemClasses","columns":["Id","Name"]}
+    {"name":"ItemClasses","columns":["Id","Name"]},
+    {"name":"Mods","columns":["Id","Name"]}
   ],
   "files": []
 }

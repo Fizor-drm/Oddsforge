@@ -1,8 +1,10 @@
+import affixNames from './affixes.json';
 import messages from './ja.json';
 import names from './names.json';
 import type { EngineMod } from '../lib/engineTypes';
 
 const ui: Record<string,string> = messages;
+const affixes: Record<string,string> = affixNames;
 const game: Record<string,string> = names;
 const key = 'poe2htc.language';
 export function language() {
@@ -41,6 +43,21 @@ const alias: Record<string,string> = {
 };
 export const official = (s: string) => Object.prototype.hasOwnProperty.call(game, s) ? game[s] : game[alias[s] ?? ''];
 const patterns: [RegExp,string][] = [
+  [/^(\d+) plans? found\. Likeliest: (.+?) per attempt\. (\d+) budget alternatives? listed\.$/, '手順 $1 件。1回の最高成功率 $2。予算内の代替案 $3 件。'],
+  [/^(\d+) plans? found\. Likeliest: (.+?) per attempt\.$/, '手順 $1 件。1回の最高成功率 $2。'],
+  [/^(\d+) plans? found\. (\d+) budget alternatives? listed\.$/, '手順 $1 件。予算内の代替案 $2 件。'],
+  [/^(\d+) blocked$/, '競合 $1 件'], [/^\+(\d+) junk$/, '不要モッド $1 個'],
+  [/^\((\d+) states like this\)$/, '（同様の状態 $1 件）'],
+  [/^\. Expected cost from here (.+)\.$/, '。ここからの期待費用 $1。'],
+  [/^(.+) chance this moves you onward$/, '次に進む確率 $1'],
+  [/^, (.+) chance of going backwards$/, '、後退する確率 $1'],
+  [/^, (.+) chance it finishes the item$/, '、完成する確率 $1'],
+  [/^, (.+) chance nothing changes and you play it again$/, '、変化がなく再試行する確率 $1'],
+  [/^“(.+)” is not a base in the (.+) data\. It may be from a newer patch\.$/, '「$1」はパッチ $2 のベース一覧にありません。パッチを確認してください。'],
+  [/^“(.+)” could be (.+) — pick the base by hand\.$/, '「$1」には複数の候補があります（$2）。ベースを選んでください。'],
+  [/^(.+) is a Precursor Tablet — craft it on the Tablets tab\.$/, '$1 は石板タブでクラフトしてください。'],
+  [/^(\d+) prefixes, (\d+) suffixes · replaces what’s on the tab$/, '接頭 $1 個・接尾 $2 個で現在のアイテムを置き換えます'],
+  [/^(\d+) mods ready · (\d+) unanswered, left off$/, '確定モッド $1 個。未解決の $2 個は反映されません'],
   [/^(\d+) excluded$/, '$1 件を除外'],
   [/^Tiers · (.+)$/, 'ティア表・$1'],
   [/^Pin as non-negotiable: (.+)$/, '必須条件として固定・$1'],
@@ -66,6 +83,17 @@ export function translate(text: string): string {
   const key = raw.replace(/\s+/g,' ');
   const direct = official(raw) ?? (Object.prototype.hasOwnProperty.call(ui,key) ? ui[key] : undefined);
   if (direct !== undefined) return text.replace(raw, () => direct);
+  const tier=raw.match(/^(T\d+)( · any)? · (.+?) · ilvl (\d+)(.*)$/);
+  if(tier) return tier[1]+(tier[2]?'・任意':'')+' · '+(affixes[tier[3]!]??tier[3])+' · アイテムレベル '+tier[4]+tier[5];
+  if(raw.includes('’') && official(raw.replace(/’/g,"'"))) return official(raw.replace(/’/g,"'"))!;
+  if(raw.length<512 && raw.endsWith('.') && !raw.startsWith('.')) {
+    const stem=raw.slice(0,-1);
+    const converted=translate(stem);
+    if(converted!==stem) return converted+'。';
+  }
+  if(/^(white base|rare|magic|\d+ mods?) · /.test(raw))return raw.split(' · ').map(translate).join(' · ');
+  if(raw.startsWith('Best action: '))return ' 推奨操作・'+translate(raw.slice(13));
+  if(raw.includes(' + ') && !raw.includes('#')) return raw.split(' + ').map(translate).join(' ＋ ');
   const aim = raw.match(/^aims for (.+)$/);
   if (aim) return '目標・' + (official(aim[1]!) ?? aim[1]);
   const grade = raw.match(/^(Greater|Normal|Lesser|desecrated)( · .*)$/);

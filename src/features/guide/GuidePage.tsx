@@ -64,14 +64,14 @@ function renderNode(node: GuideNode, i: number): React.ReactNode {
   switch (node.k) {
     case 'h': {
       // `scroll-mt-4` so an anchored heading isn't flush against the top of the viewport.
-      const common = { key: i, id: node.id };
+      const common = { id: node.id };
       if (node.level === 1) {
-        return <h1 {...common} className="scroll-mt-4 text-2xl font-bold tracking-tight">{renderInline(node.v)}</h1>;
+        return <h1 key={i} {...common} className="scroll-mt-4 text-2xl font-bold tracking-tight">{renderInline(node.v)}</h1>;
       }
       if (node.level === 2) {
-        return <h2 {...common} className="scroll-mt-4 border-b border-border pb-1 pt-6 text-lg font-bold">{renderInline(node.v)}</h2>;
+        return <h2 key={i} {...common} className="scroll-mt-4 border-b border-border pb-1 pt-6 text-lg font-bold">{renderInline(node.v)}</h2>;
       }
-      return <h3 {...common} className="scroll-mt-4 pt-4 text-sm font-bold">{renderInline(node.v)}</h3>;
+      return <h3 key={i} {...common} className="scroll-mt-4 pt-4 text-sm font-bold">{renderInline(node.v)}</h3>;
     }
     case 'p': return <p key={i} className="text-sm leading-relaxed text-muted-foreground">{renderInline(node.v)}</p>;
     case 'hr': return <hr key={i} className="border-border" />;

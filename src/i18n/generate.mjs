@@ -73,6 +73,17 @@ record('mods',mods.map(m=>{
   return [m.id,m.text,parts.every(Boolean) ? parts.join('\n') : null];
 }));
 const save = (name,data) => writeFileSync(join(import.meta.dirname,name),JSON.stringify(data,null,2)+'\n');
+const tiers = new Set(mods.flatMap(m=>m.tiers.map(t=>t.name)));
+const variants = new Map();
+for (const [,en,jp] of pairs('Mods')) {
+  if (!tiers.has(en) || !jp || !ja(jp)) continue;
+  if (!variants.has(en)) variants.set(en,new Set());
+  variants.get(en).add(jp);
+}
+save('affixes.json',Object.fromEntries([...variants].filter(([,v])=>v.size===1).map(([en,v])=>[en,[...v][0]])));
+for(const [,en,jp] of types) {
+  if (/^(Astrid|Uhtred|Serle|Thrud|Kolr|Katla|Vorana|Medved)'s |^(Runic|Celestial|Sovereign) Alloy$/.test(en) && ja(jp)) names[en]=jp;
+}
 save('names.json',Object.fromEntries(Object.entries(names).sort(([a],[b])=>a.localeCompare(b,'en'))));
 save('coverage.json',{patch,counts,missing});
 process.stdout.write(JSON.stringify(counts)+'\n');
