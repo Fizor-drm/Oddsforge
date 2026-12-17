@@ -35,11 +35,17 @@ const alias: Record<string,string> = {
   'Exalted Orbs':'Exalted Orb','Chaos Orbs':'Chaos Orb','Regal Orbs':'Regal Orb',
   'Orbs of Alchemy':'Orb of Alchemy','Orbs of Annulment':'Orb of Annulment',
   'Orbs of Transmutation':'Orb of Transmutation','Orbs of Augmentation':'Orb of Augmentation',
+  Transmutation:'Orb of Transmutation', Augmentation:'Orb of Augmentation', transmute:'Orb of Transmutation', augment:'Orb of Augmentation',
   Transmute:'Orb of Transmutation', Augment:'Orb of Augmentation', Regal:'Regal Orb',
   Exalt:'Exalted Orb', Annul:'Orb of Annulment', Alchemy:'Orb of Alchemy',
 };
 export const official = (s: string) => Object.prototype.hasOwnProperty.call(game, s) ? game[s] : game[alias[s] ?? ''];
 const patterns: [RegExp,string][] = [
+  [/^(\d+) excluded$/, '$1 件を除外'],
+  [/^Tiers · (.+)$/, 'ティア表・$1'],
+  [/^Pin as non-negotiable: (.+)$/, '必須条件として固定・$1'],
+  [/^Fractured on the base: (.+)$/, '破砕状態を切り替え・$1'],
+  [/^asked at tier (\d+) or better$/, '目標 T$1 以上'],
   [/^can roll (.+)$/, '$1 を抽選可能'],
   [/^Target item \((\d+) mods?\)$/, '目標アイテム（$1 モッド）'],
   [/^Target item \((\d+) slots?, (\d+) mods?( named)?\)$/, '目標アイテム（$1 枠・$2 モッド）'],

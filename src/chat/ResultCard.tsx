@@ -33,7 +33,7 @@ function Metrics({ row, title }: { row: Row; title: string }) {
   if (row.white_error) warnings.add(display(row.white_error));
   if (row.error) warnings.add(display(row.error));
   if (row.pending || row.white_pending) warnings.add('Pending');
-  if (row.bound === 'upper' || row.bound === 'lower') warnings.add(display(row.bound) + ' bound only');
+  if (row.bound === 'upper' || row.bound === 'lower') warnings.add(row.bound + ' bound only');
   if (row.feasible === false) warnings.add('Infeasible');
   const children = ['mdp','white_mdp','finish'].filter(k => object(row[k]));
   return <>
@@ -68,6 +68,7 @@ export function ResultCard({ name, value: v }: { name: string; value: Response }
     <p>Patch {v.patch} · {v.league ?? 'Unknown league'} · Prices {v.prices_as_of ?? 'unknown'} {v.prices_estimated && '(estimated)'}</p>
     <p>Estimated weights · {v.weights_source}{v.assumed_weights && ' · Assumed weights'}</p>
     <details><summary>Calculation details · {effort} · {v.bound??'Unknown'}</summary>
+      {v.bound && <p>MDP · Value iteration</p>}
       <p>Snapshot · {v.snapshot_id}</p>
       <p>{v.search_complete?'Search complete':'Partial search · optimality unknown'} · {v.converged===null?'Unknown':v.converged?'Converged':'Not converged'}</p>
     </details>
@@ -77,9 +78,9 @@ export function ResultCard({ name, value: v }: { name: string; value: Response }
       catch { setFailed(true); }
     })(); }}>Apply to workbench</button>}
     {failed ? <p role="alert">Cannot restore this item. Check the base, level and unresolved mods.</p>
-      : applied && <p role="status">Applied · recalculating with web settings. {applied.length>0 && <span>Not applied · {applied.join(', ')}</span>}</p>}
+      : applied && <p role="status">Applied · recalculating with web settings. <span>Web settings differ from tool limits.</span> {applied.length>0 && <span>Not applied · {applied.join(', ')}</span>}</p>}
     <Metrics title="Engine" row={{ warnings: v.warnings, search_complete: v.search_complete, converged: v.converged }} />
-    {v.ok ? <Metrics title="Result" row={v.result} /> : <p className="of-warning"><span translate="no">{v.error.code}</span> · {v.error.message}</p>}
+    {v.ok ? <Metrics title="Result" row={v.result} /> : <p className="of-warning"><span translate="no">{v.error.code}</span>{language()==='ja' && <span> · {translate(v.error.code)}</span>} · {v.error.message}</p>}
     <details open={v.ok && !('strategy_model' in v.result || 'frontier' in v.result || 'white_mdp' in v.result)}>
       <summary>Full engine response</summary><pre>{JSON.stringify(v,null,2)}</pre>
     </details>

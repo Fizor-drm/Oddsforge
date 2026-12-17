@@ -25,6 +25,25 @@ it('AC05/06/11/15/16/17 shows raw engine values, bounds, provenance and warnings
     if (term) expect(card).toHaveTextContent(term);
   }
 });
+it('explains partial bounds and unresolved items in Japanese without altering codes', () => {
+  const previous = document.documentElement.lang;
+  document.documentElement.lang = 'ja';
+  try {
+    const value = { ...call('craft_prices', {}, now), ok: true as const, input: {}, search_complete: false,
+      warnings: ['MISSING_PRICE'], result: { mdp: { bound: 'upper', converged: false, expected_cost_ex: 7.622011543109875 } } };
+    const {rerender} = render(<ResultCard name="craft_plan" value={value} />);
+    const card = screen.getByRole('article');
+    for (const term of ['部分結果','未収束','上限のみ','MISSING_PRICE','価格が不足','7.622011543109875']) {
+      expect(card).toHaveTextContent(term);
+    }
+    rerender(<ResultCard name="craft_from_item" value={{...value,ok:false,error:{
+      code:'UNRESOLVED_ITEM',field:'item',message:'Unknown modifier',suggestions:[],retryable:false,
+    }}} />);
+    expect(card).toHaveTextContent('UNRESOLVED_ITEM');
+    expect(card).toHaveTextContent('未解決のモッド');
+  } finally { document.documentElement.lang = previous; }
+});
+
 it('keeps zero budgets, OR slots and pins without unrelated screen data', () => {
   const ws = defaultWorkspace();
   const lab = { ...ws.lab, pinned: new Set(['x']), budget: '0', targets: [{ modId: 'x', tierDisplay: 3, slot: 1 }] };
