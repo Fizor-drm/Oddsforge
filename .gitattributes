@@ -1,0 +1,2 @@
+# Preserve the Node shebang when Vitest transforms this module on Windows.
+tools/refresh/poe2db.mjs text eol=lf
