@@ -24,9 +24,10 @@ import {
 // because the UI has to DESCRIBE desecration differently on armour, not just cost it differently.
 export { bossOmenAllowed };
 import {
-  ECHOES_OMEN, cheapestEssenceLevel, currencyKey, essenceLevelOf, indexPrices, pricesForBase, stepAvailable, stepCost,
-  type CurrencyPolicy, type PricedStep, type Prices, type PricesFile,
+  ECHOES_OMEN, cheapestEssenceLevel, currencyKey, essenceLevelOf, indexPrices, pricesForBase, stepCost,
+  type PricedStep, type Prices, type PricesFile,
 } from '../../packages/optimizer/src/cost.ts';
+import { buyable, prepareOptimize } from '../../packages/craft-service/src/prepare.ts';
 import { atStrength } from '../../packages/optimizer/src/levers.ts';
 import { stepProbability, type PlanStep } from '../../packages/engine/src/plan.ts';
 import { optimizePareto, type OptimizeParetoOptions } from '../../packages/optimizer/src/optimize.ts';
@@ -285,13 +286,9 @@ export function optimize(
   opts: OptimizeParetoOptions & RuneChoice = {},
 ): EngineResult {
   const { data, prices } = eng;
-  const raw = data.bases.get(baseId);
-  if (!raw) throw new Error(`Unknown base: ${baseId}`);
-  // A from-white craft has no item to carry its runes, so they ride in on the options.
-  const base = withRunes(raw, opts.runes ?? []);
-  // A white base passes through Magic, so a rolled target may be forced by its Essence (essenceTwins.ts).
-  const tiers = withEssenceTwins(data, base, toTierTargets(data, targets), level, limitsOf(base).crafted,
-    buyable(prices, opts.policy));
+  // Preserve the base error before resolving any UI target ids.
+  if (!data.bases.has(baseId)) throw new Error(`Unknown base: ${baseId}`);
+  const { base, tiers } = prepareOptimize(data, prices, baseId, level, toTierTargets(data, targets), opts);
   const res = optimizePareto(data, prices, base, tiers, { ...opts, level });
   // A pool rune's weights are assumed, and weight is in the denominator of every weighted draw — so
   // the whole result is qualified, not the steps that happen to land one of its modifiers.
@@ -478,11 +475,6 @@ function twinsFor(
   const held = [...state.prefixes, ...state.suffixes].some((m) => isEssenceMod(resolveMod(data, m.modId)));
   if (held) return tiers;
   return withEssenceTwins(data, state.base, tiers, state.level, limitsOf(state.base).crafted, available);
-}
-
-/** Whether an essence at a level can be bought: priced on the sheet, and not excluded by the player. */
-function buyable(prices: Prices, policy: CurrencyPolicy | undefined): (modId: string, tierName: string) => boolean {
-  return (modId, tierName) => stepAvailable(prices, policy, { currency: 'essence', add: modId, essenceLevel: essenceLevelOf(tierName) });
 }
 
 /**

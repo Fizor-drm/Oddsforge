@@ -14,7 +14,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 
-const ROOT = new URL('../dist/', import.meta.url).pathname;
+const ROOT = join(import.meta.dirname, '..', 'dist/');
 const PORT = Number(process.env.PORT ?? 4173);
 
 const rules = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).headers;

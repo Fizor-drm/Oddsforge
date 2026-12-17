@@ -23,7 +23,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '24'
 
       # `npm ci` installs exactly the committed lockfile — so CI and a developer's machine get the
       # same tree, and a clean `npm audit` stays clean. legacy-peer-deps comes from .npmrc.
@@ -38,6 +38,9 @@ jobs:
       # real errors sit in packages/ unnoticed. Check them explicitly.
       - name: Type check engine + optimizer
         run: npm run type-check:engine && npm run type-check:optimizer
+
+      - name: Check Oddsforge contracts (regressions run in the Test step)
+        run: npx tsc -p packages/craft-service
 
       # `tsc` sees no unused import, no floating promise, no stale eslint-disable, no accidental `any`
       # in a test. Added 2026-09-01 — see eslint.config.js for why the two trees get different tiers.

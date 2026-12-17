@@ -274,7 +274,7 @@ function describePrStep(wf: string): void {
  * Three ways it went quiet before 2026-09-08, each fixed and each pinned here.
  */
 describe('the price refresh bot cannot merge quietly', () => {
-  const wf = readFileSync('.github/workflows/refresh-prices.yml', 'utf8');
+  const wf = readFileSync('.github/workflows/refresh-prices.yml', 'utf8').replace(/\r\n/g, '\n');
 
   /**
    * It ran `priceResolution` and `costConsistency` only. Those are the sheet's own contract and they
@@ -333,7 +333,7 @@ describe('the price refresh bot cannot merge quietly', () => {
  * text. The behaviour behind them (`leagueSinceFor`, `challengeLeague`) is run in priceDepth.test.mjs.
  */
 describe('the price bot runs hourly, one run at a time', () => {
-  const wf = readFileSync('.github/workflows/refresh-prices.yml', 'utf8');
+  const wf = readFileSync('.github/workflows/refresh-prices.yml', 'utf8').replace(/\r\n/g, '\n');
 
   it('is scheduled every hour and can still be run by hand', () => {
     expect(wf).toMatch(/- cron: '0 \* \* \* \*'/);
@@ -389,7 +389,7 @@ describe('early-league prices are held for a read', () => {
  * own: a run where only the sheet's date moved opens nothing, and a streamer gone missing holds the PR.
  */
 describe('the streamer refresh bot cannot merge quietly either', () => {
-  const wf = readFileSync('.github/workflows/refresh-streamers.yml', 'utf8');
+  const wf = readFileSync('.github/workflows/refresh-streamers.yml', 'utf8').replace(/\r\n/g, '\n');
 
   it('runs weekly, with only the permissions its one job needs', () => {
     expect(wf).toMatch(/cron: '30 6 \* \* 1'/);
