@@ -1,3 +1,6 @@
+import { Buffer } from 'node:buffer';
+import console from 'node:console';
+const {fetch,AbortSignal} = globalThis;
 // Optional, licensed local build. Only final PNGs enter Vite's module graph.
 import { readFile, mkdir, writeFile, access } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
@@ -72,3 +75,27 @@ async function generate() {
   }
 }
 if(root) await generate().catch(()=>console.warn('Game assets unavailable. Using cached images or CSS.'));
+
+// Keep the original WOFF bytes intact. Inline them into the built stylesheet because
+// the local chat server serves woff2 only. No external connection from the browser.
+async function prepareFonts() {
+  await mkdir(cache,{recursive:true});
+  const rules = await Promise.all(['regular','smallcaps'].map(async style=>{
+    const file = 'fontin-'+style+'-webfont.woff';
+    const path = join(cache,file);
+    try {
+      let bytes = await readFile(path).catch(()=>null);
+      if (!bytes) {
+        const response = await fetch('https://web.poecdn.com/font/'+file,{signal:AbortSignal.timeout(8000)});
+        if(!response.ok) return '';
+        bytes=Buffer.from(await response.arrayBuffer());
+        if(bytes.subarray(0,4).toString()!=='wOFF') return '';
+        await writeFile(path,bytes);
+      }
+      const name = style==='regular'?'Fontin':'Fontin SmallCaps';
+      return '@font-face{font-family:"'+name+'";src:url(data:font/woff;base64,'+bytes.toString('base64')+') format("woff");font-display:swap}';
+    } catch {return '';}
+  }));
+  await writeFile(join(cache,'fonts.css'),rules.join('\n'));
+}
+await prepareFonts().catch(()=>console.warn('Using fallback typography.'));

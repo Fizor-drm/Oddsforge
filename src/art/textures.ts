@@ -7,3 +7,5 @@ export const icon = (id:string,category:string) => asset(id) ?? asset(category);
 export const textures = Object.fromEntries(['ItemsHeaderRareLeft','ItemsHeaderRareMiddle','ItemsHeaderRareRight',
   'ItemsBackground2x3','InventoryTabSelected','BuySellTabInactiveMiddle'].map(name=>
   ['--'+name,asset(name)?'url("'+asset(name)+'")':'none'])) as CSSProperties;
+
+import.meta.glob('./cache/fonts*.css',{eager:true});
