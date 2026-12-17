@@ -34,7 +34,7 @@ const BuilderColumn: React.FC<BuilderColumnProps> = ({ data, patch, title, list,
         // was already shown visually for one case; this makes the rest reachable the same way.
         const reasonId = disabled ? `item-why-${m.id}` : undefined;
         return (
-          <div className="forge-row" key={m.id} data-grade={m.source}>
+          <div data-mod-id={m.id} className="forge-row" key={m.id} data-grade={m.source}>
           <TierTable mod={m} data={data} disabled={disabled} onAdd={value => { onAdd(m); patch(m.id, value); }} />
           <button data-add=""
             onClick={() => onAdd(m)}

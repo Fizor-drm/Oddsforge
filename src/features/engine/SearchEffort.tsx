@@ -44,7 +44,7 @@ export const SearchEffort: React.FC = () => {
           concrete failure for voice control, where saying "Search effort" matched nothing. */}
       <select
         className={`${selectCls} w-40`}
-        value={effort}
+        data-testid="effort" value={effort}
         onChange={(e) => setEffort(e.target.value)}
         title={EFFORT_PRESETS.find((p) => p.id === effort)?.hint}
         aria-label="Search effort — how hard the solver should look before giving up"

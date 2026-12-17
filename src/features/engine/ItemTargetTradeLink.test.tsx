@@ -24,7 +24,7 @@ vi.mock('../../lib/engine', async (importOriginal) => ({
 vi.mock('../../lib/engineClient', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../lib/engineClient')>()),
   prewarm: vi.fn(),
-  solve: vi.fn(),
+  solve: vi.fn(() => ({ cancel: vi.fn(), promise: new Promise(() => {}) })),
 }));
 
 const { default: ItemActions } = await import('./ItemActions');

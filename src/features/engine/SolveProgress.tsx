@@ -67,7 +67,7 @@ const SolveProgress: React.FC<{ progress: Progress | null; onCancel: () => void 
           )}
         </div>
       </div>
-      <Button variant="outline" size="sm" onClick={onCancel}>Cancel</Button>
+      <Button variant="outline" size="sm" data-testid="cancel-solve" onClick={onCancel}>Cancel</Button>
     </div>
   );
 };

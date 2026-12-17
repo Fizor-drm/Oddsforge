@@ -1004,3 +1004,6 @@ describe('EngineLab — crafts to try on an empty Plan tab', () => {
     await waitFor(() => expect(exampleButton(gemling.name)).toHaveTextContent('From a Gemling Legionnaire build'));
   });
 });
+
+// These assertions count explicit submissions. The real edit timer is covered in workbench.spec.
+vi.mock('./debounce', () => ({ EDIT_DELAY_MS: 120_000 }));

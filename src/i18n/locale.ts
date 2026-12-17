@@ -50,7 +50,7 @@ const patterns: [RegExp,string][] = [
   [/^Cannot connect to the provider.*$/, 'AI に接続できないか、応答を読み取れません。CLIProxyAPI の起動と .env.chat の設定を確認してください。'],
   [/^(\d+) mods?$/, '$1 モッド'], [/^(\d+) slots?$/, '$1 枠'],
   [/^(\d{4})-(\d\d)-(\d\d)$/, '$1年$2月$3日'],
-  [/^Add and pin (.+)$/, '$1 を追加して固定'], [/^Pin and add (.+)$/, '$1 を追加して固定'],
+  [/^Add and pin (.+)$/, '$1 を追加して固定'], [/^Select pinned target: (.+)$/, '$1 を追加して固定'],
   [/^Target tier for (.+)$/, '目標ティア・$1'], [/^Add (.+) at (.+)$/, '$1 を $2 で追加'],
   [/^Add (.+) to your item$/, '$1 を手持ちに追加'], [/^Remove (.+)$/, '$1 を削除'],
 ];

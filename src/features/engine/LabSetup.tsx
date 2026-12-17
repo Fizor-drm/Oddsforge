@@ -25,7 +25,7 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
         <label className="flex flex-col gap-1">
           <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Item level</span>
           <input
-            type="number" min={1} max={100} value={level}
+            data-testid="item-level" type="number" min={1} max={100} value={level}
             onChange={(e) => setLevel(Math.max(1, Math.min(100, Number(e.target.value) || 1)))}
             className={`${selectCls} w-24`}
           />
@@ -43,7 +43,7 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
               </InfoTip>
             </span>
             <input
-              id="lab-budget" type="number" min={0} step="any" value={budget} placeholder="50 ex"
+              data-testid="budget" id="lab-budget" type="number" min={0} step="any" value={budget} placeholder="50 ex"
               onChange={(e) => setBudget(e.target.value)}
               className={`${selectCls} w-28`}
             />
@@ -79,7 +79,7 @@ const LabSetup: React.FC<{ lab: LabCraft }> = ({ lab }) => {
         <Button variant="outline" onClick={reset} disabled={targets.length === 0 && !result} size="lg">
           Reset
         </Button>
-        <Button onClick={() => compute()} disabled={!canCompute} size="lg">
+        <Button data-testid="solve" onClick={() => compute()} disabled={!canCompute} size="lg">
           Find plans
         </Button>
       </div>
@@ -107,14 +107,14 @@ export function LabPool({ lab }: { lab: LabCraft }) {
   return (
       <div className="forge-pool" onKeyDown={poolKeys}>
         <div className="forge-filter">
-        <select aria-label="Filter by source" className={selectCls} value={source} onChange={e => setSource(e.target.value)}>
+        <select data-testid="source-filter" aria-label="Filter by source" className={selectCls} value={source} onChange={e => setSource(e.target.value)}>
           <option value="">All sources</option>
           {[...new Set([...lab.modById.values()].map(m => m.source))].map(s =>
             <option key={s} value={s}>{s}</option>)}
         </select>
         <label htmlFor="lab-mod-search" className="sr-only">Search modifiers to add as targets</label>
         <input
-          id="lab-mod-search"
+          data-testid="mod-search" id="lab-mod-search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search modifiers to add as targets…"

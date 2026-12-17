@@ -1,4 +1,5 @@
 /** @jsxImportSource @/i18n */
+import { Handoff } from './Handoff';
 import { useEffect, useState, type ReactNode } from 'react';
 import { priceBasis, type Engine } from '../../lib/engine';
 
@@ -19,8 +20,8 @@ const marks = [
   'M3 7l9-5 9 5-9 5-9-5ZM3 12l9 5 9-5M3 17l9 5 9-5',
   'M3 20h18M6 16v-4m6 4V5m6 11V9',
 ];
-export default function Workbench({ item, pool, results, engine, found, progress }: {
-  item: ReactNode; pool: ReactNode; results: ReactNode; engine: Engine; found?: boolean; progress?: ReactNode;
+export default function Workbench({ item, pool, results, engine, found, progress, craft }: {
+  craft: Parameters<typeof Handoff>[0]["craft"]; item: ReactNode; pool: ReactNode; results: ReactNode; engine: Engine; found?: boolean; progress?: ReactNode;
 }) {
   const [active, setActive] = useState(0);
   useEffect(() => {
@@ -48,6 +49,7 @@ export default function Workbench({ item, pool, results, engine, found, progress
           {i === 1 && <small>Weights are estimates</small>}
         </div>
         {i === 2 && <Source engine={engine} found={found} />}
+        {i === 2 && <Handoff engine={engine} craft={craft} found={found} />}
         <div className="forge-scroll">{content}</div>
       </section>)}
     </div>

@@ -10,7 +10,7 @@ import './chat.css';
 
 type Card = Extract<Event, {type: 'result'}>;
 interface Exchange {
-  question: string; context?: ReturnType<typeof screen>; answer: string; cards: Card[]; notices: string[];
+  calls: string[]; question: string; context?: ReturnType<typeof screen>; answer: string; cards: Card[]; notices: string[];
 }
 export default function Chat({ open }: { open: boolean }) {
   const current = screen(useWorkspace(), toExcludedKeys(useExclusions()));
@@ -24,7 +24,7 @@ export default function Chat({ open }: { open: boolean }) {
     if (controller.current || !question.trim()) return;
     const job = new AbortController();
     controller.current = job;
-    const exchange: Exchange = { question, context: share ? current : undefined, answer: '', cards: [], notices: [] };
+    const exchange: Exchange = { calls: [], question, context: share ? current : undefined, answer: '', cards: [], notices: [] };
     const refresh = () => setHistory([{ ...exchange, cards: [...exchange.cards], notices: [...exchange.notices] }, ...history]);
     setQuestion('');
     setStatus('Waiting for AI…');
@@ -49,7 +49,7 @@ export default function Chat({ open }: { open: boolean }) {
         pending = lines.pop() ?? '';
         for (const line of lines) {
           const event = JSON.parse(line) as Event;
-          if (event.type === 'running') setStatus('Running ' + event.text);
+          if (event.type === 'running') { exchange.calls.push(event.text); setStatus('Running ' + event.text); }
           else if (event.type === 'result') {
             exchange.cards.push(event);
             setStatus('Waiting for AI…');
@@ -68,21 +68,23 @@ export default function Chat({ open }: { open: boolean }) {
     }
   }
 
-  return <aside hidden={!open} aria-label="AI chat" className="of-chat container">
+  return <aside id="forge-chat" hidden={!open} aria-label="AI chat" className="of-chat container">
     <form onSubmit={e => { e.preventDefault(); void send(); }}>
-      <textarea aria-label="Crafting question" value={question} rows={2} maxLength={8192}
+      <textarea data-testid="chat-question" aria-label="Crafting question" value={question} rows={2} maxLength={8192}
         placeholder="Ask about a craft or paste an English item…" onChange={e => setQuestion(e.target.value)} />
       {status ? <button type="button" onClick={() => controller.current?.abort()}>Stop</button>
-        : <button disabled={!question.trim()}>Ask AI</button>}
+        : <button data-testid="chat-send" disabled={!question.trim()}>Ask AI</button>}
     </form>
     <div className="of-controls">
-      {current && <label><input type="checkbox" checked={share} onChange={e => setShare(e.target.checked)} /> Share current {('item' in current ? current.item.base : current.base)} setup</label>}
+      {current && <label><input data-testid="share-context" type="checkbox" checked={share} onChange={e => setShare(e.target.checked)} /> Share current {('item' in current ? current.item.base : current.base)} setup</label>}
       <span>Sent to your provider with up to six previous exchanges.</span>
       <button disabled={!!status} onClick={() => setHistory([])}>Clear chat</button>
     </div>
     {share && current && <div className="forge-context">
       <span>{'item' in current ? current.item.base : current.base} · ilvl {'item' in current ? current.item.ilvl : current.ilvl}</span>
       {'budget_ex' in current && current.budget_ex !== undefined && <span>{current.budget_ex} ex</span>}
+      <span>Excluded · {current.exclude_currencies.join(', ') || translate('None')}</span>
+      {'pinned_ids' in current && <span>Pinned · {current.pinned_ids.join(', ') || translate('None')}</span>}
       {current.targets.map(t => <span key={t.mod_id}>{t.mod_id.split('/').pop()} T{t.tier_display}</span>)}
     </div>}
     {share && current && <details><summary>Preview shared setup</summary><pre>{JSON.stringify(current,null,2)}</pre></details>}
@@ -92,6 +94,10 @@ export default function Chat({ open }: { open: boolean }) {
         {history.map((h,i) => <div className="of-message" key={i}>
           <strong translate="no">{history.length-i} · {h.question}</strong>
           {h.context && <details><summary>Screen shared</summary><pre>{JSON.stringify(h.context,null,2)}</pre></details>}
+          <details data-testid="tool-history" data-calls={JSON.stringify(h.calls)} data-limit-reached={h.notices.some(n=>n.startsWith('Turn limit reached'))}>
+            <summary>Tool history · {h.calls.length} · {h.notices.some(n=>n.startsWith('Turn limit reached'))?'Limit reached':'No limit reported'}</summary>
+            <ol>{h.calls.map((call,i)=><li key={i}>{i+1} · {call}</li>)}</ol>
+          </details>
           {h.notices.map((n,j) => <p className="of-warning" key={j}>{n}</p>)}
           <p translate="no">{h.answer}</p>
         </div>)}

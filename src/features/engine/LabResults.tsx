@@ -45,7 +45,7 @@ const LabResults: React.FC<{ lab: LabCraft }> = ({ lab }) => {
   const {
     stale, runErr, markov, result, engine, solvedFor, alongSig, markovSpare, markovRun, fractured, markovEffort,
     computing, compute, playOut, desecrationNeedsRare, normalTargets, excludedKeys, freeSlots, alts, altBudget,
-    budget, sale, setSale, saleKey, trueCostAnswered, showRoutes, setShowRoutes,
+    sale, setSale, saleKey, trueCostAnswered, showRoutes, setShowRoutes,
     foundResult, starterResult, shownBasis, solveOn, solvedReq,
   } = lab;
   // On the found sheet every cost is a weight, not an amount of any currency: whatever only means
@@ -82,12 +82,12 @@ const LabResults: React.FC<{ lab: LabCraft }> = ({ lab }) => {
     ? { data: engine.data, baseId: solvedFor.baseId, modIds: solvedFor.targets.map((t) => t.modId) }
     : undefined;
   // The Budget as typed, read against the spread of what a craft costs — blank or unreadable is none.
-  const budgetEx = budget.trim() !== '' && Number(budget) > 0 ? Number(budget) : undefined;
+  const budgetEx = solvedReq?.kind === 'lab' ? solvedReq.budget : undefined;
   return (
     <>
       {market && !runErr && (alts || markov || result) && <nav className="forge-links">
-        {markov && <button onClick={() => document.getElementById('purchase-view')?.scrollIntoView()}>Purchase comparison</button>}
-        {alts && <button onClick={() => document.getElementById('budget-view')?.scrollIntoView()}>Budget alternatives</button>}
+        {markov && <button data-testid="purchase" onClick={() => document.getElementById('purchase-view')?.scrollIntoView()}>Purchase comparison</button>}
+        {alts && <button data-testid="alternatives" onClick={() => document.getElementById('budget-view')?.scrollIntoView()}>Budget alternatives</button>}
         {result && foldRoutes && <button onClick={() => {
           setShowRoutes(true);
           requestAnimationFrame(() => document.getElementById('fixed-view')?.scrollIntoView());

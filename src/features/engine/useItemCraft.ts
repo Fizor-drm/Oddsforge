@@ -28,6 +28,7 @@ export const CAP: Record<'magic' | 'rare', number> = { magic: 1, rare: 3 };
  * "Play it out" runs exactly this craft again.
  */
 interface ItemRun {
+  readonly effortId: string;
   readonly req: SolveRequest;
   /** The free slots it ran with — the policy graph's "Junk to clear" is a claim about that solve. */
   readonly spare: Spare;
@@ -410,7 +411,7 @@ export function useItemCraft() {
   // Runs in a Web Worker: this is the multi-second solve (a 3-target craft takes ~3.9s), and running it
   // here would lock the page for its whole duration. The old `setTimeout(…, 0)` tried to let a spinner
   // paint first, but that is a race against the frame deadline and lost about half the time.
-  const signature = engine && subMode === 'plan' && target.length ? JSON.stringify([item,target,spare,excludedKeys]) : '';
+  const signature = engine && subMode === 'plan' && target.length ? JSON.stringify([item,target,spare,excludedKeys,effort]) : '';
   const manual = useManualSolve();
   const run = (job: ItemRun, playOut = false) => {
     manual.start(signature);
@@ -440,6 +441,7 @@ export function useItemCraft() {
   const compute = () => {
     if (!engine || target.length === 0) return;
     run({
+      effortId: effort,
       req: {
         kind: 'item', item, targets: target, effort: limitsFor(effort),
         ...(excludedKeys.length > 0 ? { excluded: excludedKeys } : {}),
@@ -463,6 +465,7 @@ export function useItemCraft() {
     target, spare, setSpare, freeSlots, modById, targetable, perfect, desecratedTargets, onItem,
     addingTo, setAddingTo, blockFor, spareBlock, addSpare, addTarget, startAlternative, removeTargetMod,
     copyItemToTarget, targetState, patchTarget, clearPlan, targetSlots, excludedKeys, blockedBy,
+    solvedReq: solved?.req, markovEffort: solved?.effortId, subPlan: subMode === "plan",
     plan: target.length ? plan : null, markov: target.length ? markov : null, markovSpare, solvedFor, alongSig, planErr, stale, trueCostAnswered, showRoutes, setShowRoutes,
     tookMs, computing: runner.computing, progress: runner.progress, cancel: runner.cancel, compute, playOut,
   };

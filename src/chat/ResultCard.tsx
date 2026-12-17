@@ -1,4 +1,8 @@
 /** @jsxImportSource @/i18n */
+import { useState } from 'react';
+import { Copy } from '../features/engine/Handoff';
+import { applyInput } from './apply';
+import { digest } from '../lib/handoff';
 import { language, localTime, translate } from '../i18n/locale';
 import type { Response } from '../../packages/craft-service/src/service';
 
@@ -51,10 +55,29 @@ function Metrics({ row, title }: { row: Row; title: string }) {
 }
 
 export function ResultCard({ name, value: v }: { name: string; value: Response }) {
-  return <article className="of-card">
+  const [applied,setApplied] = useState<string[]|null>(null);
+  const [failed,setFailed] = useState(false);
+  const input = v.ok && object(v.input) ? v.input:null;
+  const effort = typeof input?.effort==='string'?input.effort:'—';
+  return <article className="of-card" data-testid="chat-result" data-tool={name}
+    data-result-id={digest(v)} data-patch={v.patch} data-league={v.league??'unknown'}
+    data-prices-as-of={v.prices_as_of??'unknown'} data-snapshot-id={v.snapshot_id}
+    data-bound={v.bound??'unknown'} data-effort={effort} data-converged={String(v.converged)}
+    data-search-complete={v.search_complete}>
     <strong>{name}</strong> <time dateTime={v.executed_at}>{localTime(v.executed_at)}</time>
     <p>Patch {v.patch} · {v.league ?? 'Unknown league'} · Prices {v.prices_as_of ?? 'unknown'} {v.prices_estimated && '(estimated)'}</p>
     <p>Estimated weights · {v.weights_source}{v.assumed_weights && ' · Assumed weights'}</p>
+    <details><summary>Calculation details · {effort} · {v.bound??'Unknown'}</summary>
+      <p>Snapshot · {v.snapshot_id}</p>
+      <p>{v.search_complete?'Search complete':'Partial search · optimality unknown'} · {v.converged===null?'Unknown':v.converged?'Converged':'Not converged'}</p>
+    </details>
+    <Copy value={v} />
+    {input && (input.base || input.item || input.item_text) != null && <button data-testid="apply-card" onClick={()=>{ void (async ()=>{
+      try { setApplied(await applyInput(input)); setFailed(false); }
+      catch { setFailed(true); }
+    })(); }}>Apply to workbench</button>}
+    {failed ? <p role="alert">Cannot restore this item. Check the base, level and unresolved mods.</p>
+      : applied && <p role="status">Applied · recalculating with web settings. {applied.length>0 && <span>Not applied · {applied.join(', ')}</span>}</p>}
     <Metrics title="Engine" row={{ warnings: v.warnings, search_complete: v.search_complete, converged: v.converged }} />
     {v.ok ? <Metrics title="Result" row={v.result} /> : <p className="of-warning"><span translate="no">{v.error.code}</span> · {v.error.message}</p>}
     <details open={v.ok && !('strategy_model' in v.result || 'frontier' in v.result || 'white_mdp' in v.result)}>

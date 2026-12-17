@@ -35,6 +35,21 @@ const openExternalLink = (url: string) => {
 export default function App() {
   const [locale, setLocale] = useState(language);
   const [chat, setChat] = useState(false);
+  React.useEffect(() => {
+    const refresh = () => setLocale(language());
+    function close(event: KeyboardEvent) {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      const panel = (event.target as HTMLElement)?.closest?.('details[open]');
+      if (panel) { panel.removeAttribute('open'); panel.querySelector('summary')?.focus(); }
+      else setChat(false);
+    }
+    window.addEventListener('forge-restore',refresh);
+    window.addEventListener('keydown',close);
+    return () => {
+      window.removeEventListener('forge-restore',refresh);
+      window.removeEventListener('keydown',close);
+    };
+  },[]);
   const local = !!document.querySelector('meta[name=odds-chat]');
   const [reporting, setReporting] = useState(false);
   const [rateOpen, setRateOpen] = useState(false);
@@ -50,13 +65,13 @@ export default function App() {
           </svg>Oddsforge
         </h1>
         <div id="forge-meta" />
-        <select aria-label="Language" translate="no" value={locale} onChange={e => {
+        <select data-testid="language" aria-label="Language" translate="no" value={locale} onChange={e => {
           setLanguage(e.target.value);
           setLocale(language());
         }}>
           <option value="ja">日本語</option><option value="en">English</option>
         </select>
-        {local && <button className="forge-ai" aria-expanded={chat} onClick={() => setChat(!chat)}>AI chat</button>}
+        {local && <button data-testid="chat-toggle" aria-controls="forge-chat" className="forge-ai" aria-expanded={chat} onClick={() => setChat(!chat)}>AI chat</button>}
       </header>
       {local && <Suspense fallback={null}><Chat open={chat} /></Suspense>}
 

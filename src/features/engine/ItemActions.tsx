@@ -39,7 +39,7 @@ const ItemActions: React.FC = () => {
     `px-3 py-1.5 rounded ${active ? 'bg-background shadow-sm font-medium' : 'text-muted-foreground hover:text-foreground'}`;
 
   return (
-    <Workbench engine={engine} pool={<ItemPool it={it} />}
+    <Workbench engine={engine} craft={it} pool={<ItemPool it={it} />}
       progress={it.computing && <SolveProgress progress={it.progress} onCancel={it.cancel} />}
       item={<>
       <YourItemCard it={it} />

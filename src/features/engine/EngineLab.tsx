@@ -1,5 +1,8 @@
 /** @jsxImportSource @/i18n */
-import { translate } from '../../i18n/locale';
+import { applyPreferences, preferences } from '../../lib/handoff';
+import { useExclusions } from '../../lib/currencyPrefs';
+import { useEffort } from '../../lib/searchEffort';
+import { translate, language } from '../../i18n/locale';
 import React, { Suspense, lazy, useEffect } from 'react';
 import { Card } from '../../components/ui/card';
 import { Spinner } from '../../components/ui/spinner';
@@ -58,7 +61,14 @@ const EngineLab: React.FC = () => {
     const previous = getWorkspace();
     setWorkspace(decoded.workspace);
     // A link carries no price basis: what it opens is priced on the trade market.
-    forgetStarter();
+    const q = url.searchParams;
+    let settings;
+    try {
+      settings = preferences.safeParse({lang:language(), effort:q.get('effort'),
+        basis:q.get('basis'), exclusions:JSON.parse(q.get('exclude') ?? 'null') as unknown});
+    } catch { /* old links carry no preferences */ }
+    if (settings?.success) applyPreferences(settings.data);
+    else forgetStarter();
     const missing = decoded.dropped.length;
     const note = renamedNote(decoded.renamed, data);
     toast.success(translate('Loaded from link'), {
@@ -73,11 +83,19 @@ const EngineLab: React.FC = () => {
   }, [data, forgetStarter]);
 
   const ws = useWorkspace();
+  const exclusions = useExclusions();
+  const effort = useEffort();
+  const found = lab.craftFound;
   useEffect(() => {
     if (!data || getWorkspace() !== ws) return;
-    const url = shareUrl(ws) + window.location.hash;
+    const current = new URL(shareUrl(ws));
+    current.searchParams.set('effort',effort);
+    current.searchParams.set('basis',found ? 'found':'trade');
+    current.searchParams.set('exclude',JSON.stringify(exclusions));
+    if (ws.mode !== 'plan' && ws.mode !== 'item') current.searchParams.delete('result');
+    const url = current.href + window.location.hash;
     if (window.location.href !== url) window.history.replaceState(null, '', url);
-  }, [ws, data]);
+  }, [ws, data, effort, exclusions, found]);
 
   if (loadErr) {
     return (
@@ -123,14 +141,14 @@ const EngineLab: React.FC = () => {
       <div className="inline-flex rounded-md border border-border bg-muted/40 p-0.5 text-sm">
         <button
           className={`${tabCls(mode === 'plan')} ${FOCUS_RING}`}
-          onClick={() => setMode('plan')}
+          data-testid="mode-plan" onClick={() => setMode('plan')}
           aria-pressed={mode === 'plan'}
         >
           Plan from scratch
         </button>
         <button
           className={`${tabCls(mode === 'item')} ${FOCUS_RING}`}
-          onClick={() => setMode('item')}
+          data-testid="mode-item" onClick={() => setMode('item')}
           aria-pressed={mode === 'item'}
         >
           I have an item
@@ -140,7 +158,7 @@ const EngineLab: React.FC = () => {
             these controls to take. */}
         <button
           className={`${tabCls(mode === 'tablets')} ${FOCUS_RING}`}
-          onClick={() => setMode('tablets')}
+          data-testid="mode-tablets" onClick={() => setMode('tablets')}
           aria-pressed={mode === 'tablets'}
         >
           Tablets{' '}
@@ -153,7 +171,7 @@ const EngineLab: React.FC = () => {
             above the Item tab's pickers. Picking an item there lands on `I have an item`. */}
         <button
           className={`${tabCls(mode === 'gear')} ${FOCUS_RING}`}
-          onClick={() => setMode('gear')}
+          data-testid="mode-gear" onClick={() => setMode('gear')}
           aria-pressed={mode === 'gear'}
         >
           Streamer gear
@@ -171,7 +189,7 @@ const EngineLab: React.FC = () => {
       {mode === 'item' ? <ItemActions />
         : mode === 'tablets' ? <Suspense fallback={<Spinner />}><TabletsTab /></Suspense>
         : mode === 'gear' ? <StreamerGear data={data} routes={gearRoutes} />
-        : engine && <Workbench engine={engine} found={lab.foundResult}
+        : engine && <Workbench engine={engine} craft={lab} found={lab.foundResult}
           progress={lab.computing && <SolveProgress progress={lab.progress} onCancel={lab.cancel} />}
           item={<><LabSetup lab={lab} /><LabTargets lab={lab} /></>}
           pool={<LabPool lab={lab} />}

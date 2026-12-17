@@ -450,3 +450,6 @@ describe('holdsEverySlot', () => {
     }
   });
 });
+
+// These assertions count explicit submissions. The real edit timer is covered in workbench.spec.
+vi.mock('./debounce', () => ({ EDIT_DELAY_MS: 120_000 }));

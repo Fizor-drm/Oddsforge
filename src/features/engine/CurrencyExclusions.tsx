@@ -41,7 +41,7 @@ const CurrencyExclusions: React.FC = () => {
         type="button"
         onClick={() => setOpen((o) => !o)}
         className="w-full flex items-center justify-between gap-2 px-3 py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md"
-        aria-expanded={open}
+        data-testid="currency-toggle" aria-expanded={open}
       >
         <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
           Currency I don’t have
@@ -66,7 +66,7 @@ const CurrencyExclusions: React.FC = () => {
             return (
               <div key={g.id} className="text-sm">
                 <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" checked={on} onChange={() => toggleGroup(g)} />
+                  <input type="checkbox" data-testid={"exclude-"+g.id} checked={on} onChange={() => toggleGroup(g)} />
                   <span>{g.label}</span>
                   {on && (
                     <span className="text-[11px] text-amber-300">— {describeGroup(g, entry.only)}</span>

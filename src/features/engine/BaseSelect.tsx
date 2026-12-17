@@ -118,7 +118,7 @@ export const BaseSelect: React.FC<BaseSelectProps> = ({ bases, value, onChange }
     <>
       <label className="flex flex-col gap-1">
         <span className={labelCls}>Base</span>
-        <select className={`${selectCls} min-w-44`} value={category} onChange={(e) => selectCategory(e.target.value)}>
+        <select data-testid="base-category" data-base-id={value} className={`${selectCls} min-w-44`} value={category} onChange={(e) => selectCategory(e.target.value)}>
           {categories.map((c) => (
             <option key={c} value={c}>{categoryLabel(c)}{NEW_CATEGORIES.has(c) ? ' — new' : ''}</option>
           ))}
@@ -129,7 +129,7 @@ export const BaseSelect: React.FC<BaseSelectProps> = ({ bases, value, onChange }
         // "Any element · Acrid Wand, Attuned Wand +7" stuck 11px past its card on a phone (2026-11-10).
         <label className="flex flex-col gap-1 min-w-0 max-w-full">
           <span className={labelCls}>Variant</span>
-          <select
+          <select data-testid="base-variant"
             className={`${selectCls} min-w-44 max-w-full`} value={value}
             onChange={(e) => onChange(e.target.value)}
             title={current && current.name !== current.id ? current.name : undefined}

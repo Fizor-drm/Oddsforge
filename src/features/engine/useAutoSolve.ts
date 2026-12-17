@@ -1,25 +1,26 @@
+import { EDIT_DELAY_MS } from './debounce';
 import { useEffect, useEffectEvent, useRef } from 'react';
 import type { SolveRunner } from './useSolveRunner';
 
 /** A manual solve (including an example) wins over the pending edit. */
 export function useManualSolve() {
-  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const requested = useRef('');
-  const clear = () => { clearTimeout(timer.current); };
-  const start = (key: string) => { clear(); requested.current = key; };
-  return { start, timer, requested, clear };
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const requestedRef = useRef('');
+  const clear = () => { clearTimeout(timerRef.current); };
+  const start = (key: string) => { clear(); requestedRef.current = key; };
+  return { start, timerRef, requestedRef, clear };
 }
 export function useAutoSolve(signature: string, compute: () => void, runner: SolveRunner, manual: ReturnType<typeof useManualSolve>) {
-  const { timer, requested } = manual;
+  const { timerRef, requestedRef } = manual;
   const update = useEffectEvent(() => {
-    if (requested.current === signature) return;
-    if (runner.computing) runner.cancel();
-    if (!signature) { requested.current = ''; return; }
-    timer.current = setTimeout(compute, 450);
+    if (requestedRef.current === signature) return;
+    if (runner.computing) { runner.cancel(); manual.start(""); }
+    if (!signature) { manual.start(''); return; }
+    timerRef.current = setTimeout(compute, EDIT_DELAY_MS);
   });
   useEffect(() => {
     update();
-    const handle = timer.current;
+    const handle = timerRef.current;
     return () => clearTimeout(handle);
-  }, [signature,timer]);
+  }, [signature,timerRef]);
 }

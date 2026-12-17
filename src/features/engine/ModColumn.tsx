@@ -75,7 +75,7 @@ const ModColumn: React.FC<ModColumnProps> = ({
         // screen reader and touch alike. Render the reason as real text and point the controls at it.
         const reasonId = disabled ? `why-${m.id}` : undefined;
         return (
-          <div className="forge-row" key={m.id} data-grade={m.source}>
+          <div data-mod-id={m.id} className="forge-row" key={m.id} data-grade={m.source}>
             <TierTable mod={m} data={data} disabled={disabled} onAdd={value => onAdd(m, value)} />
           <div
             onClick={e => {
@@ -102,7 +102,7 @@ const ModColumn: React.FC<ModColumnProps> = ({
               {m.tiers.map((ti) => <option key={ti.display} value={ti.display}>{tierOption(m, ti)}</option>)}
             </select>
             <button
-              data-add="" onClick={() => onAdd(m, tier)}
+              data-testid={"add-"+m.id} data-add="" onClick={() => onAdd(m, tier)}
               disabled={disabled}
               className="shrink-0 grid h-7 w-7 place-items-center rounded-md border border-border text-lg leading-none hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed"
               aria-label={`Add ${m.text} at ${tierOption(m, m.tiers.find((x) => x.display === tier) ?? m.tiers[0]!)}`}
@@ -111,7 +111,7 @@ const ModColumn: React.FC<ModColumnProps> = ({
               <span aria-hidden="true">+</span>
             </button>
           </div>
-          <button className="pool-pin" disabled={disabled} aria-label={'Pin and add ' + m.text}
+          <button data-testid={"pin-add-"+m.id} className="pool-pin" disabled={disabled} aria-label={'Select pinned target: ' + m.text}
             title="Add and pin this target" onClick={() => { onAdd(m, tier); togglePinned(m.id); }}>
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="m11 2 7 7-3 1-3 4-1 3-8-8 3-1 4-3zM7 13l-5 5"/>

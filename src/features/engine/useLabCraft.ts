@@ -131,6 +131,11 @@ export function useLabCraft(engine: Engine | null) {
    * EngineLab — a share link or a Streamer gear craft, through `forgetStarter`).
    */
   const [basis, setBasis] = useState<LabBasis>(TRADE);
+  React.useEffect(() => {
+    const restore = (event: Event) => setBasis((event as CustomEvent).detail === 'found' ? {found:true,starter:true} : TRADE);
+    window.addEventListener('forge-restore',restore);
+    return () => window.removeEventListener('forge-restore',restore);
+  },[]);
   const forgetStarter = React.useCallback(() => setBasis(TRADE), []);
   const markovEffort = solved?.effortId ?? '';
   const markovSpare = solved?.spare ?? NO_SPARE;
@@ -396,13 +401,13 @@ export function useLabCraft(engine: Engine | null) {
   // about having ONE compute path rather than a fast one here and a slow one there — and about the main
   // thread never running the optimizer at all.
   const [activeMode] = useMode();
-  const keyFor = (c: CraftFields) => JSON.stringify([c.baseId,c.level,c.targets,[...c.fractured],[...c.pinned],
-    c.runes,c.spare,budget,baseCost,excludedKeys]);
+  const keyFor = (c: CraftFields, depth = effort, found = basis.found) => JSON.stringify([c.baseId,c.level,c.targets,[...c.fractured],[...c.pinned],
+    c.runes,c.spare,budget,baseCost,excludedKeys,depth,found]);
   const signature = engine && activeMode === 'plan' && targets.length && !essenceFractureConflict
     ? keyFor({ baseId, level, targets, fractured, pinned, runes, spare }) : '';
   const manual = useManualSolve();
   const run = (job: LabRun, playOut = false) => {
-    manual.start(keyFor(job.craft));
+    manual.start(keyFor(job.craft,job.effortId,job.basis.found));
     setRunErr(null);
     setStale(false);
     runner.run(playOut ? { ...job.req, playOut: true } : job.req, {
