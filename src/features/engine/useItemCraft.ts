@@ -412,6 +412,7 @@ export function useItemCraft() {
   // here would lock the page for its whole duration. The old `setTimeout(…, 0)` tried to let a spinner
   // paint first, but that is a race against the frame deadline and lost about half the time.
   const signature = engine && subMode === 'plan' && target.length ? JSON.stringify([item,target,spare,excludedKeys,effort]) : '';
+  const [answered,setAnswered] = useState('');
   const manual = useManualSolve();
   const run = (job: ItemRun, playOut = false) => {
     manual.start(signature);
@@ -426,6 +427,7 @@ export function useItemCraft() {
           // frontier alone when the target isn't MDP-modellable (perfect-essence / desecrate).
           setMarkov(res.markov);
           setSolved(job);
+          if (!playOut) setAnswered(signature);
         },
         onError: (e, appUpdated) => {
           setPlan(null); setMarkov(null);
@@ -465,7 +467,7 @@ export function useItemCraft() {
     target, spare, setSpare, freeSlots, modById, targetable, perfect, desecratedTargets, onItem,
     addingTo, setAddingTo, blockFor, spareBlock, addSpare, addTarget, startAlternative, removeTargetMod,
     copyItemToTarget, targetState, patchTarget, clearPlan, targetSlots, excludedKeys, blockedBy,
-    solvedReq: solved?.req, markovEffort: solved?.effortId, subPlan: subMode === "plan",
+    outdated: answered!==signature, solvedReq: solved?.req, markovEffort: solved?.effortId, subPlan: subMode === "plan",
     plan: target.length ? plan : null, markov: target.length ? markov : null, markovSpare, solvedFor, alongSig, planErr, stale, trueCostAnswered, showRoutes, setShowRoutes,
     tookMs, computing: runner.computing, progress: runner.progress, cancel: runner.cancel, compute, playOut,
   };

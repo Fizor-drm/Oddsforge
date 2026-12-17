@@ -405,6 +405,7 @@ export function useLabCraft(engine: Engine | null) {
     c.runes,c.spare,budget,baseCost,excludedKeys,depth,found]);
   const signature = engine && activeMode === 'plan' && targets.length && !essenceFractureConflict
     ? keyFor({ baseId, level, targets, fractured, pinned, runes, spare }) : '';
+  const [answered,setAnswered] = useState('');
   const manual = useManualSolve();
   const run = (job: LabRun, playOut = false) => {
     manual.start(keyFor(job.craft,job.effortId,job.basis.found));
@@ -419,6 +420,7 @@ export function useLabCraft(engine: Engine | null) {
         setShownBasis(res.basis);
         if (!playOut) setMarkovRun((n) => n + 1);
         setSolved(job);
+        if (!playOut) setAnswered(keyFor(job.craft,job.effortId,job.basis.found));
       },
       onError: (e, appUpdated) => {
         setResult(null);
@@ -530,9 +532,9 @@ export function useLabCraft(engine: Engine | null) {
     addTarget, startAlternative, removeTarget, patchTarget, toggleFractured, togglePinned,
     regularEssenceUsed, desecratedUsed, normalTargets, bossTargetable, desecrationNeedsRare,
     essenceFractureConflict, excludedKeys,
-    result, alts, altBudget, markov, markovRun, markovEffort, markovSpare, solvedFor, alongSig, runErr, stale,
+    result: targets.length ? result : null, alts: targets.length ? alts : null, altBudget, markov: targets.length ? markov : null, markovRun, markovEffort, markovSpare, solvedFor, alongSig, runErr, stale,
     // The request behind the result on screen — what Check my method checks a method on, exactly.
-    solvedReq: solved?.req ?? null,
+    outdated: answered!==signature, solvedReq: solved?.req ?? null,
     trueCostAnswered, showRoutes, setShowRoutes,
     sale, setSale, saleKey,
     computing: runner.computing, progress: runner.progress, cancel: runner.cancel, compute, playOut, canCompute,

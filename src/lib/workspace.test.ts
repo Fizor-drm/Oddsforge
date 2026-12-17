@@ -44,6 +44,13 @@ const wireOf = (payload: string): { v: number; l: { ru?: string[] }; i: { ru?: s
 };
 
 describe('URL codec — a workspace survives the round trip', () => {
+  it('keeps the desecrated flag on an ordinary held modifier when sharing', () => {
+    const ws = filled();
+    const item = {...ws.item,prefixes:[{modId:P[1]!,tierDisplay:2,desecrated:true}]};
+    const out = decodeWorkspace(encodeWorkspace({...ws,item}),data);
+    expect(out?.workspace.item.prefixes).toEqual(item.prefixes);
+  });
+
   it('preserves every field, including the Sets', () => {
     const before = filled();
     const out = decodeWorkspace(encodeWorkspace(before), data);
